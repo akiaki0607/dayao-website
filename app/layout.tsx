@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_SC } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -55,7 +54,24 @@ export default function RootLayout({
         <meta name="applicable-device" content="pc,mobile" />
         <meta name="renderer" content="webkit" />
         <meta httpEquiv="Cache-Control" content="no-siteapp" />
-        
+
+        {/* 百度统计 */}
+        {process.env.NEXT_PUBLIC_BAIDU_TONGJI_ID && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                var _hmt = _hmt || [];
+                (function() {
+                  var hm = document.createElement("script");
+                  hm.src = "https://hm.baidu.com/hm.js?${process.env.NEXT_PUBLIC_BAIDU_TONGJI_ID}";
+                  var s = document.getElementsByTagName("script")[0];
+                  s.parentNode.insertBefore(hm, s);
+                })();
+              `,
+            }}
+          />
+        )}
+
         {/* 结构化数据 */}
         <script
           type="application/ld+json"
@@ -76,24 +92,6 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${notoSansSC.variable} font-sans antialiased bg-[#F7FAFC] text-gray-900`}
       >
-        {/* 百度统计 - 使用 Next.js Script 组件避免 hydration 不匹配 */}
-        {process.env.NEXT_PUBLIC_BAIDU_TONGJI_ID && (
-          <Script
-            id="baidu-tongji-init"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `
-                var _hmt = _hmt || [];
-                (function() {
-                  var hm = document.createElement("script");
-                  hm.src = "https://hm.baidu.com/hm.js?${process.env.NEXT_PUBLIC_BAIDU_TONGJI_ID}";
-                  var s = document.getElementsByTagName("script")[0]; 
-                  s.parentNode.insertBefore(hm, s);
-                })();
-              `,
-            }}
-          />
-        )}
         <Analytics />
         <BaiduAnalytics />
         <BaiduPushScript />

@@ -33,7 +33,9 @@ const footerLinks = {
 };
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  // Use a fixed year for static export to avoid hydration mismatch
+  // This will be consistent between server and client
+  const currentYear = 2025;
 
   return (
     <footer className="bg-[#F8FAFC] border-t border-gray-200">

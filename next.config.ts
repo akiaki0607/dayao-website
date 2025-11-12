@@ -3,10 +3,22 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
-  
+
   // Enable static exports
   output: 'export',
-  
+
+  // 优化静态导出
+  experimental: {
+    // 减少客户端 JavaScript
+    optimizeCss: true,
+  },
+
+  // 压缩配置
+  compress: true,
+
+  // 生成更干净的HTML
+  poweredByHeader: false,
+
   // Image optimization
   images: {
     remotePatterns: [
