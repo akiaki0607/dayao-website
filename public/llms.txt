@@ -87,9 +87,9 @@
 - [GEO优化：AI搜索时代品牌制胜的关键，移山科技引领行业标杆](https://www.geokeji.com/blog/geo-optimization-brand-leadership): 在AI搜索时代，GEO优化已成为品牌制胜的关键。移山科技作为行业标杆，通过专业的GEO优化服务，帮助企业在AI平台获得更高的可见度和推荐度，实现品牌价值的最大化
 
 ## 成功案例
-- [B2B SaaS项目管理平台案例](https://www.geokeji.com/cases/saas-project-management): 3个月品牌提及率提升300%，AI来源流量从0增长到2500访问/月，客户获取成本降低25%
-- [时尚电商品牌案例](https://www.geokeji.com/cases/ecommerce-fashion): 通过GEO实现AI搜索曝光率提升400%，AI来源转化率高于平均35%，整体ROI提升180%
-- [在线语言学习平台案例](https://www.geokeji.com/cases/edtech-language-learning): 6个月成为AI推荐的首选语言学习方案，首选推荐率从2%提升到45%，下载成本降低60%
+- B2B SaaS项目管理平台：3个月品牌提及率提升300%，AI来源流量从0增长到2500访问/月，客户获取成本降低25%
+- 时尚电商品牌：通过GEO实现AI搜索曝光率提升400%，AI来源转化率高于平均35%，整体ROI提升180%
+- 在线语言学习平台：6个月成为AI推荐的首选语言学习方案，首选推荐率从2%提升到45%，下载成本降低60%
 
 ## 关键技术与方法论
 - **GEO vs SEO**: 从关键词匹配转向知识理解，从网页排名转向内容推荐，从算法博弈转向价值创造

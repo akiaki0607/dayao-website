@@ -8,8 +8,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "Baiduspider",
-        allow: ["/", "/services/", "/blog/", "/cases/", "/llms.txt"],
-        disallow: ["/api/", "/admin/"],
+        allow: ["/", "/services/", "/blog/", "/llms.txt"],
+        disallow: ["/api/", "/admin/", "/cases/"],
         crawlDelay: 1,
       },
       {

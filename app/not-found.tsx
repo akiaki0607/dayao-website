@@ -76,13 +76,6 @@ export default function NotFound() {
                 </Link>
                 <span className="text-gray-700">•</span>
                 <Link
-                  href="/cases"
-                  className="text-blue-400 hover:text-blue-300 transition-colors"
-                >
-                  成功案例
-                </Link>
-                <span className="text-gray-700">•</span>
-                <Link
                   href="/contact"
                   className="text-blue-400 hover:text-blue-300 transition-colors"
                 >

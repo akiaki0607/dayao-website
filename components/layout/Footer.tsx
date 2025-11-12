@@ -16,7 +16,6 @@ const footerLinks = {
     title: "公司",
     links: [
       { name: "关于我们", href: "/about" },
-      { name: "成功案例", href: "/cases" },
       { name: "观点洞察", href: "/blog" },
       { name: "联系我们", href: "/contact" },
     ],

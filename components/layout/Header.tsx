@@ -12,7 +12,6 @@ import { cn, navigateToContactForm } from "@/lib/utils";
 const navLinks = [
   { name: "首页", href: "/" },
   { name: "GEO服务", href: "/services/geo" },
-  { name: "成功案例", href: "/cases" },
   { name: "观点洞察", href: "/blog" },
   { name: "常见问题", href: "/faq" },
   { name: "关于我们", href: "/about" },

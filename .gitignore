@@ -14,3 +14,4 @@ node_modules/
 # 确保部署脚本不被忽略（明确包含）
 !scripts/
 !scripts/*.sh
+.claude/settings.local.json

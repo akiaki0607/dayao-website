@@ -147,19 +147,7 @@ export default function CasesSection() {
         ))}
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className="text-center"
-      >
-        <Link href="/cases">
-          <Button variant="outline" size="lg">
-            查看更多案例
-          </Button>
-        </Link>
-      </motion.div>
+      {/* 查看更多案例按钮已移除 */}
     </Section>
   );
 }

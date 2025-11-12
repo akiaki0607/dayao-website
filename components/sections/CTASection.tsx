@@ -89,15 +89,6 @@ export default function CTASection() {
                 size={20}
               />
             </Button>
-            <Link href="/cases">
-              <Button
-                variant="outline"
-                size="lg"
-                className="bg-white/80 backdrop-blur-sm border-gray-300 text-[#475569] hover:bg-white hover:text-[#0EA5E9] hover:border-[#0EA5E9]"
-              >
-                查看成功案例
-              </Button>
-            </Link>
           </motion.div>
 
           {/* Trust Badge */}

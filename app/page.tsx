@@ -17,7 +17,6 @@ export default function HomePage() {
     { name: "首页", url: "/" },
     { name: "GEO服务", url: "/services/geo" },
     { name: "观点洞察", url: "/blog" },
-    { name: "成功案例", url: "/cases" },
     { name: "免费咨询", url: "/contact" }
   ]);
 

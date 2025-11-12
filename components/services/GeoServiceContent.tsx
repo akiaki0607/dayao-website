@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
@@ -226,11 +225,6 @@ export default function GeoServiceContent() {
               <Button variant="primary" size="lg" onClick={handleContactClick}>
                 免费咨询
               </Button>
-              <Link href="/cases">
-                <Button variant="outline" size="lg">
-                  查看案例
-                </Button>
-              </Link>
             </div>
           </div>
         </Container>

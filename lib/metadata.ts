@@ -321,7 +321,6 @@ export function generateWebSiteSchema() {
       `${siteConfig.url}/blog`,
       `${siteConfig.url}/contact`,
       `${siteConfig.url}/services/geo`,
-      `${siteConfig.url}/cases`,
       `${siteConfig.url}/about`
     ],
     "potentialAction": [

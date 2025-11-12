@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/geo",
     "/about",
     "/blog",
-    "/cases",
     "/contact",
     "/faq",
   ].map((route) => ({

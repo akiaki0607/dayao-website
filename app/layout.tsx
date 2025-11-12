@@ -41,9 +41,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Generate schemas once to ensure consistency
   const organizationSchema = generateOrganizationSchema();
   const serviceSchema = generateServiceSchema();
   const localBusinessSchemas = generateLocalBusinessSchema();
+
+  // Sort localBusinessSchemas by @id to ensure consistent order
+  const sortedLocalBusinessSchemas = [...localBusinessSchemas].sort(
+    (a, b) => (a['@id'] || '').localeCompare(b['@id'] || '')
+  );
 
   return (
     <html lang="zh-CN" className="scroll-smooth">
@@ -55,37 +61,39 @@ export default function RootLayout({
         <meta name="renderer" content="webkit" />
         <meta httpEquiv="Cache-Control" content="no-siteapp" />
 
-        {/* 百度统计 */}
-        {process.env.NEXT_PUBLIC_BAIDU_TONGJI_ID && (
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-                var _hmt = _hmt || [];
-                (function() {
-                  var hm = document.createElement("script");
-                  hm.src = "https://hm.baidu.com/hm.js?${process.env.NEXT_PUBLIC_BAIDU_TONGJI_ID}";
-                  var s = document.getElementsByTagName("script")[0];
-                  s.parentNode.insertBefore(hm, s);
-                })();
-              `,
-            }}
-          />
-        )}
+        {/* 百度统计代码 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?71a2f74c8e1abbc3cca5bac1483d1cc0";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+            `,
+          }}
+          suppressHydrationWarning
+        />
 
-        {/* 结构化数据 */}
+        {/* 结构化数据 - 使用稳定的JSON字符串 */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          suppressHydrationWarning
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+          suppressHydrationWarning
         />
-        {localBusinessSchemas.map((schema) => (
+        {sortedLocalBusinessSchemas.map((schema, index) => (
           <script
-            key={schema['@id']}
+            key={`local-business-${index}`}
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+            suppressHydrationWarning
           />
         ))}
       </head>
