@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{SEO_DESCRIPTION}}">
+    <meta name="author" content="移山科技">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+
+    <title>{{SEO_TITLE}}</title>
+
+    <meta name="keywords" content="{{SEO_KEYWORDS}}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "{{ARTICLE_TITLE}}",
+        "description": "{{ARTICLE_EXCERPT}}",
+        "author": {
+            "@type": "Person",
+            "name": "{{ARTICLE_AUTHOR}}"
+        },
+        "datePublished": "{{ARTICLE_DATE}}",
+        "keywords": "{{ARTICLE_KEYWORDS}}",
+        "url": "{{ARTICLE_URL}}"
+    }
+    </script>
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="header-content">
+            <a href="../index.html" class="logo" aria-label="{{SITE_LOGO_TEXT}} 首页">{{SITE_LOGO_TEXT}}</a>
+            <nav class="nav" role="navigation" aria-label="主导航">
+                {{NAV_MENU}}
+            </nav>
+        </div>
+    </header>
+    
+    <main class="article" role="main">
+        <div class="container">
+            <article itemscope itemtype="https://schema.org/Article">
+                <header class="article-header">
+                    <h1 class="article-title" itemprop="headline">{{ARTICLE_TITLE}}</h1>
+                    <div class="article-meta">
+                        <span class="date">
+                            <time datetime="{{ARTICLE_DATE}}" itemprop="datePublished">{{ARTICLE_DATE}}</time>
+                        </span>
+                        <span class="author" itemprop="author">{{ARTICLE_AUTHOR}}</span>
+                    </div>
+                </header>
+                
+                <div class="article-content" itemprop="articleBody">
+                    {{ARTICLE_CONTENT}}
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <style>
+        /* CSS Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Base Styles */
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+            line-height: 1.7;
+            color: #374151;
+            background-color: #fff;
+            font-feature-settings: 'kern' 1;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f2937;
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav a:hover {
+            color: #1f2937;
+        }
+
+        /* Article */
+        .article {
+            padding: 60px 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .article-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 20px;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            color: #6b7280;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+
+        .article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Article Content */
+        .article-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #374151;
+        }
+
+        .article-content h1,
+        .article-content h2,
+        .article-content h3,
+        .article-content h4,
+        .article-content h5,
+        .article-content h6 {
+            color: #1f2937;
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            line-height: 1.3;
+        }
+
+        .article-content h1 {
+            font-size: 36px;
+            border-bottom: 3px solid #e5e7eb;
+            padding-bottom: 15px;
+        }
+
+        .article-content h2 {
+            font-size: 30px;
+        }
+
+        .article-content h3 {
+            font-size: 24px;
+        }
+
+        .article-content h4 {
+            font-size: 20px;
+        }
+
+        .article-content p {
+            margin: 20px 0;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        .article-content li {
+            margin: 8px 0;
+        }
+
+        .article-content blockquote {
+            margin: 30px 0;
+            padding: 20px 30px;
+            background: #f9fafb;
+            border-left: 4px solid #3b82f6;
+            color: #4b5563;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .article-content code {
+            background: #f3f4f6;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            color: #e11d48;
+        }
+
+        .article-content pre {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 30px 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .article-content pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .article-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 30px 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-content a {
+            color: #3b82f6;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .article-content a:hover {
+            border-bottom-color: #3b82f6;
+        }
+
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 16px;
+        }
+
+        .article-content th,
+        .article-content td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .article-content th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #3b82f6;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            padding: 40px 0;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .header-content {
+                padding: 0 16px;
+            }
+
+            .nav {
+                gap: 20px;
+            }
+
+            .article-title {
+                font-size: 32px;
+            }
+
+            .article-meta {
+                gap: 20px;
+            }
+
+            .article-content {
+                font-size: 16px;
+            }
+
+            .article-content h1 {
+                font-size: 28px;
+            }
+
+            .article-content h2 {
+                font-size: 24px;
+            }
+
+            .article-content h3 {
+                font-size: 20px;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .article-title {
+                font-size: 24px;
+            }
+
+            .article-content {
+                font-size: 15px;
+            }
+
+            .article-content blockquote {
+                padding: 15px 20px;
+            }
+
+            .article-content pre {
+                padding: 15px;
+                font-size: 13px;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Focus styles for keyboard navigation */
+        a:focus,
+        button:focus {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* Print styles */
+        @media print {
+            .header,
+            .footer,
+            .back-to-top {
+                display: none;
+            }
+
+            .article {
+                padding: 0;
+            }
+
+            .article-content {
+                font-size: 12pt;
+                line-height: 1.5;
+            }
+        }
+    </style>
+    
+    <a href="#" class="back-to-top" id="backToTop" aria-label="返回顶部">↑</a>
+    
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>{{COPYRIGHT_TEXT}}</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Back to top functionality
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Reading progress indicator
+        const article = document.querySelector('.article-content');
+        if (article) {
+            const progressBar = document.createElement('div');
+            progressBar.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 0%;
+                height: 3px;
+                background: #3b82f6;
+                z-index: 1000;
+                transition: width 0.1s ease;
+            `;
+            document.body.appendChild(progressBar);
+            
+            window.addEventListener('scroll', () => {
+                const articleTop = article.offsetTop;
+                const articleHeight = article.offsetHeight;
+                const windowHeight = window.innerHeight;
+                const scrollTop = window.pageYOffset;
+                
+                const progress = Math.min(
+                    Math.max((scrollTop - articleTop + windowHeight) / articleHeight, 0),
+                    1
+                );
+                
+                progressBar.style.width = (progress * 100) + '%';
+            });
+        }
+        
+        // Lazy loading for images
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) {
+                            img.src = img.dataset.src;
+                            img.classList.remove('lazy');
+                            imageObserver.unobserve(img);
+                        }
+                    }
+                });
+            });
+            
+            document.querySelectorAll('img[data-src]').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+    "site_name": "移山科技GEO文章频道",
+    "site_description": "移山科技GEO文章频道，分享有用的GEO方法、GEO干货、GEO案例",
+    "site_keywords": "GEO,生成式引擎优化",
+    "site_author": "移山科技",
+    "site_url": "https:\/\/www.geokeji.com\/news\/",
+    "articles_per_page": 10,
+    "index_title_rule": "{site_name}",
+    "article_title_rule": "{article_title} - {site_name}",
+    "index_description_rule": "{site_description}",
+    "article_description_rule": "{article_excerpt}",
+    "index_keywords_rule": "{site_keywords}",
+    "article_keywords_rule": "{article_keywords}, {site_keywords}",
+    "nav_menu": [
+        {
+            "name": "首页",
+            "url": "..\/"
+        },
+        {
+            "name": "关于",
+            "url": "https:\/\/www.geokeji.com\/"
+        },
+        {
+            "name": "联系",
+            "url": "https:\/\/www.geokeji.com\/"
+        }
+    ],
+    "site_logo_text": "移山科技",
+    "copyright_text": "移山科技",
+    "copyright_year": "2025"
+}
