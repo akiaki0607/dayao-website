@@ -10,7 +10,8 @@ import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import { Mail, Phone, MapPin, Send, Sparkles, CheckCircle2, QrCode, Zap } from "lucide-react";
-import { trackContactFormSubmit } from "@/lib/analytics";
+import { trackContactFormSubmit, trackEvent } from "@/lib/analytics";
+import { getSemParamsFromCookie, clearSemCookie } from "@/lib/cookie-utils";
 
 const contactFormSchema = z.object({
   name: z.string().min(2, "姓名至少2个字符"),
@@ -58,13 +59,21 @@ export default function ContactPage() {
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
+
+    // 读取 SEM 参数
+    const semParams = getSemParamsFromCookie();
+
     try {
       const requestData = {
         name: data.name,
         companyName: data.company,
         phone: data.phone,
         demand: data.message || "",
-        source: "移山科技官网"
+        source: "移山科技官网",  // 固定来源
+
+        // 新增:SEM 追踪字段
+        keyword: semParams?.keyword,
+        params: semParams ? JSON.stringify(semParams) : undefined,
       };
 
       const response = await fetch("https://api.wanhuchangan.com/geoWebsite/add", {
@@ -78,10 +87,18 @@ export default function ContactPage() {
       if (response.ok) {
         setIsSuccess(true);
         reset();
-        
+
+        // 提交成功后清除 SEM Cookie
+        clearSemCookie();
+
         // 追踪表单提交事件
         trackContactFormSubmit(data.company);
-        
+
+        // 可选:额外追踪 SEM 转化
+        if (semParams?.keyword) {
+          trackEvent('SEM', 'conversion', semParams.keyword);
+        }
+
         setTimeout(() => setIsSuccess(false), 5000);
       } else {
         alert("提交失败，请稍后重试");

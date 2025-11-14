@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_SC } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -7,6 +8,7 @@ import FloatingContact from "@/components/ui/FloatingContact";
 import Analytics from "@/components/Analytics";
 import BaiduAnalytics from "@/components/BaiduAnalytics";
 import BaiduPushScript from "@/components/BaiduPushScript";
+import SemParamsCapture from "@/components/SemParamsCapture";
 import { generateMetadata, generateOrganizationSchema, generateServiceSchema, generateLocalBusinessSchema } from "@/lib/metadata";
 
 const inter = Inter({
@@ -100,8 +102,11 @@ var _hmt = _hmt || [];
       <body
         className={`${inter.variable} ${notoSansSC.variable} font-sans antialiased bg-[#F7FAFC] text-gray-900`}
       >
-        <Analytics />
-        <BaiduAnalytics />
+        <Suspense fallback={null}>
+          <Analytics />
+          <BaiduAnalytics />
+          <SemParamsCapture />
+        </Suspense>
         <BaiduPushScript />
         <Header />
         <main className="min-h-screen">{children}</main>
