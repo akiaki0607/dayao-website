@@ -89,7 +89,7 @@ export default function PhoneMockupWithSideCards() {
                   {/* 内容区域 */}
                   <div className="flex-shrink-0 pt-9 md:pt-10 lg:pt-12 2xl:pt-16 px-3 md:px-3.5 lg:px-4 2xl:px-6 pb-1">
                     <div className="text-center mb-2 md:mb-2.5 lg:mb-3 2xl:mb-4">
-                      <h1 className="text-sm md:text-base lg:text-lg 2xl:text-2xl font-bold text-slate-900">移山科技GEO诊断报告</h1>
+                      <h2 className="text-sm md:text-base lg:text-lg 2xl:text-2xl font-bold text-slate-900">移山科技GEO诊断报告</h2>
                       <p className="mt-1 md:mt-1.5 2xl:mt-2 text-[10px] md:text-xs 2xl:text-sm text-slate-500">基于多平台AI搜索引擎的品牌表现分析</p>
                     </div>
 

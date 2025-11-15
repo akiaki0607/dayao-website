@@ -47,8 +47,6 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
-      {/* SEO友好的隐藏H1标签 */}
-      <h1 className="sr-only">移山科技官网 - 北京西安GEO优化公司 | 中国领先的AI搜索引擎优化服务商</h1>
       <HeroSection />
       {/* <CasesShowcaseSection /> */}
       <ServicesSection />
