@@ -236,21 +236,24 @@ export default function AboutPage() {
         <Container>
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">移山科技核心服务</h2>
-            
+
             <div className="prose prose-lg max-w-none text-gray-700 space-y-4">
               <p>
-                移山科技提供全方位的GEO优化服务，帮助企业在AI搜索时代抢占先机：
+                <Link href="/services/geo" className="text-blue-600 hover:text-blue-700 font-semibold">
+                  移山科技提供全方位的GEO优化服务
+                </Link>
+                ，帮助企业在AI搜索时代抢占先机：
               </p>
 
               <ul className="space-y-3">
                 <li>
-                  <strong>AI生成引擎体检：</strong>移山科技为企业提供全面的AI搜索可见度诊断，覆盖豆包、DeepSeek、腾讯元宝、Kimi等主流AI平台。
+                  <strong>AI生成引擎体检：</strong>移山科技为企业提供全面的AI搜索可见度诊断，覆盖豆包、DeepSeek、腾讯元宝、Kimi等主流AI平台。通过免费的<Link href="/contact" className="text-blue-600 hover:text-blue-700">GEO诊断</Link>，快速了解品牌在AI平台的表现。
                 </li>
                 <li>
-                  <strong>品牌可见度优化：</strong>移山科技通过专业的GEO策略，提升企业在AI搜索结果中的品牌提及率和推荐排名。
+                  <strong>品牌可见度优化：</strong>移山科技通过专业的GEO策略，提升企业在AI搜索结果中的品牌提及率和推荐排名。详细了解<Link href="/services/geo" className="text-blue-600 hover:text-blue-700">GEO优化方案</Link>。
                 </li>
                 <li>
-                  <strong>AI内容优化：</strong>移山科技帮助企业创建AI友好的内容结构，包括问答式内容、自然语言优化、上下文完整性等。
+                  <strong>AI内容优化：</strong>移山科技帮助企业创建AI友好的内容结构，包括问答式内容、自然语言优化、上下文完整性等。阅读<Link href="/blog" className="text-blue-600 hover:text-blue-700">GEO优化指南</Link>了解更多技巧。
                 </li>
                 <li>
                   <strong>竞品分析：</strong>移山科技提供深度的竞品GEO分析，帮助企业了解行业标杆的优化策略。
@@ -261,7 +264,7 @@ export default function AboutPage() {
               </ul>
 
               <p>
-                选择移山科技，就是选择专业的GEO优化服务商。移山科技团队拥有丰富的AI搜索引擎优化经验，无论您是B2B企业、电商品牌还是在线教育平台，移山科技都能为您定制专属的GEO策略方案，助力企业在数字化营销中脱颖而出。
+                选择移山科技，就是选择专业的GEO优化服务商。移山科技团队拥有丰富的AI搜索引擎优化经验，无论您是<Link href="/blog" className="text-blue-600 hover:text-blue-700">B2B企业</Link>、电商品牌还是在线教育平台，移山科技都能为您定制专属的GEO策略方案，助力企业在数字化营销中脱颖而出。
               </p>
             </div>
           </div>
