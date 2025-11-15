@@ -22,7 +22,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-transparent py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24">
+    <section className="relative min-h-screen flex items-center justify-center bg-transparent py-8">
       {/* Animated Background */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-32 h-32 sm:w-48 sm:h-48 md:w-72 md:h-72 bg-[#0EA5E9]/20 rounded-full blur-3xl animate-pulse" />
