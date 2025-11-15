@@ -8,6 +8,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        'xs': '475px',  // 超小屏幕断点
+      },
       fontFamily: {
         sans: ["var(--font-noto-sans-sc)", "var(--font-inter)", "system-ui", "sans-serif"],
         inter: ["var(--font-inter)", "sans-serif"],

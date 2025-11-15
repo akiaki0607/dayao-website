@@ -40,9 +40,9 @@ export default function Footer() {
     <footer className="bg-[#F8FAFC] border-t border-gray-200">
       <Container>
         {/* Main Footer Content */}
-        <div className="py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-12">
-          {/* Company Info */}
-          <div className="lg:col-span-2">
+        <div className="py-12 sm:py-16">
+          {/* Company Info - 移动端全宽 */}
+          <div className="mb-10 sm:mb-12">
             <Link href="/" className="inline-block mb-4">
               <div className="text-xl sm:text-2xl font-bold text-[#0EA5E9]">
                 移山科技
@@ -64,32 +64,34 @@ export default function Footer() {
               </div>
               <div className="flex items-start space-x-3 text-[#475569] text-sm sm:text-base">
                 <MapPin size={18} className="mt-0.5 flex-shrink-0" />
-                <div className="flex flex-col space-y-2">
-                  <span>北京总公司：北京市朝阳区凤凰置地广场A座21层</span>
-                  <span>西安办公地：陕西省西安市碑林区长安国际中心E座22层</span>
+                <div className="flex flex-col space-y-1 text-xs sm:text-sm">
+                  <span>北京：朝阳区凤凰置地广场A座</span>
+                  <span>西安：碑林区长安国际中心E座</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Links Columns */}
-          {Object.entries(footerLinks).map(([key, section]) => (
-            <div key={key}>
-              <h3 className="text-[#0F172A] font-semibold mb-3 sm:mb-4 text-sm sm:text-base">{section.title}</h3>
-              <ul className="space-y-2 sm:space-y-3">
-                {section.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-[#475569] hover:text-[#0EA5E9] transition-colors text-sm sm:text-base"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Links Columns - 移动端双列，桌面端三列 */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-12">
+            {Object.entries(footerLinks).map(([key, section]) => (
+              <div key={key}>
+                <h3 className="text-[#0F172A] font-semibold mb-3 sm:mb-4 text-sm sm:text-base">{section.title}</h3>
+                <ul className="space-y-2 sm:space-y-3">
+                  {section.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-[#475569] hover:text-[#0EA5E9] transition-colors text-sm sm:text-base"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom Bar */}

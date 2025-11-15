@@ -45,9 +45,9 @@ export default function FloatingContact() {
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
           className={`
-            relative flex items-center gap-2 bg-[#635BFF] hover:bg-[#0A2540] text-white 
+            relative flex items-center justify-center bg-[#635BFF] hover:bg-[#0A2540] text-white
             rounded-full shadow-2xl transition-all duration-300
-            ${isMobile ? 'flex-col py-3 px-4' : 'py-3 px-5'}
+            ${isMobile ? 'w-14 h-14' : 'py-3 px-5 gap-2'}
             ${showFirstVisitTip ? 'animate-pulse' : ''}
           `}
           whileHover={{ scale: 1.05 }}
@@ -61,10 +61,10 @@ export default function FloatingContact() {
             <X size={24} />
           ) : (
             <>
-              <MessageCircle size={24} className={isMobile ? 'mb-1' : ''} />
-              
-              {/* 文字标签 - 始终显示 */}
-              <span className={`text-sm font-medium whitespace-nowrap ${isMobile ? 'text-xs' : ''}`}>
+              <MessageCircle size={24} />
+
+              {/* 文字标签 - 仅在桌面端显示 */}
+              <span className="hidden md:inline text-sm font-medium whitespace-nowrap">
                 微信咨询
               </span>
             </>

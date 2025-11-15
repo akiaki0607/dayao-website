@@ -22,7 +22,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-transparent py-12 sm:py-16 md:py-20 lg:py-24">
+    <section className="relative min-h-screen flex items-center justify-center bg-transparent py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24">
       {/* Animated Background */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-32 h-32 sm:w-48 sm:h-48 md:w-72 md:h-72 bg-[#0EA5E9]/20 rounded-full blur-3xl animate-pulse" />
@@ -53,12 +53,12 @@ export default function HeroSection() {
                 </span>
               </motion.div>
 
-              {/* Main Heading */}
+              {/* Main Heading - 优化移动端字体大小 */}
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="text-2xl sm:text-3xl md:text-5xl lg:text-5xl font-bold mb-2 sm:mb-3 text-[#0F172A]"
+                className="text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-5xl font-bold mb-2 sm:mb-3 text-[#0F172A]"
                 style={{ lineHeight: '1.3' }}
               >
                 让您的品牌成为
@@ -66,12 +66,12 @@ export default function HeroSection() {
                 AI搜索的首选答案
               </motion.h1>
 
-              {/* Subtitle */}
+              {/* Subtitle - 优化移动端字体 */}
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-base sm:text-lg md:text-xl text-[#475569]"
+                className="text-sm sm:text-base md:text-lg lg:text-xl text-[#475569] px-2 sm:px-0"
               >
                 让您的品牌快速成为豆包、DeepSeek、腾讯元宝、Kimi等主流AI搜索平台的首选答案！
               </motion.p>

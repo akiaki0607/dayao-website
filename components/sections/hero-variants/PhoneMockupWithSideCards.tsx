@@ -59,19 +59,19 @@ export default function PhoneMockupWithSideCards() {
   return (
     <>
       <div className="flex flex-col">
-        {/* 手机 + 卡片横向布局 */}
+        {/* 手机 + 卡片 响应式布局：移动端垂直，桌面端横向 */}
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="flex flex-row gap-4 lg:gap-5 2xl:gap-6 items-center justify-center"
+          className="flex flex-col lg:flex-row gap-4 lg:gap-5 2xl:gap-6 items-center justify-center"
         >
-          {/* 左侧：手机框架 + 下方按钮 */}
-          <div className="flex flex-col items-center gap-4 lg:gap-5 mt-8 lg:mt-12">
+          {/* 手机框架 + 下方按钮 - 桌面端显示 */}
+          <div className="hidden lg:flex flex-col items-center gap-4 lg:gap-5 lg:mt-8 xl:mt-12">
             {/* 手机框架 */}
             <div className="flex-shrink-0">
             {/* 手机外壳 */}
-            <div className="w-[200px] h-[433px] md:w-[240px] md:h-[520px] lg:w-[280px] lg:h-[606px] xl:w-[320px] xl:h-[693px] 2xl:w-[375px] 2xl:h-[812px] bg-zinc-800 rounded-[32px] md:rounded-[38px] lg:rounded-[44px] xl:rounded-[52px] 2xl:rounded-[60px] p-2 shadow-2xl border-4 border-zinc-900">
+            <div className="w-[280px] h-[606px] xl:w-[320px] xl:h-[693px] 2xl:w-[375px] 2xl:h-[812px] bg-zinc-800 rounded-[44px] xl:rounded-[52px] 2xl:rounded-[60px] p-2 shadow-2xl border-4 border-zinc-900">
               <div className="w-full h-full bg-slate-50 rounded-[26px] md:rounded-[32px] lg:rounded-[38px] xl:rounded-[46px] 2xl:rounded-[52px] overflow-hidden relative">
                 <div className="h-full flex flex-col">
                   {/* 状态栏 */}
@@ -149,38 +149,57 @@ export default function PhoneMockupWithSideCards() {
             </motion.div>
           </div>
 
-          {/* 右侧：3张痛点卡片垂直排列 */}
-          <div className="flex flex-col gap-2 lg:gap-3 -mt-8 lg:-mt-12 w-[240px] md:w-[260px] lg:w-[280px] xl:w-[300px] 2xl:w-[320px]">
+          {/* 痛点卡片 - 移动端和桌面端都显示 */}
+          <div className="flex flex-col gap-3 lg:gap-3 w-full max-w-sm sm:max-w-md lg:max-w-none lg:-mt-8 xl:-mt-12 lg:w-[280px] xl:w-[300px] 2xl:w-[320px]">
             {painPointCards.slice(0, 3).map((point, index) => (
               <motion.div
                 key={point.id}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.6 + index * 0.1 }}
-                className="bg-white p-4 2xl:p-5 rounded-lg 2xl:rounded-xl border border-gray-200 hover:shadow-lg hover:scale-105 transition-all duration-300"
+                className="bg-white p-3 sm:p-4 2xl:p-5 rounded-lg 2xl:rounded-xl border border-gray-200 hover:shadow-lg hover:scale-105 transition-all duration-300"
               >
-                <div className="flex flex-col items-center text-center space-y-2 2xl:space-y-3">
+                <div className="flex flex-row lg:flex-col items-center lg:text-center gap-3 lg:gap-2 2xl:gap-3">
                   {/* 图标 */}
-                  <div className={`w-12 h-12 2xl:w-14 2xl:h-14 ${point.bgColor} rounded-full flex items-center justify-center`}>
-                    <point.icon className={point.iconColor} size={24} />
+                  <div className={`w-10 h-10 sm:w-12 sm:h-12 2xl:w-14 2xl:h-14 ${point.bgColor} rounded-full flex items-center justify-center flex-shrink-0`}>
+                    <point.icon className={point.iconColor} size={20} />
                   </div>
-                  
-                  {/* 标题 */}
-                  <p className="text-gray-900 font-semibold text-base 2xl:text-lg">
-                    {point.title}
-                  </p>
-                  
-                  {/* 向下箭头 */}
-                  <div className="text-gray-300 text-base 2xl:text-lg">↓</div>
-                  
-                  {/* CTA文案 */}
-                  <p className="text-gray-500 text-xs 2xl:text-sm">
-                    {point.cta}
-                  </p>
+
+                  <div className="flex-1 lg:flex-none">
+                    {/* 标题 */}
+                    <p className="text-gray-900 font-semibold text-sm sm:text-base 2xl:text-lg">
+                      {point.title}
+                    </p>
+
+                    {/* 向下箭头 - 桌面端显示 */}
+                    <div className="hidden lg:block text-gray-300 text-base 2xl:text-lg">↓</div>
+
+                    {/* CTA文案 */}
+                    <p className="text-gray-500 text-xs 2xl:text-sm mt-1 lg:mt-0">
+                      {point.cta}
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             ))}
           </div>
+        </motion.div>
+
+        {/* 移动端CTA按钮 - 仅在移动端显示 */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.9 }}
+          className="flex justify-center mt-6 lg:hidden"
+        >
+          <Button
+            variant="primary"
+            size="lg"
+            className="px-6 py-3 text-base font-bold"
+            onClick={handleContactClick}
+          >
+            🎁 免费领取诊断报告
+          </Button>
         </motion.div>
       </div>
 

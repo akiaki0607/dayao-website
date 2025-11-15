@@ -21,7 +21,7 @@ export default function Container({
   };
 
   return (
-    <div className={cn("mx-auto px-4 sm:px-6 lg:px-12 xl:px-16", sizes[size], className)}>
+    <div className={cn("mx-auto px-3 xs:px-4 sm:px-6 lg:px-12 xl:px-16", sizes[size], className)}>
       {children}
     </div>
   );
