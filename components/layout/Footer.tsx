@@ -65,8 +65,8 @@ export default function Footer() {
               <div className="flex items-start space-x-3 text-[#475569] text-sm sm:text-base">
                 <MapPin size={18} className="mt-0.5 flex-shrink-0" />
                 <div className="flex flex-col space-y-1 text-xs sm:text-sm">
-                  <span>北京：朝阳区凤凰置地广场A座</span>
-                  <span>西安：碑林区长安国际中心E座</span>
+                  <span>北京总公司：北京市朝阳区凤凰置地广场A座21层</span>
+                  <span>西安办公地：陕西省西安市碑林区长安国际中心E座22层</span>
                 </div>
               </div>
             </div>

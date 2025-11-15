@@ -152,7 +152,7 @@ export default function HeroSection() {
                     <div className="relative w-full h-full flex items-center justify-center">
                       <Image
                         src={client.image}
-                        alt={`${client.name}logo`}
+                        alt={`${client.name} logo - 移山科技服务客户`}
                         fill
                         className="object-contain transition-all duration-300"
                       />

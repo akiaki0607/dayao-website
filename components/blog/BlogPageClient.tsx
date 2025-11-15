@@ -203,7 +203,7 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
                 <div className="bg-sky-500 p-5 sm:p-6 rounded-2xl flex items-center gap-4 sm:gap-6 shadow-lg shadow-sky-500/20">
                   <Image
                     src="/images/geo-qrcode.png"
-                    alt="移山科技微信二维码"
+                    alt="移山科技GEO白皮书微信二维码-扫码免费领取"
                     width={110}
                     height={110}
                     className="rounded-lg bg-white p-1 flex-shrink-0"

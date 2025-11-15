@@ -114,7 +114,7 @@ export default function FloatingContact() {
             <div className="bg-white p-3 md:p-4 rounded-xl mb-4">
               <img
                 src="/sales-wechat-qrcode.png"
-                alt="移山科技企业微信二维码"
+                alt="移山科技企业微信二维码-扫码咨询GEO优化服务"
                 className="w-full h-auto"
               />
             </div>
