@@ -11,13 +11,17 @@ export interface BlogPost {
   category: string;
   readTime: string;
   tags: string[];
+  content?: string;
+}
+
+export interface BlogPostFull extends BlogPost {
   content: string;
 }
 
 const postsDirectory = path.join(process.cwd(), "content/blog");
 
 /**
- * 获取所有博客文章
+ * 获取所有博客文章（不包含完整内容，用于列表页面）
  */
 export function getAllBlogPosts(): BlogPost[] {
   // 确保目录存在
@@ -32,7 +36,7 @@ export function getAllBlogPosts(): BlogPost[] {
       const slug = fileName.replace(/\.md$/, "");
       const fullPath = path.join(postsDirectory, fileName);
       const fileContents = fs.readFileSync(fullPath, "utf8");
-      const { data, content } = matter(fileContents);
+      const { data } = matter(fileContents);
 
       return {
         slug,
@@ -43,7 +47,7 @@ export function getAllBlogPosts(): BlogPost[] {
         category: data.category || "GEO",
         readTime: data.readTime || "5分钟",
         tags: data.tags || [],
-        content,
+        // 不加载content - 用于性能优化
       } as BlogPost;
     });
 
@@ -58,9 +62,9 @@ export function getAllBlogPosts(): BlogPost[] {
 }
 
 /**
- * 根据 slug 获取单篇博客文章
+ * 根据 slug 获取单篇博客文章（包含完整内容）
  */
-export function getBlogPostBySlug(slug: string): BlogPost | null {
+export function getBlogPostBySlug(slug: string): BlogPostFull | null {
   try {
     const fullPath = path.join(postsDirectory, `${slug}.md`);
     const fileContents = fs.readFileSync(fullPath, "utf8");
@@ -76,7 +80,7 @@ export function getBlogPostBySlug(slug: string): BlogPost | null {
       readTime: data.readTime || "5分钟",
       tags: data.tags || [],
       content,
-    } as BlogPost;
+    } as BlogPostFull;
   } catch (error) {
     return null;
   }
