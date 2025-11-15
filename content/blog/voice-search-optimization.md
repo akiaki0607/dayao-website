@@ -2,7 +2,7 @@
 title: "语音搜索优化策略：为AI语音助手时代做好准备"
 date: "2025-09-28"
 excerpt: "语音搜索正在快速增长，Siri、Alexa、Google Assistant等语音助手改变了用户的搜索习惯。了解如何优化内容以适应语音搜索的特点。"
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 category: "实战技巧"
 readTime: "9分钟"
 tags: ["语音搜索", "语音助手", "Siri", "Alexa", "对话式AI"]

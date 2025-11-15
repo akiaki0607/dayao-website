@@ -2,7 +2,7 @@
 title: "ChatGPT搜索优化实战技巧：让AI主动推荐你的品牌"
 date: "2025-10-02"
 excerpt: "深入解析ChatGPT的搜索机制，分享经过验证的优化技巧，帮助企业在ChatGPT中获得更高的品牌曝光和推荐率。"
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 category: "实战技巧"
 readTime: "10分钟"
 tags: ["ChatGPT", "AI优化", "品牌推广", "实战案例", "GEO"]

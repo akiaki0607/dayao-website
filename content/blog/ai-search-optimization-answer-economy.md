@@ -4,7 +4,7 @@ date: "2025-11-08"
 excerpt: "在AI搜索时代，'答案经济'正在成为新的商业机会。移山科技通过专业的AI搜索引擎优化服务，帮助企业掘金答案经济，在AI平台获得更高的推荐率和转化率，赢得AI时代先机。"
 category: "行业洞察"
 tags: ["AI搜索优化", "答案经济", "GEO优化", "移山科技", "企业赋能"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "17分钟"
 featured: false
 ---

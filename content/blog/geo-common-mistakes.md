@@ -4,7 +4,7 @@ date: "2025-10-09"
 excerpt: "总结GEO优化实践中最常见的10大误区，提供详细的错误案例、正确做法和避坑指南，帮助企业少走弯路，快速实现GEO优化效果。"
 category: "GEO基础"
 tags: ["常见误区", "避坑指南", "最佳实践", "经验总结", "实战案例"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "11分钟"
 featured: false
 ---

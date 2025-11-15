@@ -2,7 +2,7 @@
 title: "什么是GEO | 生成式引擎优化vs传统SEO | 移山科技"
 description: "在AI搜索时代，传统SEO优化已经不够。GEO（Generative Engine Optimization）正在成为企业数字营销的新战场。"
 date: "2025-10-25"
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 category: "行业洞察"
 tags: ["GEO", "SEO", "AI搜索"]
 ---

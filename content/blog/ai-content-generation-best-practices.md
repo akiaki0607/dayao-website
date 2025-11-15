@@ -2,7 +2,7 @@
 title: "AI内容生成最佳实践：如何创作既适合人类又适合AI的内容"
 date: "2025-10-01"
 excerpt: "探讨如何利用AI工具高效创作内容，同时确保内容质量符合GEO标准，在AI搜索引擎中获得更好的表现。"
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 category: "内容策略"
 readTime: "10分钟"
 tags: ["AI内容", "内容创作", "GPT-4", "内容质量", "GEO"]

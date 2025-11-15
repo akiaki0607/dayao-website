@@ -2,7 +2,7 @@
 title: "SaaS企业GEO成功案例分析：3个月提升品牌提及率300%"
 date: "2025-09-27"
 excerpt: "深度剖析一家B2B SaaS企业如何通过系统化的GEO策略，在3个月内将品牌在AI搜索中的提及率从5%提升到65%，带来显著的业务增长。"
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 category: "案例研究"
 readTime: "13分钟"
 tags: ["案例研究", "SaaS", "GEO", "B2B营销", "成功案例"]

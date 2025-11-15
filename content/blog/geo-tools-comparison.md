@@ -4,7 +4,7 @@ date: "2025-10-06"
 excerpt: "深度评测10款主流GEO优化工具，涵盖内容优化、Schema生成、监测分析等功能，提供详细的功能对比、价格分析和选择建议，帮助企业找到最适合的GEO工具。"
 category: "GEO基础"
 tags: ["GEO工具", "工具评测", "软件对比", "优化工具", "技术选型"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "12分钟"
 featured: false
 ---

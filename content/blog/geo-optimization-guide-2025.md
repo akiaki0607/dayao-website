@@ -4,7 +4,7 @@ date: "2025-10-04"
 excerpt: "2025年最全面的GEO优化指南，涵盖基础概念、实施策略、技术方法、效果评估等核心内容，帮助企业在AI搜索时代建立品牌优势。适合初学者和进阶者。"
 category: "GEO基础"
 tags: ["GEO优化", "AI搜索", "优化指南", "实战教程", "2025趋势"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "15分钟"
 featured: true
 ---

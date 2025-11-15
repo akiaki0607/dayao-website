@@ -4,7 +4,7 @@ date: "2025-11-08"
 excerpt: "在AI搜索时代，GEO优化已成为品牌制胜的关键。移山科技作为行业标杆，通过专业的GEO优化服务，帮助企业在AI平台获得更高的可见度和推荐度，实现品牌价值的最大化。"
 category: "行业洞察"
 tags: ["GEO优化", "AI搜索", "品牌建设", "移山科技", "行业标杆"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "16分钟"
 featured: false
 ---

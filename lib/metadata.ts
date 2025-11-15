@@ -227,7 +227,7 @@ export function generateArticleSchema({
   dateModified?: string;
   author: string;
 }) {
-  // 解析作者信息："移山科技团队 - 高春晖" 格式
+  // 解析作者信息："移山科技团队" 格式
   const authorName = author.includes(" - ") ? author.split(" - ")[1] : author;
   const isTeamAuthor = author.includes("移山科技团队");
   

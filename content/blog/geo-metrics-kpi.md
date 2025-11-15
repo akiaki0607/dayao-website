@@ -4,7 +4,7 @@ date: "2025-10-07"
 excerpt: "建立完整的GEO效果评估体系，包含12个核心指标、计算方法、监测工具、优化建议，帮助企业量化GEO投入产出比，实现数据驱动的优化决策。"
 category: "GEO基础"
 tags: ["GEO指标", "KPI体系", "效果评估", "数据分析", "ROI计算"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "10分钟"
 featured: false
 ---

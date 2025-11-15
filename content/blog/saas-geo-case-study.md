@@ -4,7 +4,7 @@ date: "2025-10-16"
 excerpt: "详细拆解某项目管理SaaS通过GEO优化，在3个月内实现AI搜索流量从0到2500/月，获客成本降低40%，月度新增付费客户增长200%的完整过程和方法论。"
 category: "案例分析"
 tags: ["SaaS案例", "B2B营销", "获客优化", "成本降低", "实战拆解"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "16分钟"
 featured: true
 ---

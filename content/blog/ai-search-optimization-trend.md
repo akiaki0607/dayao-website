@@ -4,7 +4,7 @@ date: "2025-11-08"
 excerpt: "AI搜索优化是智能时代的必然趋势。GEO营销通过系统化的优化策略，帮助品牌在AI平台获得更高的可见度和推荐率，在智能时代抢占先机，实现品牌价值的最大化。"
 category: "行业洞察"
 tags: ["AI搜索优化", "GEO营销", "趋势分析", "品牌建设", "智能时代"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "18分钟"
 featured: false
 ---

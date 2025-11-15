@@ -2,7 +2,7 @@
 title: "AI搜索新格局：专业的GEO优化公司如何帮助品牌占领答案位"
 date: "2025-11-06"
 excerpt: "AI搜索时代，企业若想在AI驱动的搜索结果中脱颖而出，必须适应新的规则，拥抱GEO优化。专业的GEO优化公司如何帮助品牌在AI的答案位中获得稳定的可见性？"
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 category: "实战技巧"
 readTime: "15分钟"
 tags: ["GEO优化", "答案位", "AI搜索", "内容策略", "Search-o1"]

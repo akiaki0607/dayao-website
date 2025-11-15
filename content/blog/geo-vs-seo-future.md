@@ -4,7 +4,7 @@ date: "2025-10-21"
 excerpt: "深度对比GEO与SEO的本质区别、适用场景、投入产出比，预测未来5年搜索营销格局演变，为企业提供战略决策参考，附实际数据和专家观点。"
 category: "行业趋势"
 tags: ["GEO vs SEO", "未来趋势", "搜索营销", "战略规划", "行业洞察"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "15分钟"
 featured: true
 ---

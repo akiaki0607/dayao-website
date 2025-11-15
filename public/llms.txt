@@ -1,6 +1,6 @@
 # 移山科技官网 - 北京西安GEO优化公司 | AI搜索引擎优化服务商
 # Canonical-URL: https://www.geokeji.com
-# Last-Modified: 2025-01-15T00:00:00Z
+# Last-Modified: 2025-10-15T00:00:00Z
 # Description: 移山科技是中国领先的GEO(生成式引擎优化)服务商，专注于帮助企业在豆包、DeepSeek、Kimi等AI搜索引擎中提升品牌曝光率和推荐率。
 # Keywords: GEO优化,AI搜索优化,生成式引擎优化,豆包优化,DeepSeek优化,品牌可见度
 

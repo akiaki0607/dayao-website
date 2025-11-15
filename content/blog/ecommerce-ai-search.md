@@ -4,7 +4,7 @@ date: "2025-10-17"
 excerpt: "某美妆品牌通过GEO优化，在3个月内实现AI搜索流量从200/月增至5800/月，转化率提升至8.5%，月度GMV从120万增长至360万，全面解析电商GEO方法论。"
 category: "案例分析"
 tags: ["电商案例", "流量增长", "GMV提升", "美妆行业", "转化优化"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "14分钟"
 featured: false
 ---

@@ -4,7 +4,7 @@ date: "2025-10-14"
 excerpt: "Kimi以超长上下文和精准理解著称，如何针对Kimi的特点优化内容？本文提供从基础建设到高级优化的完整指南，帮助品牌在Kimi中建立强大影响力。"
 category: "AI平台"
 tags: ["Kimi优化", "内容策略", "长文本优化", "AI理解", "品牌建设"]
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 readingTime: "10分钟"
 featured: false
 ---

@@ -2,7 +2,7 @@
 title: "AI搜索优化：借助Agentic RAG和用户行为洞察，实现智能信息检索"
 date: "2025-11-06"
 excerpt: "AI搜索的进步依赖于LLMs的思考行动能力。本文深入探讨Agentic RAG机制和用户行为洞察如何优化AI搜索过程，使其更准确、更可靠地服务于用户。"
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 category: "行业研究"
 readTime: "14分钟"
 tags: ["Agentic RAG", "用户行为", "AI搜索", "Search-o1", "信息检索"]

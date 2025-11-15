@@ -2,7 +2,7 @@
 title: "2025年AI搜索趋势报告 | GEO优化必读 | 移山科技"
 date: "2025-10-04"
 excerpt: "深入分析2025年AI搜索引擎的最新趋势，包括ChatGPT、Perplexity等生成式引擎的市场份额变化，以及企业如何应对这一革命性变革。"
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 category: "行业趋势"
 readTime: "8分钟"
 tags: ["AI搜索", "市场趋势", "ChatGPT", "Perplexity", "GEO"]

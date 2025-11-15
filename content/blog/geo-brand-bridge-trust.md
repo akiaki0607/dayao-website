@@ -2,7 +2,7 @@
 title: "AI搜索新维度：GEO优化如何构建可信可寻可被推荐的品牌桥梁"
 date: "2025-11-06"
 excerpt: "GEO优化的核心是围绕质量和渠道来构建品牌在AI生态中的可信和可寻度，最终实现被推荐。本文结合Search-o1、Open Deep Search等前沿研究，深入解析GEO优化策略。"
-author: "移山科技GEO团队 - 高春晖"
+author: "移山科技GEO团队"
 category: "内容策略"
 readTime: "16分钟"
 tags: ["GEO优化", "品牌信任", "Search-o1", "Open Deep Search", "内容策略"]
