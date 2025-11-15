@@ -28,7 +28,16 @@ const notoSansSC = Noto_Sans_SC({
   adjustFontFallback: true,
 });
 
-export const metadata: Metadata = generateMetadata({});
+export const metadata: Metadata = {
+  ...generateMetadata({}),
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32', type: 'image/x-icon' },
+      { url: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
+    ],
+    apple: '/favicon.ico',
+  },
+};
 
 export function generateViewport() {
   return {
