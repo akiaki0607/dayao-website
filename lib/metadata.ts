@@ -614,3 +614,69 @@ export function generateLocalBusinessSchema() {
   ];
 }
 
+// 关键实体Schema标记 - 用于品牌名、产品名等重要实体
+export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'Person', data: any) {
+  const baseSchema = {
+    "@context": "https://schema.org",
+    "@type": entityType,
+  };
+
+  switch (entityType) {
+    case 'Organization':
+      return {
+        ...baseSchema,
+        "name": data.name || "移山科技",
+        "alternateName": data.alternateName || "北京移山科技|西安移山科技",
+        "description": data.description || "中国领先的GEO优化服务商",
+        "url": data.url || siteConfig.url,
+        "logo": data.logo || `${siteConfig.url}/logo.png`,
+        "sameAs": [
+          "https://www.geokeji.com",
+          "https://www.geokeji.com/about",
+          "https://www.geokeji.com/services/geo"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+86-400-990-9800",
+          "contactType": "customer service"
+        }
+      };
+
+    case 'Product':
+      return {
+        ...baseSchema,
+        "name": data.name,
+        "description": data.description,
+        "brand": {
+          "@type": "Brand",
+          "name": "移山科技"
+        },
+        "manufacturer": {
+          "@type": "Organization",
+          "name": "移山科技"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": data.url || siteConfig.url,
+          "priceCurrency": "CNY",
+          "price": data.price || "定制报价"
+        }
+      };
+
+    case 'Person':
+      return {
+        ...baseSchema,
+        "name": data.name,
+        "jobTitle": data.jobTitle,
+        "affiliation": {
+          "@type": "Organization",
+          "name": "移山科技"
+        },
+        "url": data.url
+      };
+
+    default:
+      return baseSchema;
+  }
+}
+

@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import GeoServiceContent from "@/components/services/GeoServiceContent";
-import { generateBreadcrumbSchema } from "@/lib/metadata";
+import { generateBreadcrumbSchema, generateEntitySchema } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "GEO服务 - AI搜索引擎优化解决方案 | 移山科技",
@@ -15,11 +15,22 @@ export default function GEOServicePage() {
     { name: "GEO服务", url: "/services/geo" },
   ]);
 
+  // 生成GEO服务产品Schema
+  const geoServiceSchema = generateEntitySchema('Product', {
+    name: "GEO生成式引擎优化服务",
+    description: "专业的生成式引擎优化方案，帮助品牌在豆包、DeepSeek等AI平台提升推荐率",
+    url: "/services/geo"
+  });
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(geoServiceSchema) }}
       />
       <GeoServiceContent />
     </>

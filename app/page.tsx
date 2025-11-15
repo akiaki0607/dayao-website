@@ -6,7 +6,7 @@ import ServicesSection from "@/components/sections/ServicesSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import BlogSection from "@/components/sections/BlogSection";
 import CTASection from "@/components/sections/CTASection";
-import { generateWebSiteSchema, generateBreadcrumbSchema } from "@/lib/metadata";
+import { generateWebSiteSchema, generateBreadcrumbSchema, generateEntitySchema } from "@/lib/metadata";
 import { getLatestPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const websiteSchema = generateWebSiteSchema();
   const latestPosts = getLatestPosts(3);
-  
+
   // 首页导航面包屑 - 推荐关键页面给搜索引擎
   const navigationSchema = generateBreadcrumbSchema([
     { name: "首页", url: "/" },
@@ -25,6 +25,13 @@ export default function HomePage() {
     { name: "观点洞察", url: "/blog" },
     { name: "免费咨询", url: "/contact" }
   ]);
+
+  // 生成组织/品牌Schema
+  const organizationSchema = generateEntitySchema('Organization', {
+    name: "移山科技",
+    alternateName: "北京移山科技|西安移山科技|移山文化",
+    description: "中国领先的GEO(生成式引擎优化)服务商，专注于帮助企业在AI搜索时代实现品牌增长"
+  });
 
   return (
     <>
@@ -35,6 +42,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(navigationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
       {/* SEO友好的隐藏H1标签 */}
       <h1 className="sr-only">移山科技官网 - 北京西安GEO优化公司 | 中国领先的AI搜索引擎优化服务商</h1>
