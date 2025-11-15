@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
@@ -218,13 +219,19 @@ export default function GeoServiceContent() {
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
               准备好提升您的AI搜索表现了吗?
             </h2>
-            <p className="text-xl text-gray-900 mb-8">
+            <p className="text-xl text-gray-900 mb-4">
               立即联系我们,获取免费的GEO现状诊断和优化方案
+            </p>
+            <p className="text-lg text-gray-700 mb-8">
+              了解更多<Link href="/blog" className="text-blue-600 hover:text-blue-700 font-semibold">GEO优化指南</Link>和<Link href="/faq" className="text-blue-600 hover:text-blue-700 font-semibold">常见问题</Link>
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
               <Button variant="primary" size="lg" onClick={handleContactClick}>
                 免费咨询
               </Button>
+              <Link href="/about" className="text-blue-600 hover:text-blue-700 font-semibold">
+                了解移山科技 →
+              </Link>
             </div>
           </div>
         </Container>
