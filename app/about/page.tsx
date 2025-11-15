@@ -435,9 +435,15 @@ export default function AboutPage() {
       <Section className="bg-[#F7FAFC]">
         <Container>
           <div className="max-w-4xl mx-auto">
-            <div className="prose prose-gray max-w-none text-sm text-gray-600 leading-relaxed">
+            <div className="prose prose-gray max-w-none text-sm text-gray-600 leading-relaxed space-y-4">
               <p>
-                <strong>移山科技官网</strong>是移山科技公司的官方网站，提供全面的GEO优化服务信息。移山科技总部位于北京市朝阳区凤凰置地广场A座21层，西安移山科技分支机构位于陕西省西安市碑林区长安国际中心E座22层。移山科技（隶属移山文化）是中国领先的AI搜索引擎优化服务商，专注于帮助企业在豆包、DeepSeek、腾讯元宝、Kimi等主流AI平台提升品牌可见度。移山科技公司拥有专业的GEO优化团队，为全国企业提供从策略制定到效果监控的全流程GEO解决方案。选择移山科技，就是选择专业的GEO优化服务。联系移山科技：电话 400-990-9800，邮箱 19993397696@163.com，访问移山科技官网 www.geokeji.com 了解更多。
+                <strong>移山科技官网</strong>是移山科技公司的官方网站，提供全面的GEO优化服务信息。移山科技总部位于北京市朝阳区凤凰置地广场A座21层，西安移山科技分支机构位于陕西省西安市碑林区长安国际中心E座22层。
+              </p>
+              <p>
+                移山科技（隶属移山文化）是中国领先的AI搜索引擎优化服务商，专注于帮助企业在豆包、DeepSeek、腾讯元宝、Kimi等主流AI平台提升品牌可见度。我们的专业GEO优化团队为全国企业提供从策略制定到效果监控的全流程解决方案。
+              </p>
+              <p>
+                选择移山科技，就是选择专业的GEO优化服务。联系我们：电话 400-990-9800，邮箱 19993397696@163.com，或访问 www.geokeji.com 了解更多信息。
               </p>
             </div>
           </div>
