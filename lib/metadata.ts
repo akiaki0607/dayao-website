@@ -645,21 +645,46 @@ export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'P
     case 'Product':
       return {
         ...baseSchema,
+        "@id": data.id || `${siteConfig.url}/services/geo`,
         "name": data.name,
         "description": data.description,
+        "image": data.image,
         "brand": {
           "@type": "Brand",
           "name": "移山科技"
         },
         "manufacturer": {
           "@type": "Organization",
-          "name": "移山科技"
+          "name": "移山科技",
+          "url": siteConfig.url
         },
+        ...(data.aggregateRating && { aggregateRating: data.aggregateRating }),
+        ...(data.reviews && { reviews: data.reviews }),
         "offers": {
           "@type": "Offer",
           "url": data.url || siteConfig.url,
           "priceCurrency": "CNY",
-          "price": data.price || "定制报价"
+          "price": data.price || "定制报价",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "Organization",
+            "name": "移山科技"
+          }
+        },
+        ...(data.features && { "hasPart": data.features.map((feature: any) => ({
+          "@type": "Thing",
+          "name": feature.title || feature,
+          "description": feature.description || feature
+        })) }),
+        ...(data.serviceArea && { "areaServed": data.serviceArea }),
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": `${siteConfig.url}/contact`,
+            "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
+          },
+          "name": "咨询GEO优化服务"
         }
       };
 
@@ -678,5 +703,31 @@ export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'P
     default:
       return baseSchema;
   }
+}
+
+// 服务集合Schema - 用于描述多个相关服务
+export function generateServiceCollectionSchema(services: any[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": services.map((service, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "Service",
+        "@id": service.id || `${siteConfig.url}/services/${service.slug}`,
+        "name": service.name,
+        "description": service.description,
+        "image": service.image,
+        "provider": {
+          "@type": "Organization",
+          "name": "移山科技",
+          "url": siteConfig.url
+        },
+        "areaServed": service.areaServed || "CN",
+        "availableLanguage": ["zh-CN"]
+      }
+    }))
+  };
 }
 

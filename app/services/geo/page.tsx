@@ -19,7 +19,26 @@ export default function GEOServicePage() {
   const geoServiceSchema = generateEntitySchema('Product', {
     name: "GEO生成式引擎优化服务",
     description: "专业的生成式引擎优化方案，帮助品牌在豆包、DeepSeek等AI平台提升推荐率",
-    url: "/services/geo"
+    url: "/services/geo",
+    serviceArea: "CN",
+    features: [
+      {
+        title: "AI内容智能生成",
+        description: "基于大语言模型的智能内容创作，精准匹配AI搜索意图"
+      },
+      {
+        title: "GEO搜索优化",
+        description: "针对豆包、DeepSeek、腾讯元宝、Kimi等AI搜索引擎的专业优化"
+      },
+      {
+        title: "数据洞察分析",
+        description: "深度追踪AI搜索表现数据，提供可视化报表和优化建议"
+      },
+      {
+        title: "品牌声誉管理",
+        description: "监控和优化品牌在AI对话中的呈现方式"
+      }
+    ]
   });
 
   return (
