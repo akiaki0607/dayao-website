@@ -4,7 +4,7 @@ import Section from "@/components/ui/Section";
 
 export const metadata: Metadata = {
   title: "服务条款 - 移山科技",
-  description: "移山科技服务条款，规定使用我们网站和服务的条件。",
+  description: "移山科技服务条款与协议：详细规定您使用我们网站、GEO优化服务的条件和权利义务。了解服务范围、付费政策、知识产权、责任限制和争议解决机制，确保双方权益明确。",
   robots: "index, follow",
 };
 

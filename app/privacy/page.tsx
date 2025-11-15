@@ -4,8 +4,7 @@ import Section from "@/components/ui/Section";
 
 export const metadata: Metadata = {
   title: "隐私政策 - 移山科技",
-  description:
-    "移山科技隐私政策，说明我们如何收集、使用和保护您的个人信息。",
+  description: "移山科技隐私政策声明：详细说明我们如何收集、使用、保护和管理您的个人信息。我们承诺保护您的数据安全，遵守中国个人信息保护法（PIPL）和其他相关法律法规，确保您的隐私权得到充分尊重和保护。",
   robots: "index, follow",
 };
 

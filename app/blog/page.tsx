@@ -1,6 +1,12 @@
+import { Metadata } from "next";
 import { getAllBlogPosts, getAllCategories } from "@/lib/blog";
 import BlogPageClient from "@/components/blog/BlogPageClient";
 import { generateCollectionPageSchema } from "@/lib/metadata";
+
+export const metadata: Metadata = {
+  title: "GEO知识库 - AI搜索优化指南与行业洞察 | 移山科技",
+  description: "移山科技GEO知识库：深度解析AI搜索引擎优化策略、豆包/DeepSeek/Kimi品牌提及率提升技巧，分享GEO最佳实践和行业洞察，帮助企业掌握AI时代的品牌增长方法论。"
+};
 
 // 服务端组件 - 负责获取数据
 export default function BlogPage() {

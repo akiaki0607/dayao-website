@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import HeroSection from "@/components/sections/HeroSection";
 import LogoWall from "@/components/sections/LogoWall";
 import CasesShowcaseSection from "@/components/sections/CasesShowcaseSection";
@@ -7,6 +8,11 @@ import BlogSection from "@/components/sections/BlogSection";
 import CTASection from "@/components/sections/CTASection";
 import { generateWebSiteSchema, generateBreadcrumbSchema } from "@/lib/metadata";
 import { getLatestPosts } from "@/lib/blog";
+
+export const metadata: Metadata = {
+  title: "GEO优化服务 - AI搜索引擎优化 | 移山科技",
+  description: "移山科技是中国领先的GEO(生成式引擎优化)服务商，专业提供AI搜索优化方案。帮助企业在豆包、DeepSeek、Kimi等AI平台提升品牌曝光率，3个月内平均增长350%。立即咨询获取免费GEO诊断报告。",
+};
 
 export default function HomePage() {
   const websiteSchema = generateWebSiteSchema();
