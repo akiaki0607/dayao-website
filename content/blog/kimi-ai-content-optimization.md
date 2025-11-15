@@ -258,7 +258,7 @@ Kimi优化核心：
 ---
 
 📞 移山科技Kimi优化服务  
-📧 邮箱：19993397696@163.com  
+📧 邮箱：service@geokeji.com  
 🌐 官网：www.geokeji.com
 
 **关键词：** Kimi优化、长文本优化、内容策略、AI理解、品牌建设、移山科技、GEO优化

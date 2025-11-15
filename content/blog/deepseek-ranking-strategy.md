@@ -278,7 +278,7 @@ DeepSeek优化核心：
 ---
 
 📞 移山科技提供DeepSeek专项优化服务  
-📧 邮箱：19993397696@163.com  
+📧 邮箱：service@geokeji.com  
 🌐 官网：www.geokeji.com
 
 **关键词：** DeepSeek优化、技术平台、开源策略、GitHub、技术社区、API文档、移山科技、算法解析、技术品牌

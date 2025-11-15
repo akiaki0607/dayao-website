@@ -407,7 +407,7 @@ export default function AboutPage() {
                     <Mail className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="font-bold text-gray-900 mb-2">移山科技邮箱</h3>
-                  <p className="text-gray-700">19993397696@163.com</p>
+                  <p className="text-gray-700">service@geokeji.com</p>
                 </div>
 
                 <div className="text-center">
@@ -446,7 +446,7 @@ export default function AboutPage() {
                 移山科技（隶属移山文化）是中国领先的AI搜索引擎优化服务商，专注于帮助企业在豆包、DeepSeek、腾讯元宝、Kimi等主流AI平台提升品牌可见度。我们的专业GEO优化团队为全国企业提供从策略制定到效果监控的全流程解决方案。
               </p>
               <p>
-                选择移山科技，就是选择专业的GEO优化服务。联系我们：电话 400-990-9800，邮箱 19993397696@163.com，或访问 www.geokeji.com 了解更多信息。
+                选择移山科技，就是选择专业的GEO优化服务。联系我们：电话 400-990-9800，邮箱 service@geokeji.com，或访问 www.geokeji.com 了解更多信息。
               </p>
             </div>
           </div>

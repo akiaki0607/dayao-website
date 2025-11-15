@@ -211,7 +211,7 @@ https://www.geokeji.com/blog/ai-search-market-report-2025
 
 2. **联系移山科技技术支持**
    - 电话：400-990-9800
-   - 邮箱：19993397696@163.com
+   - 邮箱：service@geokeji.com
 
 3. **参考配置文档**
    - SEO_GEO_OPTIMIZATION_SUMMARY.md

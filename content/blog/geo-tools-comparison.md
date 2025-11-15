@@ -560,7 +560,7 @@ featured: false
 - ✅ 一站式GEO解决方案
 
 📞 联系我们：400-990-9800  
-📧 邮箱：19993397696@163.com  
+📧 邮箱：service@geokeji.com  
 🌐 官网：www.geokeji.com
 
 **关键词：** GEO工具、工具评测、软件对比、llms.txt工具、Schema生成器、GEO监测、内容优化、移山科技、工具选择、性价比分析

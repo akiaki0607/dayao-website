@@ -240,7 +240,7 @@ featured: false
 ---
 
 📞 移山科技提供腾讯元宝专项优化  
-📧 邮箱：19993397696@163.com  
+📧 邮箱：service@geokeji.com  
 🌐 官网：www.geokeji.com
 
 **关键词：** 腾讯元宝、微信生态、公众号优化、视频号、小程序、GEO优化、移山科技、流量增长

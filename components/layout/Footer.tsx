@@ -60,7 +60,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-3 text-[#475569] text-sm sm:text-base">
                 <Mail size={18} />
-                <span>19993397696@163.com</span>
+                <span>service@geokeji.com</span>
               </div>
               <div className="flex items-start space-x-3 text-[#475569] text-sm sm:text-base">
                 <MapPin size={18} className="mt-0.5 flex-shrink-0" />

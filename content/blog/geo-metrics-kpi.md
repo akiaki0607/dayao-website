@@ -585,7 +585,7 @@ _hmt.push(['_trackEvent', 'conversion', 'ai_lead', 'form_submit']);
 ---
 
 📞 联系我们：400-990-9800  
-📧 邮箱：19993397696@163.com  
+📧 邮箱：service@geokeji.com  
 🌐 官网：www.geokeji.com
 
 **关键词：** GEO指标、KPI体系、效果评估、品牌提及率、AI流量、转化率、ROI计算、数据分析、监测工具、移山科技

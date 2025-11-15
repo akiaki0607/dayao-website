@@ -191,7 +191,7 @@ export function generateOrganizationSchema() {
       availableLanguage: ["zh-CN", "en"],
       areaServed: "CN",
     },
-    email: "19993397696@163.com",
+    email: "service@geokeji.com",
     sameAs: [
       "https://twitter.com/yishan_tech",
       "https://www.linkedin.com/company/yishan-tech",
@@ -537,7 +537,7 @@ export function generateContactPageSchema() {
         "availableLanguage": ["zh-CN", "en"],
         "areaServed": "CN"
       },
-      "email": "19993397696@163.com"
+      "email": "service@geokeji.com"
     },
     "publisher": {
       "@type": "Organization",
@@ -558,7 +558,7 @@ export function generateLocalBusinessSchema() {
       "description": "移山科技北京总公司，提供专业的GEO优化和AI搜索引擎优化服务",
       "url": siteConfig.url,
       "telephone": "+86-400-990-9800",
-      "email": "19993397696@163.com",
+      "email": "service@geokeji.com",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "凤凰置地广场A座21层",
@@ -589,7 +589,7 @@ export function generateLocalBusinessSchema() {
       "description": "移山科技西安办公地，提供专业的GEO优化和AI搜索引擎优化服务",
       "url": siteConfig.url,
       "telephone": "+86-400-990-9800",
-      "email": "19993397696@163.com",
+      "email": "service@geokeji.com",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "长安国际中心E座22层",

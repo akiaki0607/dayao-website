@@ -122,7 +122,7 @@ export default function ContactPage() {
       "@type": "Organization",
       "name": "移山科技",
       "telephone": "+86-400-990-9800",
-      "email": "19993397696@163.com",
+      "email": "service@geokeji.com",
       "address": [
         {
           "@type": "PostalAddress",
@@ -394,7 +394,7 @@ export default function ContactPage() {
                           <h3 className="text-gray-900 font-semibold mb-1">
                             商务合作
                           </h3>
-                          <p className="text-gray-600">19993397696@163.com</p>
+                          <p className="text-gray-600">service@geokeji.com</p>
                           <p className="text-gray-500 text-sm">
                             24小时内回复
                           </p>
