@@ -350,7 +350,7 @@ export default function TermsPage() {
                     </a>
                   </li>
                   <li>
-                    <strong>联系地址：</strong>中国北京市
+                    <strong>联系地址：</strong>北京市朝阳区凤凰置地广场A座21层
                   </li>
                 </ul>
               </section>

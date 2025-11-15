@@ -27,12 +27,12 @@ export default function BlogPage() {
   });
 
   return (
-    <>
+    <div className="pt-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogCollectionSchema) }}
       />
       <BlogPageClient allPosts={allPosts} categories={categories} />
-    </>
+    </div>
   );
 }

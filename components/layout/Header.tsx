@@ -50,31 +50,34 @@ export default function Header() {
     >
       <Container>
         <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2 group">
-            <div className="text-xl sm:text-2xl font-bold text-violet-800 dark:text-violet-300 hover:opacity-90 transition-colors">
-              移山科技
-            </div>
-            <div className="text-xs text-[#64748B] hidden sm:block">
-              GEO专家
-            </div>
-          </Link>
+          {/* 左侧：Logo和导航 */}
+          <div className="flex items-center gap-12">
+            {/* Logo */}
+            <Link href="/" className="flex items-center space-x-2 group">
+              <div className="text-xl sm:text-2xl font-bold text-violet-800 dark:text-violet-300 hover:opacity-90 transition-colors">
+                移山科技
+              </div>
+              <div className="text-xs text-[#64748B] hidden sm:block">
+                GEO专家
+              </div>
+            </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-[#475569] hover:text-[#0EA5E9] transition-colors relative group"
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0EA5E9] group-hover:w-full transition-all duration-300" />
-              </Link>
-            ))}
-          </nav>
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center space-x-8">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-[#475569] hover:text-[#0EA5E9] transition-colors relative group"
+                >
+                  {link.name}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0EA5E9] group-hover:w-full transition-all duration-300" />
+                </Link>
+              ))}
+            </nav>
+          </div>
 
-          {/* CTA Button + Phone */}
+          {/* 右侧：电话和按钮 */}
           <div className="hidden lg:flex items-center space-x-4">
             <a
               href="tel:4009909800"
@@ -84,7 +87,7 @@ export default function Header() {
               <span>400-990-9800</span>
             </a>
             <Button variant="primary" size="md" onClick={handleContactClick}>
-              免费咨询
+              获取专属诊断
             </Button>
           </div>
 

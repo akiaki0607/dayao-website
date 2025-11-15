@@ -34,7 +34,7 @@ export default function HomePage() {
   });
 
   return (
-    <>
+    <div className="pt-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
@@ -53,7 +53,7 @@ export default function HomePage() {
       <TestimonialsSection />
       <BlogSection posts={latestPosts} />
       <CTASection />
-      
+
       {/* 页面底部公司简介文本块（SEO优化 - 品牌词密度增强） */}
       <section className="bg-gray-50 py-12 border-t border-gray-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -74,7 +74,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

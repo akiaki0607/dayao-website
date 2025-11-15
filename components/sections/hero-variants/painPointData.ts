@@ -15,24 +15,24 @@ export const painPointCards: PainPointCard[] = [
     icon: Search,
     iconColor: "text-blue-500",
     bgColor: "bg-blue-500/10",
-    title: "您的品牌在 AI 搜索里有曝光吗？",
-    cta: "诊断报告 10 秒知晓"
+    title: "AI搜索品牌曝光",
+    cta: "立即诊断"
   },
   {
     id: 2,
     icon: TrendingUp,
     iconColor: "text-orange-500",
     bgColor: "bg-orange-500/10",
-    title: "竞品靠 AI 搜索抢了多少客户？",
-    cta: "领报告看数据对比"
+    title: "竞品数据对比",
+    cta: "查看报告"
   },
   {
     id: 3,
     icon: Target,
     iconColor: "text-purple-500",
     bgColor: "bg-purple-500/10",
-    title: "如何 3 步拉升 AI 搜索排名？",
-    cta: "行业TOP3留资秘籍告诉您答案"
+    title: "3步提升排名",
+    cta: "获取方案"
   }
 ];
 

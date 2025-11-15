@@ -104,9 +104,9 @@ export default function GeoServiceContent() {
   };
 
   return (
-    <div className="pt-20">
+    <div className="">
       {/* Hero Section */}
-      <Section className="bg-transparent relative overflow-hidden">
+      <Section className="bg-transparent relative overflow-hidden py-12">
         <div className="absolute inset-0">
           <div className="absolute top-20 left-10 w-72 h-72 bg-[#635BFF]/10 rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#635BFF]/10 rounded-full blur-3xl" />

@@ -9,7 +9,7 @@ import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
-import { Mail, Phone, MapPin, Send, Sparkles, CheckCircle2, QrCode, Zap } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Sparkles, CheckCircle2, QrCode, Zap, Clock, Users } from "lucide-react";
 import { trackContactFormSubmit, trackEvent } from "@/lib/analytics";
 import { getSemParamsFromCookie, clearSemCookie } from "@/lib/cookie-utils";
 
@@ -28,6 +28,8 @@ type ContactFormData = z.infer<typeof contactFormSchema>;
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [timeLeft, setTimeLeft] = useState({ hours: 0, minutes: 0, seconds: 0 });
+  const [spotsLeft, setSpotsLeft] = useState(100);
   const searchParams = useSearchParams();
 
   const {
@@ -40,11 +42,49 @@ export default function ContactPage() {
   });
 
   const scrollToForm = () => {
-    const formSection = document.getElementById('contact-form');
-    if (formSection) {
-      formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const limitedOfferSection = document.getElementById('limited-offer');
+    if (limitedOfferSection) {
+      // 滚动到限时优惠区域，考虑header高度(80px)
+      const offset = limitedOfferSection.offsetTop - 100;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
     }
   };
+
+  // 倒计时逻辑 - 4小时循环，名额递减
+  useEffect(() => {
+    const updateCountdown = () => {
+      // 获取当前时间戳
+      const now = new Date().getTime();
+      // 4小时的毫秒数
+      const fourHours = 4 * 60 * 60 * 1000;
+      // 计算当前在哪个4小时周期内
+      const cycleNumber = Math.floor(now / fourHours);
+      // 计算当前周期的结束时间
+      const cycleEndTime = (cycleNumber + 1) * fourHours;
+      // 计算剩余时间
+      const difference = cycleEndTime - now;
+
+      // 计算时分秒
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      setTimeLeft({ hours, minutes, seconds });
+
+      // 计算剩余名额 - 指数衰减
+      // 每个周期从100开始，随时间递减
+      const cycleProgress = 1 - (difference / fourHours); // 0到1之间
+      const remainingSpots = Math.max(10, Math.floor(100 * Math.pow(1 - cycleProgress, 2)));
+      setSpotsLeft(remainingSpots);
+    };
+
+    // 初始更新
+    updateCountdown();
+    // 每秒更新
+    const interval = setInterval(updateCountdown, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   // 检测URL参数，自动滚动到表单区
   useEffect(() => {
@@ -148,7 +188,7 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
-      <div className="pt-20 bg-[#F7FAFC] min-h-screen">
+      <div className="pt-8 bg-[#F7FAFC] min-h-screen">
         {/* Hero Section */}
         <Section className="bg-[#F7FAFC]">
           <Container>
@@ -194,20 +234,9 @@ export default function ContactPage() {
                       <h2 className="text-2xl font-bold text-gray-900 mb-4">
                         免费咨询表单
                       </h2>
-                      
-                      {/* 限时优惠提示 */}
-                      <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-[#635BFF]/20 border border-[#635BFF]/40 rounded-lg shadow-lg">
-                        <div className="flex items-center justify-center gap-2">
-                          <Sparkles className="text-[#635BFF]" size={18} />
-                          <p className="text-gray-900 font-bold text-center text-sm sm:text-base md:text-lg">
-                            限前100位客户享免费GEO诊断服务
-                          </p>
-                          <Sparkles className="text-[#635BFF]" size={18} />
-                        </div>
-                      </div>
 
                       {/* 醒目二维码卡片 - 快速联系入口（轻蓝紫纯色，无渐变） */}
-                      <div className="mb-6 sm:mb-8 p-4 sm:p-6 bg-indigo-50 dark:bg-indigo-950/30 ring-1 ring-indigo-200/60 dark:ring-indigo-800/60 rounded-xl sm:rounded-2xl backdrop-blur-sm shadow-lg">
+                      <div className="mb-4 sm:mb-6 p-4 sm:p-6 bg-indigo-50 dark:bg-indigo-950/30 ring-1 ring-indigo-200/60 dark:ring-indigo-800/60 rounded-xl sm:rounded-2xl backdrop-blur-sm shadow-lg">
                         <div className="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
                           <div className="flex-1 text-center md:text-left">
                             <div className="flex items-center justify-center md:justify-start gap-2 mb-2 sm:mb-3">
@@ -234,6 +263,41 @@ export default function ContactPage() {
                             <p className="text-center text-gray-900 text-xs font-medium mt-2">
                               扫码立即咨询
                             </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 限时优惠提示 - 添加ID用于定位 */}
+                      <div id="limited-offer" className="mb-6 sm:mb-8 p-3 sm:p-4 bg-[#635BFF]/20 border border-[#635BFF]/40 rounded-lg shadow-lg">
+                        <div className="flex items-center justify-center gap-2 mb-2">
+                          <Sparkles className="text-[#635BFF]" size={18} />
+                          <p className="text-gray-900 font-bold text-center text-sm sm:text-base md:text-lg">
+                            限前100位客户享免费GEO诊断服务
+                          </p>
+                          <Sparkles className="text-[#635BFF]" size={18} />
+                        </div>
+
+                        {/* 倒计时和剩余名额 */}
+                        <div className="flex items-center justify-center gap-6 text-sm">
+                          <div className="flex items-center gap-1">
+                            <Clock className="text-[#635BFF]" size={16} />
+                            <span className="text-gray-700 font-medium">
+                              剩余时间：
+                              <span className="text-[#635BFF] font-bold">
+                                {String(timeLeft.hours).padStart(2, '0')}:
+                                {String(timeLeft.minutes).padStart(2, '0')}:
+                                {String(timeLeft.seconds).padStart(2, '0')}
+                              </span>
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Users className="text-[#635BFF]" size={16} />
+                            <span className="text-gray-700 font-medium">
+                              剩余名额：
+                              <span className={`font-bold ${spotsLeft <= 20 ? 'text-red-500' : 'text-[#635BFF]'}`}>
+                                {spotsLeft}/100
+                              </span>
+                            </span>
                           </div>
                         </div>
                       </div>

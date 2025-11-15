@@ -24,9 +24,9 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
     : allPosts.filter(post => post.category === selectedCategory);
 
   return (
-    <div className="pt-20 bg-[#F7FAFC] min-h-screen">
+    <div className="bg-[#F7FAFC] min-h-screen">
       {/* Hero Section */}
-      <Section className="bg-[#F7FAFC]">
+      <Section className="bg-[#F7FAFC] pt-8">
         <Container>
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center space-x-2 bg-[#C4B5FD]/20 border border-[#8B5CF6]/30 rounded-full px-4 py-2 mb-6">
