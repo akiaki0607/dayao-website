@@ -731,3 +731,85 @@ export function generateServiceCollectionSchema(services: any[]) {
   };
 }
 
+// Review Schema - 用于客户案例和评价
+export function generateReviewSchema(reviews: any[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AggregateRating",
+    "ratingValue": reviews.length > 0
+      ? (reviews.reduce((sum, r) => sum + (r.rating || 5), 0) / reviews.length).toFixed(1)
+      : "5",
+    "ratingCount": reviews.length,
+    "reviewCount": reviews.length,
+    "review": reviews.map((review) => ({
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": review.author || "客户",
+      },
+      "datePublished": review.date,
+      "description": review.description,
+      "name": review.title,
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": review.rating || 5,
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }))
+  };
+}
+
+// HowTo Schema - 用于教程和操作指南
+export function generateHowToSchema(data: any) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": data.title,
+    "description": data.description,
+    "image": data.image,
+    "totalTime": data.totalTime || "PT1H",
+    "estimatedCost": {
+      "@type": "PriceSpecification",
+      "priceCurrency": "CNY",
+      "price": data.cost || "0"
+    },
+    "step": (data.steps || []).map((step: any, index: number) => ({
+      "@type": "HowToStep",
+      "position": index + 1,
+      "name": step.name || step.title,
+      "text": step.description || step.text,
+      "image": step.image,
+      "url": step.url
+    })),
+    "tool": (data.tools || []).map((tool: any) => ({
+      "@type": "HowToTool",
+      "name": tool.name || tool
+    })),
+    "supply": (data.supplies || []).map((supply: any) => ({
+      "@type": "HowToSupply",
+      "name": supply.name || supply
+    }))
+  };
+}
+
+// FAQ Schema增强版本 - 支持更多FAQ
+export function generateDetailedFAQSchema(faqs: any[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
+        "author": faq.author && {
+          "@type": "Person",
+          "name": faq.author
+        }
+      }
+    }))
+  };
+}
+
