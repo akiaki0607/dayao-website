@@ -8,7 +8,6 @@ import Container from "../ui/Container";
 import { navigateToContactForm } from "@/lib/utils";
 import { trackCTAClick } from "@/lib/analytics";
 import PhoneMockupWithSideCards from "./hero-variants/PhoneMockupWithSideCards";
-import { TrendingUp, Percent, Clock } from "lucide-react";
 import { clients } from "@/lib/clients";
 
 export default function HeroSection() {
@@ -20,12 +19,12 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative flex items-center bg-gradient-to-br from-gray-50 to-white py-8">
+    <section className="relative flex items-center bg-gradient-to-br from-gray-50 to-white py-8 pb-16 lg:pb-8">
       <Container size="full" className="relative z-10">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            {/* 左侧内容 */}
-            <div className="order-2 lg:order-1">
+            {/* 左侧内容 - 移动端优先显示 */}
+            <div className="">
               {/* 顶部标签 - 响应式布局 */}
               <div className="flex flex-wrap gap-3 mb-6">
                 <motion.div
@@ -38,21 +37,7 @@ export default function HeroSection() {
                     <span className="text-white text-[10px] sm:text-xs font-bold">✓</span>
                   </div>
                   <span className="text-xs sm:text-sm text-gray-700">
-                    《GEO 生成引擎优化技术白皮书》发布单位
-                  </span>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className="inline-flex items-center gap-2 bg-purple-50 border border-purple-200 rounded-full px-3 py-1.5 sm:px-4 sm:py-2"
-                >
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-[10px] sm:text-xs font-bold">⚡</span>
-                  </div>
-                  <span className="text-xs sm:text-sm text-gray-700">
-                    前国务院专家与百度滴滴核心团队创建
+                    《2025 GEO 生成引擎优化技术白皮书》发布单位
                   </span>
                 </motion.div>
               </div>
@@ -62,7 +47,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 leading-tight"
+                className="text-4xl lg:text-5xl xl:text-6xl font-bold mb-8 mt-6 leading-relaxed"
               >
                 <span className="text-gray-900">让您的品牌成为</span>
                 <br />
@@ -76,49 +61,10 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-base lg:text-lg text-gray-600 mb-8"
+                className="text-base lg:text-lg text-gray-600 mb-10 leading-relaxed"
               >
-                覆盖 百度 AI、DeepSeek、豆包、元宝、Kimi 等主流 AI 平台，72 小时快速见效，
-                每日效果数据公开透明，让 AI 更懂您的品牌。
+                让您的品牌快速成为DeepSeek、豆包、腾讯元宝、Kimi等主流AI搜索平台的首选答案！
               </motion.p>
-
-              {/* 数据卡片 */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="grid grid-cols-3 gap-2 sm:gap-4 mb-8"
-              >
-                <div className="bg-white border border-gray-200 rounded-lg sm:rounded-xl p-2 sm:p-4 hover:shadow-lg transition-all">
-                  <div className="flex flex-col sm:flex-row items-center sm:gap-3">
-                    <TrendingUp className="w-4 sm:w-5 h-4 sm:h-5 text-blue-500 flex-shrink-0" />
-                    <div className="text-center sm:text-left">
-                      <div className="text-lg sm:text-2xl font-bold text-gray-900">+300%</div>
-                      <div className="text-[10px] sm:text-xs text-gray-500 mt-0.5 sm:mt-1">AI搜索推荐率</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white border border-gray-200 rounded-lg sm:rounded-xl p-2 sm:p-4 hover:shadow-lg transition-all">
-                  <div className="flex flex-col sm:flex-row items-center sm:gap-3">
-                    <Percent className="w-4 sm:w-5 h-4 sm:h-5 text-green-500 flex-shrink-0" />
-                    <div className="text-center sm:text-left">
-                      <div className="text-lg sm:text-2xl font-bold text-gray-900">99%</div>
-                      <div className="text-[10px] sm:text-xs text-gray-500 mt-0.5 sm:mt-1">客户满意度</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-white border border-gray-200 rounded-lg sm:rounded-xl p-2 sm:p-4 hover:shadow-lg transition-all">
-                  <div className="flex flex-col sm:flex-row items-center sm:gap-3">
-                    <Clock className="w-4 sm:w-5 h-4 sm:h-5 text-purple-500 flex-shrink-0" />
-                    <div className="text-center sm:text-left">
-                      <div className="text-lg sm:text-2xl font-bold text-gray-900">72h</div>
-                      <div className="text-[10px] sm:text-xs text-gray-500 mt-0.5 sm:mt-1">快速见效周期</div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
 
               {/* CTA 按钮 */}
               <motion.div
@@ -133,19 +79,20 @@ export default function HeroSection() {
                   onClick={handleContactClick}
                   className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
                 >
-                  免费咨询 GEO 优化专家 →
+                  获取诊断 →
                 </Button>
               </motion.div>
 
-              {/* 底部客户Logo */}
+              {/* 底部客户Logo - 恢复两列布局显示所有logo */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 }}
+                className="relative z-20"
               >
-                <p className="text-sm text-gray-500 mb-4">2000+ 企业的共同选择</p>
-                <div className="flex flex-wrap items-center gap-8">
-                  {clients.slice(0, 6).map((client, index) => {
+                <p className="text-xs text-gray-400 mb-4 opacity-50">我们的客户</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                  {clients.map((client) => {
                     // 根据不同的品牌设置不同的高度类
                     let heightClass = "h-10";
                     let imageHeight = 40;
@@ -165,15 +112,17 @@ export default function HeroSection() {
                     return (
                       <div
                         key={client.id}
-                        className={`${heightClass} grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all`}
+                        className="flex items-center justify-center p-2"
                       >
-                        <Image
-                          src={client.image}
-                          alt={client.name}
-                          width={imageWidth}
-                          height={imageHeight}
-                          className={`${heightClass} w-auto object-contain`}
-                        />
+                        <div className={`${heightClass} grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all`}>
+                          <Image
+                            src={client.image}
+                            alt={client.name}
+                            width={imageWidth}
+                            height={imageHeight}
+                            className={`${heightClass} w-auto object-contain`}
+                          />
+                        </div>
                       </div>
                     );
                   })}
@@ -181,8 +130,8 @@ export default function HeroSection() {
               </motion.div>
             </div>
 
-            {/* 右侧内容 - 手机模型 */}
-            <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
+            {/* 右侧内容 - 手机模型 - 移动端显示在下方 */}
+            <div className="flex justify-center lg:justify-end mt-8 lg:mt-0">
               <PhoneMockupWithSideCards />
             </div>
           </div>

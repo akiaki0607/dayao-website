@@ -141,9 +141,6 @@ export default function WhitepaperPreview() {
             
             {/* 第2行：发布单位 + 发行主体 */}
             <div className="text-xs text-gray-700 flex flex-wrap items-center gap-1">
-              <span className="text-gray-600">发布单位：</span>
-              <span className="font-semibold text-blue-600">前国务院专家与百度滴滴核心团队创建</span>
-              <span className="text-gray-400">|</span>
               <span className="text-gray-600">发行主体：</span>
               <span className="font-semibold text-blue-600">移山科技 | GEO 策略研究中心</span>
             </div>

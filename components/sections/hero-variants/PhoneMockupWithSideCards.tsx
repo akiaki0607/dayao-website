@@ -2,9 +2,9 @@
 
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
-import { X, FileText, Search, TrendingUp, Target, BarChart, Database } from "lucide-react";
-import Button from "@/components/ui/Button";
+import { useState } from "react";  // useEffect 暂时注释，Modal功能恢复时需要
+// import { X } from "lucide-react";  // X图标暂时注释，Modal功能恢复时需要
+import { Search, TrendingUp, Target, BarChart, Database } from "lucide-react";
 import { navigateToContactForm } from "@/lib/utils";
 import { WifiIcon, BatteryIcon } from "./PhoneIcons";
 
@@ -64,56 +64,57 @@ const painPoints = [
 
 export default function PhoneMockupWithSideCards() {
   const router = useRouter();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [expandedModule, setExpandedModule] = useState(3); // 默认展开模块3
+  // const [isModalOpen, setIsModalOpen] = useState(false);  // Modal功能暂时注释，以后可能恢复
+  const [expandedModule, setExpandedModule] = useState<number | null>(3); // 默认展开模块3
 
   const handleContactClick = () => {
     navigateToContactForm(router, 'hero-phone-side-cards');
   };
 
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
+  // Modal相关功能暂时注释，以后可能恢复
+  // const openModal = () => {
+  //   setIsModalOpen(true);
+  // };
 
-  const closeModal = () => {
-    setIsModalOpen(false);
-  };
+  // const closeModal = () => {
+  //   setIsModalOpen(false);
+  // };
 
-  // 禁用/恢复 body 滚动
-  useEffect(() => {
-    if (isModalOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isModalOpen]);
+  // // 禁用/恢复 body 滚动
+  // useEffect(() => {
+  //   if (isModalOpen) {
+  //     document.body.style.overflow = 'hidden';
+  //   } else {
+  //     document.body.style.overflow = 'unset';
+  //   }
+  //   return () => {
+  //     document.body.style.overflow = 'unset';
+  //   };
+  // }, [isModalOpen]);
 
-  // ESC 键关闭
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isModalOpen) {
-        closeModal();
-      }
-    };
+  // // ESC 键关闭
+  // useEffect(() => {
+  //   const handleEscape = (e: KeyboardEvent) => {
+  //     if (e.key === 'Escape' && isModalOpen) {
+  //       closeModal();
+  //     }
+  //   };
 
-    window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, [isModalOpen]);
+  //   window.addEventListener('keydown', handleEscape);
+  //   return () => window.removeEventListener('keydown', handleEscape);
+  // }, [isModalOpen]);
 
   return (
     <>
-      <div className="relative flex items-center gap-8">
-        {/* 左侧气泡卡片 */}
+      <div className="relative flex items-center justify-center xl:justify-start gap-8">
+        {/* 左侧气泡卡片 - 桌面端显示 */}
         <div className="hidden xl:flex flex-col gap-8 relative justify-start pt-16">
 
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4 }}
-            className="w-48 mt-56"
+            className="w-48 mt-32"
           >
             <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative">
               {/* 气泡尖角 */}
@@ -126,12 +127,12 @@ export default function PhoneMockupWithSideCards() {
           </motion.div>
         </div>
 
-        {/* 中间手机框架 */}
+        {/* 中间手机框架 - 移动端居中，桌面端左偏移 */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          className="relative z-10"
+          className="relative z-10 xl:ml-8"
         >
           {/* 手机外壳 */}
           <div className="w-[300px] h-[650px] bg-gray-900 rounded-[3rem] p-1.5 shadow-2xl">
@@ -157,7 +158,7 @@ export default function PhoneMockupWithSideCards() {
                 {/* 在AI搜索中有曝光吗？卡片 */}
                 <div className="bg-gray-50 rounded-lg p-4">
                   {/* 模块列表 */}
-                  <div className="space-y-2">
+                  <div className="space-y-2 overflow-y-auto flex-1">
                     {painPoints.map((point, index) => (
                       <div key={point.id}>
                         <div
@@ -218,7 +219,7 @@ export default function PhoneMockupWithSideCards() {
                 {/* 底部按钮 - 添加点击事件 */}
                 <div
                   className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-3 text-center cursor-pointer hover:from-blue-600 hover:to-blue-700 transition-all"
-                  onClick={openModal}
+                  onClick={handleContactClick}
                 >
                   <p className="text-white text-sm font-medium">预约免费获取完整报告</p>
                 </div>
@@ -230,7 +231,7 @@ export default function PhoneMockupWithSideCards() {
           <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-[4rem] blur-2xl opacity-50 -z-10" />
         </motion.div>
 
-        {/* 右侧气泡卡片 */}
+        {/* 右侧气泡卡片 - 桌面端显示 */}
         <div className="hidden xl:flex flex-col gap-8 relative justify-start -mt-20">
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -266,8 +267,8 @@ export default function PhoneMockupWithSideCards() {
         </div>
       </div>
 
-      {/* 模态框 - 显示完整报告 */}
-      {isModalOpen && (
+      {/* 模态框 - 显示完整报告 (暂时注释，以后可能恢复) */}
+      {/* {isModalOpen && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -285,7 +286,7 @@ export default function PhoneMockupWithSideCards() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* iframe 内容区域 */}
-            <div className="flex-1 relative overflow-auto bg-white">
+            {/* <div className="flex-1 relative overflow-auto bg-white">
               <iframe
                 src="/demo/fenxi-report-demo.html"
                 className="w-full h-full border-0"
@@ -293,7 +294,7 @@ export default function PhoneMockupWithSideCards() {
               />
 
               {/* 关闭按钮 */}
-              <div className="absolute top-4 right-4 z-50">
+              {/* <div className="absolute top-4 right-4 z-50">
                 <button
                   onClick={closeModal}
                   className="bg-white/90 backdrop-blur-xl hover:bg-white text-gray-900 rounded-full p-2.5 shadow-2xl transition-all hover:scale-110"
@@ -305,7 +306,7 @@ export default function PhoneMockupWithSideCards() {
             </div>
           </motion.div>
         </motion.div>
-      )}
+      )} */}
     </>
   );
 }

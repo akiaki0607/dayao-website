@@ -180,7 +180,7 @@ export default function DiagnosticReportPreview() {
                         立即获取您的专属 GEO 诊断报告
               </h4>
                       <p className="text-sm text-gray-600">
-                        72小时快速见效，已为 2000+ 企业提供专业诊断
+                        72小时快速见效，已为众多企业提供专业诊断
               </p>
             </div>
                     <Button
