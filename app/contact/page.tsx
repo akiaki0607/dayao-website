@@ -231,7 +231,7 @@ export default function ContactPage() {
                     </div>
                   ) : (
                     <>
-                      <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                      <h2 id="form-title" className="text-2xl font-bold text-gray-900 mb-4">
                         免费咨询表单
                       </h2>
 

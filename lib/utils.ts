@@ -16,7 +16,7 @@ export function formatNumber(num: number): string {
 }
 
 /**
- * 导航到联系页面并自动滚动到限时优惠区域
+ * 导航到联系页面并自动滚动到免费咨询表单标题
  * @param router - Next.js路由实例
  * @param from - 来源标识（用于数据追踪）
  */
@@ -28,27 +28,38 @@ export function navigateToContactForm(router: AppRouterInstance, from: string = 
   const handleRouteChange = () => {
     // 使用多次重试确保DOM已加载
     const scrollToForm = () => {
-      // 优先滚动到限时优惠区域
-      const limitedOfferSection = document.getElementById('limited-offer');
-      if (limitedOfferSection) {
-        // 滚动到限时优惠区域，让它正好显示在header下方
-        // header高度是80px (h-20 = 5rem = 80px) + 额外间距以显示上方内容
-        const offsetPosition = limitedOfferSection.offsetTop - 120;
+      // 优先滚动到表单标题（免费咨询表单）
+      const formTitle = document.getElementById('form-title');
+      if (formTitle) {
+        // 滚动到表单标题，让它贴近header下方
+        // header高度是80px (h-20 = 5rem = 80px)，额外留4px间距
+        const offsetPosition = formTitle.offsetTop - 84;
 
         window.scrollTo({
           top: Math.max(0, offsetPosition),
           behavior: 'smooth'
         });
       } else {
-        // 兜底：如果找不到限时优惠区域，滚动到表单区域
-        const formSection = document.getElementById('contact-form');
-        if (formSection) {
-          const offsetPosition = formSection.offsetTop - 120;
+        // 兜底1：如果找不到form-title，滚动到限时优惠区域
+        const limitedOfferSection = document.getElementById('limited-offer');
+        if (limitedOfferSection) {
+          const offsetPosition = limitedOfferSection.offsetTop - 84;
 
           window.scrollTo({
             top: Math.max(0, offsetPosition),
             behavior: 'smooth'
           });
+        } else {
+          // 兜底2：如果找不到限时优惠区域，滚动到表单区域
+          const formSection = document.getElementById('contact-form');
+          if (formSection) {
+            const offsetPosition = formSection.offsetTop - 84;
+
+            window.scrollTo({
+              top: Math.max(0, offsetPosition),
+              behavior: 'smooth'
+            });
+          }
         }
       }
     };
