@@ -24,13 +24,13 @@ export default function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-white -z-10"></div>
 
       {/* 内容层居中 */}
-      <Container size="full" className="relative z-10 w-full flex items-center min-h-screen py-16 lg:py-20">
+      <Container size="full" className="relative z-10 w-full flex items-start pt-12 lg:pt-20 pb-16 lg:pb-8 min-h-screen">
         <div className="max-w-7xl mx-auto w-full">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             {/* 左侧内容 - 移动端优先显示 */}
             <div className="">
               {/* 顶部标签 - 响应式布局 */}
-              <div className="flex flex-wrap gap-3 mb-6">
+              <div className="flex flex-wrap gap-3 mb-4">
                 <motion.div
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -51,7 +51,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="text-4xl lg:text-5xl xl:text-6xl font-bold mb-8 mt-6 leading-relaxed"
+                className="text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 mt-2 leading-relaxed"
               >
                 <span className="text-gray-900">让您的品牌成为</span>
                 <br />
@@ -65,7 +65,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-base lg:text-lg text-gray-600 mb-10 leading-relaxed"
+                className="text-base lg:text-lg text-gray-600 mb-8 leading-relaxed"
               >
                 让您的品牌快速成为DeepSeek、豆包、腾讯元宝、Kimi等主流AI搜索平台的首选答案！
               </motion.p>
@@ -75,7 +75,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
-                className="mb-12"
+                className="mb-10"
               >
                 <Button
                   variant="primary"
@@ -83,7 +83,7 @@ export default function HeroSection() {
                   onClick={handleContactClick}
                   className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all"
                 >
-                  获取诊断 →
+                  获取专属诊断 →
                 </Button>
               </motion.div>
 
