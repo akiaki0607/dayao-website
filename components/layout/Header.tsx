@@ -86,7 +86,12 @@ export default function Header() {
               <Phone size={20} className="text-blue-600" />
               <span>400-990-9800</span>
             </a>
-            <Button variant="primary" size="md" onClick={handleContactClick}>
+            <Button
+              variant="primary"
+              size="md"
+              onClick={handleContactClick}
+              className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl"
+            >
               获取专属诊断
             </Button>
           </div>
@@ -125,8 +130,13 @@ export default function Header() {
                   </Link>
                 ))}
                 <div className="pt-2 space-y-3">
-                  <Button variant="primary" size="md" className="w-full" onClick={handleMobileContactClick}>
-                    免费咨询
+                  <Button
+                    variant="primary"
+                    size="md"
+                    className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl"
+                    onClick={handleMobileContactClick}
+                  >
+                    获取专属诊断
                   </Button>
                   <a
                     href="tel:4009909800"
