@@ -19,9 +19,13 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative flex items-center bg-gradient-to-br from-gray-50 to-white py-8 pb-16 lg:pb-8">
-      <Container size="full" className="relative z-10">
-        <div className="max-w-7xl mx-auto">
+    <section className="relative min-h-screen bg-gradient-to-br from-gray-50 to-white">
+      {/* 背景层占满视口 */}
+      <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-white -z-10"></div>
+
+      {/* 内容层居中 */}
+      <Container size="full" className="relative z-10 w-full flex items-center min-h-screen py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto w-full">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* 左侧内容 - 移动端优先显示 */}
             <div className="">
