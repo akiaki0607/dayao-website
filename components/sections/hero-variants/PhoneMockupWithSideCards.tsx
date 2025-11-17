@@ -116,9 +116,9 @@ export default function PhoneMockupWithSideCards() {
             transition={{ delay: 0.4 }}
             className="w-48 mt-16"
           >
-            <div className="bg-blue-400/60 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative border border-blue-400/50">
-              {/* 气泡尖角 */}
-              <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-400/60 rotate-45 rounded-sm"></div>
+            <div className="bg-gradient-to-r from-blue-400/60 to-blue-400/60 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative border border-blue-400/50">
+              {/* 气泡尖角 - 使用白色/浅白色渐变衔接 */}
+              <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-gradient-to-br from-white/70 to-blue-400/60 rotate-45 rounded-sm"></div>
               {/* 气泡内容 - 只显示文字 */}
               <p className="text-sm font-medium text-white text-center">
                 如何提升 AI 搜索排名？
@@ -239,9 +239,9 @@ export default function PhoneMockupWithSideCards() {
             transition={{ delay: 0.5 }}
             className="w-48"
           >
-            <div className="bg-blue-400/60 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative border border-blue-400/50">
-              {/* 气泡尖角 */}
-              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-400/60 rotate-45 rounded-sm"></div>
+            <div className="bg-gradient-to-r from-blue-400/60 to-blue-400/60 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative border border-blue-400/50">
+              {/* 气泡尖角 - 使用白色/浅白色渐变衔接 */}
+              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-gradient-to-br from-white/70 to-blue-400/60 rotate-45 rounded-sm"></div>
               {/* 气泡内容 - 只显示文字 */}
               <p className="text-sm font-medium text-white text-center">
                 我在 AI 搜索中有曝光吗？
@@ -255,9 +255,9 @@ export default function PhoneMockupWithSideCards() {
             transition={{ delay: 0.6 }}
             className="w-48 mt-8"
           >
-            <div className="bg-blue-400/60 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative border border-blue-400/50">
-              {/* 气泡尖角 */}
-              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-blue-400/60 rotate-45 rounded-sm"></div>
+            <div className="bg-gradient-to-r from-blue-400/60 to-blue-400/60 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative border border-blue-400/50">
+              {/* 气泡尖角 - 使用白色/浅白色渐变衔接 */}
+              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-gradient-to-br from-white/70 to-blue-400/60 rotate-45 rounded-sm"></div>
               {/* 气泡内容 - 只显示文字 */}
               <p className="text-sm font-medium text-white text-center">
                 竞争对手表现怎么样？
