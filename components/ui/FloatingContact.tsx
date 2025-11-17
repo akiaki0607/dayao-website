@@ -45,7 +45,7 @@ export default function FloatingContact() {
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
           className={`
-            relative flex items-center justify-center bg-[#C4B5FD]/40 hover:bg-[#C4B5FD]/60 text-gray-600 hover:text-gray-700
+            relative flex items-center justify-center bg-blue-400/60 hover:bg-blue-400/80 text-white hover:text-white
             rounded-full shadow-lg transition-all duration-300 backdrop-blur-sm
             ${isMobile ? 'w-14 h-14' : 'py-3 px-5 gap-2'}
             ${showFirstVisitTip ? 'animate-pulse' : ''}
