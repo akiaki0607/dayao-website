@@ -116,9 +116,9 @@ export default function PhoneMockupWithSideCards() {
             transition={{ delay: 0.4 }}
             className="w-48 mt-16"
           >
-            <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative">
+            <div className="bg-[#C4B5FD]/40 backdrop-blur-sm p-4 rounded-2xl shadow-md hover:shadow-lg transition-all relative border border-[#C4B5FD]/30">
               {/* 气泡尖角 */}
-              <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-white/90 rotate-45 rounded-sm"></div>
+              <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-[#C4B5FD]/40 rotate-45 rounded-sm"></div>
               {/* 气泡内容 - 只显示文字 */}
               <p className="text-sm font-medium text-gray-700 text-center">
                 如何提升 AI 搜索排名？
@@ -239,9 +239,9 @@ export default function PhoneMockupWithSideCards() {
             transition={{ delay: 0.5 }}
             className="w-48"
           >
-            <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative">
+            <div className="bg-[#C4B5FD]/40 backdrop-blur-sm p-4 rounded-2xl shadow-md hover:shadow-lg transition-all relative border border-[#C4B5FD]/30">
               {/* 气泡尖角 */}
-              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-white/90 rotate-45 rounded-sm"></div>
+              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-[#C4B5FD]/40 rotate-45 rounded-sm"></div>
               {/* 气泡内容 - 只显示文字 */}
               <p className="text-sm font-medium text-gray-700 text-center">
                 我在 AI 搜索中有曝光吗？
@@ -255,9 +255,9 @@ export default function PhoneMockupWithSideCards() {
             transition={{ delay: 0.6 }}
             className="w-48 mt-8"
           >
-            <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative">
+            <div className="bg-[#C4B5FD]/40 backdrop-blur-sm p-4 rounded-2xl shadow-md hover:shadow-lg transition-all relative border border-[#C4B5FD]/30">
               {/* 气泡尖角 */}
-              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-white/90 rotate-45 rounded-sm"></div>
+              <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-[#C4B5FD]/40 rotate-45 rounded-sm"></div>
               {/* 气泡内容 - 只显示文字 */}
               <p className="text-sm font-medium text-gray-700 text-center">
                 竞争对手表现怎么样？
