@@ -32,23 +32,21 @@ export function navigateToContactForm(router: AppRouterInstance, from: string = 
       const limitedOfferSection = document.getElementById('limited-offer');
       if (limitedOfferSection) {
         // 滚动到限时优惠区域，让它正好显示在header下方
-        // header高度是80px (h-20 = 5rem = 80px)
-        const elementPosition = limitedOfferSection.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - 80;
+        // header高度是80px (h-20 = 5rem = 80px) + 额外间距以显示上方内容
+        const offsetPosition = limitedOfferSection.offsetTop - 120;
 
         window.scrollTo({
-          top: offsetPosition,
+          top: Math.max(0, offsetPosition),
           behavior: 'smooth'
         });
       } else {
         // 兜底：如果找不到限时优惠区域，滚动到表单区域
         const formSection = document.getElementById('contact-form');
         if (formSection) {
-          const elementPosition = formSection.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - 80;
+          const offsetPosition = formSection.offsetTop - 120;
 
           window.scrollTo({
-            top: offsetPosition,
+            top: Math.max(0, offsetPosition),
             behavior: 'smooth'
           });
         }
