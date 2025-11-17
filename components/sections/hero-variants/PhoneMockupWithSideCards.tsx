@@ -114,7 +114,7 @@ export default function PhoneMockupWithSideCards() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4 }}
-            className="w-48 mt-32"
+            className="w-48 mt-16"
           >
             <div className="bg-white/90 backdrop-blur-sm p-4 rounded-2xl shadow-lg hover:shadow-xl transition-all relative">
               {/* 气泡尖角 */}
