@@ -19,8 +19,12 @@ export function formatNumber(num: number): string {
  * 使用原生浏览器滚动到指定锚点
  * 适用于同页面内的锚点导航（如 /#cases）
  * @param anchorId - 锚点ID（不含#符号）
+ * 注意：此函数只能在客户端调用
  */
 export function scrollToAnchor(anchorId: string) {
+  // SSR 安全检查
+  if (typeof window === 'undefined') return;
+
   const element = document.getElementById(anchorId);
   if (element) {
     const headerHeight = 80; // header高度
