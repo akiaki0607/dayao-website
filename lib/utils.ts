@@ -16,7 +16,7 @@ export function formatNumber(num: number): string {
 }
 
 /**
- * 导航到联系页面并自动滚动到免费咨询表单标题
+ * 导航到联系页面并自动滚动到联系方式标题
  * @param router - Next.js路由实例
  * @param from - 来源标识（用于数据追踪）
  */
@@ -28,38 +28,34 @@ export function navigateToContactForm(router: AppRouterInstance, from: string = 
   const handleRouteChange = () => {
     // 使用多次重试确保DOM已加载
     const scrollToForm = () => {
-      // 滚动到表单标题，让它贴近header下方，表单上面的内容也能看到
-      const formTitle = document.getElementById('form-title');
-      if (formTitle) {
+      // 滚动到联系方式标题，让它贴近header下方
+      const contactInfo = document.getElementById('contact-info');
+      if (contactInfo) {
         // header高度是80px
-        // formTitle.offsetTop 包含了所有上层padding，直接用它来定位
-        // 但我们需要往上滚动一点，以便看到上方的二维码和限时优惠
         const headerHeight = 80;
-        // 往上多滚一些距离，显示表单上方的内容
-        const extraOffset = 80; // 额外往上滚，以展示二维码卡片
-        const offsetPosition = formTitle.offsetTop - headerHeight - extraOffset;
+        const offsetPosition = contactInfo.offsetTop - headerHeight;
 
         window.scrollTo({
           top: Math.max(0, offsetPosition),
           behavior: 'smooth'
         });
       } else {
-        // 兜底1：如果找不到form-title，滚动到contact-form
-        const contactForm = document.getElementById('contact-form');
-        if (contactForm) {
+        // 兜底1：如果找不到contact-info，滚动到form-title
+        const formTitle = document.getElementById('form-title');
+        if (formTitle) {
           const headerHeight = 80;
-          const offsetPosition = contactForm.offsetTop - headerHeight;
+          const offsetPosition = formTitle.offsetTop - headerHeight;
 
           window.scrollTo({
             top: Math.max(0, offsetPosition),
             behavior: 'smooth'
           });
         } else {
-          // 兜底2：如果找不到contact-form，滚动到限时优惠区域
-          const limitedOfferSection = document.getElementById('limited-offer');
-          if (limitedOfferSection) {
+          // 兜底2：如果找不到form-title，滚动到contact-form
+          const contactForm = document.getElementById('contact-form');
+          if (contactForm) {
             const headerHeight = 80;
-            const offsetPosition = limitedOfferSection.offsetTop - headerHeight;
+            const offsetPosition = contactForm.offsetTop - headerHeight;
 
             window.scrollTo({
               top: Math.max(0, offsetPosition),

@@ -1,14 +1,12 @@
 import { Metadata } from "next";
 import HeroSection from "@/components/sections/HeroSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import BlogSection from "@/components/sections/BlogSection";
 import CTASection from "@/components/sections/CTASection";
 import GeoUnderstandingSection from "@/components/sections/GeoUnderstandingSection";
 import BusinessObjectivesSection from "@/components/sections/BusinessObjectivesSection";
 import IndustrySelectionsSection from "@/components/sections/IndustrySelectionsSection";
 import SuccessCasesGallerySection from "@/components/sections/SuccessCasesGallerySection";
 import { generateWebSiteSchema, generateBreadcrumbSchema, generateEntitySchema } from "@/lib/metadata";
-import { getLatestPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "GEO优化服务 - AI搜索引擎优化 | 移山科技",
@@ -17,7 +15,6 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const websiteSchema = generateWebSiteSchema();
-  const latestPosts = getLatestPosts(3);
 
   // 首页导航面包屑 - 推荐关键页面给搜索引擎
   const navigationSchema = generateBreadcrumbSchema([
@@ -55,7 +52,6 @@ export default function HomePage() {
       <IndustrySelectionsSection />
       <SuccessCasesGallerySection />
       <TestimonialsSection />
-      <BlogSection posts={latestPosts} />
       <CTASection />
 
       {/* 页面底部公司简介文本块（SEO优化 - 品牌词密度增强） */}
