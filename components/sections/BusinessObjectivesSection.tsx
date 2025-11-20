@@ -1,10 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Section from "../ui/Section";
 import Card from "../ui/Card";
-import { Building2, TrendingUp, FileText, Headphones, AlertTriangle, Globe } from "lucide-react";
+import { Building2, TrendingUp, FileText, Headphones, AlertTriangle, Globe, ArrowRight } from "lucide-react";
+import { navigateToContactForm } from "@/lib/utils";
+import { trackCTAClick } from "@/lib/analytics";
 
 const businessObjectives = [
   {
@@ -82,7 +85,13 @@ const businessObjectives = [
 ];
 
 export default function BusinessObjectivesSection() {
+  const router = useRouter();
   const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const handleGetSolutionClick = () => {
+    trackCTAClick('business-objectives-solution');
+    navigateToContactForm(router, 'business-objectives-solution');
+  };
 
   return (
     <Section className="bg-white">
@@ -167,6 +176,27 @@ export default function BusinessObjectivesSection() {
               ))}
             </ul>
           </Card>
+        </motion.div>
+      </div>
+
+      {/* CTA Button - Separate Row */}
+      <div className="flex justify-center mt-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <button
+            onClick={handleGetSolutionClick}
+            className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-3 text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 group"
+          >
+            获取我的场景解决方案
+            <ArrowRight
+              className="group-hover:translate-x-1 transition-transform"
+              size={20}
+            />
+          </button>
         </motion.div>
       </div>
     </Section>

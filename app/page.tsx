@@ -1,11 +1,12 @@
 import { Metadata } from "next";
 import HeroSection from "@/components/sections/HeroSection";
-import LogoWall from "@/components/sections/LogoWall";
-import CasesShowcaseSection from "@/components/sections/CasesShowcaseSection";
-import ServicesSection from "@/components/sections/ServicesSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import BlogSection from "@/components/sections/BlogSection";
 import CTASection from "@/components/sections/CTASection";
+import GeoUnderstandingSection from "@/components/sections/GeoUnderstandingSection";
+import BusinessObjectivesSection from "@/components/sections/BusinessObjectivesSection";
+import IndustrySelectionsSection from "@/components/sections/IndustrySelectionsSection";
+import SuccessCasesGallerySection from "@/components/sections/SuccessCasesGallerySection";
 import { generateWebSiteSchema, generateBreadcrumbSchema, generateEntitySchema } from "@/lib/metadata";
 import { getLatestPosts } from "@/lib/blog";
 
@@ -49,7 +50,10 @@ export default function HomePage() {
       />
       <HeroSection />
       {/* <CasesShowcaseSection /> */}
-      <ServicesSection />
+      <GeoUnderstandingSection />
+      <BusinessObjectivesSection />
+      <IndustrySelectionsSection />
+      <SuccessCasesGallerySection />
       <TestimonialsSection />
       <BlogSection posts={latestPosts} />
       <CTASection />

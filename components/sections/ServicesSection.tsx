@@ -40,7 +40,7 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <Section className="bg-transparent pt-4 pb-12 sm:pb-16 md:pb-20 lg:pb-24" id="services">
+    <Section className="bg-transparent !pt-0 pb-12 sm:pb-16 md:pb-20 lg:pb-24" id="services">
       <div className="text-center mb-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
