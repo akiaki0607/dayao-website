@@ -5,6 +5,7 @@ import Section from "../ui/Section";
 import Card from "../ui/Card";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 
 const cases = [
   {
@@ -15,6 +16,7 @@ const cases = [
       { value: "+85%", label: "品牌可见率提升" },
       { value: "Top1", label: "AI推荐率行业排名" },
     ],
+    href: "/cases/yishan",
   },
   {
     industry: "消费行业",
@@ -24,6 +26,7 @@ const cases = [
       { value: "+30%", label: "品牌曝光提升" },
       { value: "第一", label: "可见度行业排名" },
     ],
+    href: "/cases/home",
   },
   {
     industry: "消费品行业",
@@ -33,6 +36,7 @@ const cases = [
       { value: "+20%", label: "Top1占比提升" },
       { value: "40%+", label: "领先竞品推荐率" },
     ],
+    href: "/cases/bike",
   },
   {
     industry: "软件服务行业",
@@ -102,7 +106,7 @@ export default function SuccessCasesGallerySection() {
   };
 
   return (
-    <Section className="bg-white">
+    <Section className="bg-white" id="cases">
       <div className="text-center mb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -181,11 +185,13 @@ export default function SuccessCasesGallerySection() {
 // 单个卡片组件，支持 hover 效果
 function CaseCard({ caseItem }: { caseItem: (typeof cases)[0] }) {
   const [isCardHovering, setIsCardHovering] = useState(false);
+  const isClickable = "href" in caseItem && caseItem.href;
 
-  return (
+  const cardContent = (
     <div
       onMouseEnter={() => setIsCardHovering(true)}
       onMouseLeave={() => setIsCardHovering(false)}
+      className={isClickable ? "cursor-pointer" : "cursor-default"}
     >
       <motion.div
         animate={{
@@ -236,4 +242,10 @@ function CaseCard({ caseItem }: { caseItem: (typeof cases)[0] }) {
       </motion.div>
     </div>
   );
+
+  if (isClickable) {
+    return <Link href={caseItem.href}>{cardContent}</Link>;
+  }
+
+  return cardContent;
 }

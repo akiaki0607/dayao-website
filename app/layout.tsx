@@ -9,6 +9,7 @@ import Analytics from "@/components/Analytics";
 import BaiduAnalytics from "@/components/BaiduAnalytics";
 import BaiduPushScript from "@/components/BaiduPushScript";
 import SemParamsCapture from "@/components/SemParamsCapture";
+import ScrollHandler from "@/components/ScrollHandler";
 import { generateMetadata, generateOrganizationSchema, generateServiceSchema, generateLocalBusinessSchema } from "@/lib/metadata";
 
 const inter = Inter({
@@ -116,6 +117,7 @@ var _hmt = _hmt || [];
           <BaiduAnalytics />
           <SemParamsCapture />
         </Suspense>
+        <ScrollHandler />
         <BaiduPushScript />
         <Header />
         <main className="min-h-screen">{children}</main>
