@@ -158,11 +158,10 @@ function SolutionCardWithHover({ solution, index }: { solution: (typeof solution
         className="h-full"
       >
         <Card
-          className={`h-full transition-all duration-300 ${
-            isHovering
-              ? "border-[#1e40af] shadow-[0_20px_40px_rgba(30,64,175,0.15)]"
-              : "border-gray-200 shadow-[0_10px_25px_rgba(99,91,255,0.1)]"
-          }`}
+          className={`h-full transition-all duration-300 ${isHovering
+            ? "border-[#1e40af] shadow-[0_20px_40px_rgba(30,64,175,0.15)]"
+            : "border-gray-200 shadow-[0_10px_25px_rgba(99,91,255,0.1)]"
+            }`}
         >
           <div className="p-3 bg-[#635BFF]/20 rounded-xl w-16 h-16 flex items-center justify-center mb-6">
             <IconComponent className="text-[#635BFF]" size={32} />
@@ -217,11 +216,10 @@ function EngineCardWithHover({ engine, index }: { engine: (typeof engineCards)[0
       >
         <Card
           glass
-          className={`h-full relative transition-all duration-300 flex flex-col ${
-            isHovering
-              ? "border-[#1e40af] shadow-[0_20px_40px_rgba(30,64,175,0.15)]"
-              : "border-gray-200 shadow-[0_10px_25px_rgba(99,91,255,0.1)]"
-          }`}
+          className={`h-full relative transition-all duration-300 flex flex-col ${isHovering
+            ? "border-[#1e40af] shadow-[0_20px_40px_rgba(30,64,175,0.15)]"
+            : "border-gray-200 shadow-[0_10px_25px_rgba(99,91,255,0.1)]"
+            }`}
         >
           <div className="absolute top-5 right-5 w-12 h-12 bg-[#635BFF]/10 rounded-full flex items-center justify-center">
             <span className="text-2xl font-bold text-[#635BFF]">{engine.number}</span>
@@ -284,11 +282,10 @@ function AdvantageCardWithHover({ advantage, index }: { advantage: (typeof advan
       >
         <Card
           glass
-          className={`text-center h-full transition-all duration-300 ${
-            isHovering
-              ? "border-[#1e40af] shadow-[0_20px_40px_rgba(30,64,175,0.15)]"
-              : "border-gray-200 shadow-[0_10px_25px_rgba(99,91,255,0.1)]"
-          }`}
+          className={`text-center h-full transition-all duration-300 ${isHovering
+            ? "border-[#1e40af] shadow-[0_20px_40px_rgba(30,64,175,0.15)]"
+            : "border-gray-200 shadow-[0_10px_25px_rgba(99,91,255,0.1)]"
+            }`}
         >
           <div className="mx-auto flex items-center justify-center mb-5">
             <IconComponent className="text-[#635BFF]" size={28} />
@@ -334,10 +331,7 @@ export default function GeoServiceContent() {
             <p className="text-lg md:text-xl lg:text-2xl text-gray-600 mb-8">
               全方位AI搜索引擎优化解决方案，让您的品牌在AI时代脱颖而出
             </p>
-            <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto mb-8">
-              从被AI看到，到被用户信任。覆盖百度AI、DeepSeek、豆包等主流AI平台，系统化提升品牌在AI搜索中的可见度与推荐度
-            </p>
-            <Button variant="primary" size="lg" onClick={handleContactClick}>
+            <Button variant="gradient-blue" size="lg" onClick={handleContactClick}>
               免费咨询
             </Button>
           </div>
@@ -438,16 +432,10 @@ export default function GeoServiceContent() {
             <p className="text-xl text-gray-900 mb-4">
               立即联系我们，获取免费的GEO现状诊断和优化方案
             </p>
-            <p className="text-lg text-gray-700 mb-8">
-              了解更多<Link href="/blog" className="text-blue-600 hover:text-blue-700 font-semibold">GEO优化指南</Link>和<Link href="/faq" className="text-blue-600 hover:text-blue-700 font-semibold">常见问题</Link>
-            </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-              <Button variant="primary" size="lg" onClick={handleContactClick}>
+              <Button variant="gradient-blue" size="lg" onClick={handleContactClick}>
                 免费咨询
               </Button>
-              <Link href="/about" className="text-blue-600 hover:text-blue-700 font-semibold">
-                了解移山科技 →
-              </Link>
             </div>
           </div>
         </Container>

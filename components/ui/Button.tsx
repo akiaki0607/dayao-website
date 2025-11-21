@@ -2,7 +2,7 @@ import { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "gradient-blue";
   size?: "sm" | "md" | "lg";
   children: ReactNode;
 }
@@ -25,6 +25,8 @@ export default function Button({
     outline:
       "border-2 border-[#0EA5E9] text-[#0EA5E9] hover:bg-[#0EA5E9] hover:text-white transition-all duration-300",
     ghost: "text-[#475569] hover:text-[#0EA5E9] hover:bg-[#0EA5E9]/10 transition-all duration-300",
+    "gradient-blue":
+      "bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300",
   };
 
   const sizes = {

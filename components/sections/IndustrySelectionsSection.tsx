@@ -11,6 +11,18 @@ import { trackCTAClick } from "@/lib/analytics";
 
 const industries = [
   {
+    id: "saas",
+    name: "企业软件",
+    tag: "让 AI 选型搜索优先理解你的产品价值",
+    description: "SaaS 行业的竞争在于可见度与专业可信度。GEO 优化帮助科技品牌在AI选型场景中被优先推荐，让复杂产品特性、对比方案与客户案例以AI可理解的方式呈现，从而缩短决策周期。",
+    points: [
+      "重构技术方案与产品优势的语义表达",
+      "优化行业对比内容与 AI 选型信源",
+      "构建产品知识图谱与 AI 推荐逻辑",
+      "提升品牌在 AI 搜索中的专业可见度",
+    ],
+  },
+  {
     id: "healthcare",
     name: "医疗健康",
     tag: "让专业与信任在 AI 搜索中被精准传递",
@@ -44,18 +56,6 @@ const industries = [
       "让 AI 精准理解师资实力与教学成果",
       "构建持续更新的知识与口碑信源",
       "在 AI 搜索中强化品牌专业与亲和形象",
-    ],
-  },
-  {
-    id: "saas",
-    name: "企业软件",
-    tag: "让 AI 选型搜索优先理解你的产品价值",
-    description: "SaaS 行业的竞争在于可见度与专业可信度。GEO 优化帮助科技品牌在AI选型场景中被优先推荐，让复杂产品特性、对比方案与客户案例以AI可理解的方式呈现，从而缩短决策周期。",
-    points: [
-      "重构技术方案与产品优势的语义表达",
-      "优化行业对比内容与 AI 选型信源",
-      "构建产品知识图谱与 AI 推荐逻辑",
-      "提升品牌在 AI 搜索中的专业可见度",
     ],
   },
   {
@@ -98,7 +98,7 @@ const industries = [
 
 export default function IndustrySelectionsSection() {
   const router = useRouter();
-  const [selectedId, setSelectedId] = useState("healthcare");
+  const [selectedId, setSelectedId] = useState("saas");
   const selectedIndustry = industries.find((ind) => ind.id === selectedId);
 
   const handleGetReportClick = () => {
@@ -133,11 +133,10 @@ export default function IndustrySelectionsSection() {
           <button
             key={ind.id}
             onClick={() => setSelectedId(ind.id)}
-            className={`px-6 py-3 rounded-full font-medium transition-all duration-300 border-2 ${
-              selectedId === ind.id
+            className={`px-6 py-3 rounded-full font-medium transition-all duration-300 border-2 ${selectedId === ind.id
                 ? "bg-[#635BFF] text-white border-[#635BFF]"
                 : "bg-white text-gray-700 border-gray-200 hover:border-[#635BFF]/50"
-            }`}
+              }`}
           >
             {ind.name}
           </button>

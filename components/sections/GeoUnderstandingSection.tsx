@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Section from "../ui/Section";
 import Card from "../ui/Card";
+import Button from "../ui/Button";
 import { Target, Globe, TrendingUp, ArrowRight } from "lucide-react";
 import { trackCTAClick } from "@/lib/analytics";
 
@@ -68,8 +69,8 @@ function CardWithMouseEffect({ solution, index }: { solution: (typeof solutionCa
       >
         <Card
           className={`h-full flex flex-col bg-white transition-all duration-300 ${isHovering
-              ? "border-[#1e40af] shadow-[0_20px_40px_rgba(30,64,175,0.15)]"
-              : "border-gray-200 shadow-[0_10px_25px_rgba(99,91,255,0.1)]"
+            ? "border-[#1e40af] shadow-[0_20px_40px_rgba(30,64,175,0.15)]"
+            : "border-gray-200 shadow-[0_10px_25px_rgba(99,91,255,0.1)]"
             }`}
         >
           <div className="flex items-center gap-4 mb-6">
@@ -144,16 +145,17 @@ export default function GeoUnderstandingSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <button
+          <Button
             onClick={handleCtaClick}
-            className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-3 text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 group"
+            variant="gradient-blue"
+            className="px-8 py-3 text-base font-semibold inline-flex items-center gap-2 group"
           >
-            了解我的专属GEO方案
+            了解详细服务
             <ArrowRight
               className="group-hover:translate-x-1 transition-transform"
               size={20}
             />
-          </button>
+          </Button>
         </motion.div>
       </div>
     </Section>

@@ -44,7 +44,7 @@ export default function Footer() {
           {/* Company Info - 移动端全宽 */}
           <div className="mb-10 sm:mb-12">
             <Link href="/" className="inline-block mb-4">
-              <div className="text-xl sm:text-2xl font-bold text-[#0EA5E9]">
+              <div className="text-xl sm:text-2xl font-bold text-violet-800 dark:text-violet-300">
                 移山科技
               </div>
             </Link>

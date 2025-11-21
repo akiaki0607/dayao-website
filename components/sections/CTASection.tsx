@@ -82,7 +82,7 @@ export default function CTASection() {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6"
           >
-            <Button variant="secondary" size="lg" className="group" onClick={handleContactClick}>
+            <Button variant="gradient-blue" size="lg" className="group" onClick={handleContactClick}>
               免费咨询方案
               <ArrowRight
                 className="ml-2 group-hover:translate-x-1 transition-transform"
