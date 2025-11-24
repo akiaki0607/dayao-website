@@ -13,7 +13,7 @@ const cases = [
     company: "移山科技",
     description: "一家具备技术背景的创新公司，通过关键词矩阵 + 专属AI知识库 + 结构化内容优化，在不到两周时间内实现显著提升。",
     metrics: [
-      { value: "+85%", label: "品牌可见率提升" },
+      { value: "+62%", label: "品牌可见率提升" },
       { value: "Top1", label: "AI推荐率行业排名" },
     ],
     href: "/cases/yishan",
@@ -23,7 +23,7 @@ const cases = [
     company: "家居品牌",
     description: "新消费品牌借助 GEO 内容矩阵与差异化话术，将核心卖点转化为AI可识别语言。",
     metrics: [
-      { value: "+30%", label: "品牌曝光提升" },
+      { value: "75%", label: "品牌可见度" },
       { value: "第一", label: "可见度行业排名" },
     ],
     href: "/cases/home",
