@@ -68,6 +68,7 @@ export default function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={() => window.dispatchEvent(new CustomEvent('closeAllModals'))}
                   className="text-[#475569] hover:text-[#0EA5E9] transition-colors relative group"
                 >
                   {link.name}

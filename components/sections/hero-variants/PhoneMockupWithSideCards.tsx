@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
-import { useState } from "react";  // useEffect 暂时注释，Modal功能恢复时需要
-// import { X } from "lucide-react";  // X图标暂时注释，Modal功能恢复时需要
+import { usePathname } from "next/navigation";
+import { useState, useEffect, useRef } from "react";
+import { X } from "lucide-react";
 import { Search, TrendingUp, Target, BarChart, Database } from "lucide-react";
-import { navigateToContactForm } from "@/lib/utils";
+// import { navigateToContactForm } from "@/lib/utils";  // 暂时注释，表单功能恢复时需要
 import { WifiIcon, BatteryIcon } from "./PhoneIcons";
 
 // 痛点数据 - 与目标图片一致
@@ -63,46 +63,67 @@ const painPoints = [
 ];
 
 export default function PhoneMockupWithSideCards() {
-  const router = useRouter();
-  // const [isModalOpen, setIsModalOpen] = useState(false);  // Modal功能暂时注释，以后可能恢复
+  // const router = useRouter();  // 表单功能暂时注释，以后可能恢复
+  const pathname = usePathname();
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [expandedModule, setExpandedModule] = useState<number | null>(3); // 默认展开模块3
+  const initialPathname = useRef(pathname);
 
-  const handleContactClick = () => {
-    navigateToContactForm(router, 'hero-phone-side-cards');
+  // const handleContactClick = () => {  // 表单功能暂时注释，以后可能恢复
+  //   navigateToContactForm(router, 'hero-phone-side-cards');
+  // };
+
+  // Modal相关功能 - 显示报告示例
+  const openModal = () => {
+    setIsModalOpen(true);
   };
 
-  // Modal相关功能暂时注释，以后可能恢复
-  // const openModal = () => {
-  //   setIsModalOpen(true);
-  // };
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
 
-  // const closeModal = () => {
-  //   setIsModalOpen(false);
-  // };
+  // 监听路由变化，当路由改变时关闭模态框
+  useEffect(() => {
+    if (pathname !== initialPathname.current && isModalOpen) {
+      closeModal();
+    }
+    initialPathname.current = pathname;
+  }, [pathname, isModalOpen]);
 
-  // // 禁用/恢复 body 滚动
-  // useEffect(() => {
-  //   if (isModalOpen) {
-  //     document.body.style.overflow = 'hidden';
-  //   } else {
-  //     document.body.style.overflow = 'unset';
-  //   }
-  //   return () => {
-  //     document.body.style.overflow = 'unset';
-  //   };
-  // }, [isModalOpen]);
+  // 监听全局关闭模态框事件（Header 导航点击时触发）
+  useEffect(() => {
+    const handleCloseAllModals = () => {
+      if (isModalOpen) {
+        closeModal();
+      }
+    };
+    window.addEventListener('closeAllModals', handleCloseAllModals);
+    return () => window.removeEventListener('closeAllModals', handleCloseAllModals);
+  }, [isModalOpen]);
 
-  // // ESC 键关闭
-  // useEffect(() => {
-  //   const handleEscape = (e: KeyboardEvent) => {
-  //     if (e.key === 'Escape' && isModalOpen) {
-  //       closeModal();
-  //     }
-  //   };
+  // 禁用/恢复 body 滚动
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isModalOpen]);
 
-  //   window.addEventListener('keydown', handleEscape);
-  //   return () => window.removeEventListener('keydown', handleEscape);
-  // }, [isModalOpen]);
+  // ESC 键关闭
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isModalOpen) {
+        closeModal();
+      }
+    };
+
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [isModalOpen]);
 
   return (
     <>
@@ -200,10 +221,10 @@ export default function PhoneMockupWithSideCards() {
                   </div>
                 </div>
 
-                {/* 底部按钮 - 添加点击事件 */}
+                {/* 底部按钮 - 点击显示报告示例 */}
                 <div
                   className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-3 text-center cursor-pointer hover:from-blue-600 hover:to-blue-700 transition-all"
-                  onClick={handleContactClick}
+                  onClick={openModal}
                 >
                   <p className="text-white text-sm font-medium">预约免费获取完整报告</p>
                 </div>
@@ -267,14 +288,14 @@ export default function PhoneMockupWithSideCards() {
         </div>
       </div>
 
-      {/* 模态框 - 显示完整报告 (暂时注释，以后可能恢复) */}
-      {/* {isModalOpen && (
+      {/* 模态框 - 显示完整报告 */}
+      {isModalOpen && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md pt-20"
+          className="fixed top-20 left-0 right-0 bottom-0 z-40 bg-black/70 backdrop-blur-md"
           onClick={closeModal}
         >
           <motion.div
@@ -286,27 +307,27 @@ export default function PhoneMockupWithSideCards() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* iframe 内容区域 */}
-            {/* <div className="flex-1 relative overflow-auto bg-white">
+            <div className="flex-1 relative overflow-auto bg-white">
               <iframe
                 src="/demo/fenxi-report-demo.html"
                 className="w-full h-full border-0"
                 title="移山科技 GEO 诊断报告完整版"
               />
 
-              {/* 关闭按钮 */}
-              {/* <div className="absolute top-4 right-4 z-50">
+              {/* 关闭按钮 - 在 iframe 导航栏右侧，与"策略建议"同行居中 */}
+              <div className="absolute top-[82px] right-8 z-50 -translate-y-1/2">
                 <button
                   onClick={closeModal}
-                  className="bg-white/90 backdrop-blur-xl hover:bg-white text-gray-900 rounded-full p-2.5 shadow-2xl transition-all hover:scale-110"
+                  className="bg-white hover:bg-gray-100 text-gray-900 rounded-full p-2 shadow-lg transition-all hover:scale-110 border border-gray-200"
                   aria-label="关闭报告"
                 >
-                  <X size={24} strokeWidth={2.5} />
+                  <X size={20} strokeWidth={2.5} />
                 </button>
               </div>
             </div>
           </motion.div>
         </motion.div>
-      )} */}
+      )}
     </>
   );
 }

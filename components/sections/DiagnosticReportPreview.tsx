@@ -1,15 +1,17 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import { useState, useEffect, useRef } from "react";
 import Button from "../ui/Button";
 import { FileText, Maximize2, X, HelpCircle } from "lucide-react";
 import { navigateToContactForm } from "@/lib/utils";
 
 export default function DiagnosticReportPreview() {
   const router = useRouter();
+  const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const initialPathname = useRef(pathname);
 
   const handleContactClick = () => {
     navigateToContactForm(router, 'diagnostic-report');
@@ -27,6 +29,25 @@ export default function DiagnosticReportPreview() {
   const closeModal = () => {
     setIsModalOpen(false);
   };
+
+  // 监听路由变化，当路由改变时关闭模态框
+  useEffect(() => {
+    if (pathname !== initialPathname.current && isModalOpen) {
+      closeModal();
+    }
+    initialPathname.current = pathname;
+  }, [pathname, isModalOpen]);
+
+  // 监听全局关闭模态框事件（Header 导航点击时触发）
+  useEffect(() => {
+    const handleCloseAllModals = () => {
+      if (isModalOpen) {
+        closeModal();
+      }
+    };
+    window.addEventListener('closeAllModals', handleCloseAllModals);
+    return () => window.removeEventListener('closeAllModals', handleCloseAllModals);
+  }, [isModalOpen]);
 
   // 禁用/恢复 body 滚动
   useEffect(() => {
@@ -132,7 +153,7 @@ export default function DiagnosticReportPreview() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md"
+            className="fixed top-20 left-0 right-0 bottom-0 z-40 bg-black/70 backdrop-blur-md"
             onClick={closeModal}
           >
             <motion.div
@@ -150,9 +171,9 @@ export default function DiagnosticReportPreview() {
                 className="w-full h-full border-0"
                 title="移山科技 GEO 诊断报告完整版"
               />
-              
-              {/* 覆盖层：关闭按钮和 ESC 提示（紧贴导航栏底部，与"免费咨询"按钮垂直对齐） */}
-              <div className="absolute top-20 right-[624px] z-50 flex items-center gap-3">
+
+              {/* 覆盖层：关闭按钮和 ESC 提示 */}
+              <div className="absolute top-4 right-4 z-50 flex items-center gap-3">
                 {/* ESC 提示 */}
                 <div className="bg-blue-100/80 backdrop-blur-xl border border-blue-200/50 text-blue-900 text-sm px-3 py-2 rounded-lg shadow-2xl flex items-center gap-2">
                   <kbd className="bg-blue-200/80 px-2 py-1 rounded text-xs font-mono text-blue-900">ESC</kbd>

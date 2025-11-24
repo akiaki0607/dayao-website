@@ -19,19 +19,19 @@ export const clients: Client[] = [
     image: "/images/clients/logo-reckitt.svg",
     backgroundImage: "/images/backgrounds/logo-reckitt-bg.png"
   },
-  { 
-    id: "client-3", 
-    name: "玛氏", 
-    image: "/images/clients/mars.jpg",
-    backgroundImage: "/images/backgrounds/logo-mars-bg.png"
-  },
-  { 
-    id: "client-4", 
-    name: "方太", 
+  // {
+  //   id: "client-3",
+  //   name: "玛氏",
+  //   image: "/images/clients/mars.jpg",
+  //   backgroundImage: "/images/backgrounds/logo-mars-bg.png"
+  // },
+  {
+    id: "client-4",
+    name: "方太",
     image: "/images/clients/logo-fotile.webp",
     backgroundImage: "/images/backgrounds/logo-fotile-bg.png"
   },
-  { id: "client-5", name: "嘉士伯", image: "/images/clients/logo-carlsberg.png" },
+  // { id: "client-5", name: "嘉士伯", image: "/images/clients/logo-carlsberg.png" },
   { id: "client-7", name: "泸州老窖", image: "/images/clients/logo-luzhou-laojiao.webp" },
   { id: "client-8", name: "美图", image: "/images/clients/logo-meitu.png" },
   { id: "client-9", name: "南京医药", image: "/images/clients/logo-nanjing-pharma.png" },
