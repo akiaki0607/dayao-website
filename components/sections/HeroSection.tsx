@@ -95,22 +95,22 @@ export default function HeroSection() {
                 className="relative z-20"
               >
                 <p className="text-xs text-gray-400 mb-4 opacity-50">我们的客户</p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div className="grid grid-cols-5 gap-4">
                   {clients.map((client) => {
                     // 根据不同的品牌设置不同的高度类
-                    let heightClass = "h-10";
-                    let imageHeight = 40;
-                    let imageWidth = 100;
+                    let heightClass = "h-14";
+                    let imageHeight = 56;
+                    let imageWidth = 140;
 
                     // 调整较大的Logo尺寸
                     if (client.name === "可口可乐" || client.name === "Coca-Cola") {
-                      heightClass = "h-6";
-                      imageHeight = 24;
-                      imageWidth = 60;
+                      heightClass = "h-10";
+                      imageHeight = 40;
+                      imageWidth = 100;
                     } else if (client.name === "嘉士伯" || client.name === "Carlsberg" || client.name === "泸州老窖" || client.name === "瑞辉" || client.name === "Pfizer") {
-                      heightClass = "h-6";
-                      imageHeight = 24;
-                      imageWidth = 65;
+                      heightClass = "h-10";
+                      imageHeight = 40;
+                      imageWidth = 100;
                     }
 
                     return (
