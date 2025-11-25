@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Calendar, Clock, User, Tag, ArrowLeft, BookOpen } from "lucide-react";
 import { getBlogPostBySlug, getAllBlogPosts, getRelatedPosts } from "@/lib/blog";
 import Container from "@/components/ui/Container";
@@ -152,6 +153,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="bg-white rounded-2xl shadow-md p-8 md:p-12">
             <div className="prose prose-lg max-w-none">
               <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
                 components={{
                   h1: ({ children }) => (
                     <h2 className="text-3xl font-bold mt-12 mb-6 text-gray-900 border-b-4 border-sky-500 pb-3 inline-block">
@@ -213,6 +215,38 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   ),
                   strong: ({ children }) => (
                     <strong className="text-gray-900 font-bold">{children}</strong>
+                  ),
+                  table: ({ children }) => (
+                    <div className="overflow-x-auto my-8">
+                      <table className="min-w-full border-collapse border border-gray-300">
+                        {children}
+                      </table>
+                    </div>
+                  ),
+                  thead: ({ children }) => (
+                    <thead className="bg-sky-50">
+                      {children}
+                    </thead>
+                  ),
+                  tbody: ({ children }) => (
+                    <tbody className="bg-white">
+                      {children}
+                    </tbody>
+                  ),
+                  tr: ({ children }) => (
+                    <tr className="border-b border-gray-300">
+                      {children}
+                    </tr>
+                  ),
+                  th: ({ children }) => (
+                    <th className="px-6 py-3 text-left text-sm font-bold text-gray-900 border border-gray-300">
+                      {children}
+                    </th>
+                  ),
+                  td: ({ children }) => (
+                    <td className="px-6 py-4 text-sm text-gray-700 border border-gray-300">
+                      {children}
+                    </td>
                   ),
                 }}
               >
