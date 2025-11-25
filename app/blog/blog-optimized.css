@@ -1,0 +1,170 @@
+/* 优化后的博客文章内容样式 - 只影响文章渲染部分 */
+
+/* 标题样式优化 */
+.blog-article h1,
+.blog-article h2 {
+    font-size: 2rem;
+    color: #111827;
+    margin: 30px 0 15px;
+    border-bottom: 4px solid #0ea5e9;
+    padding-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+.blog-article h3 {
+    font-size: 1.5rem;
+    color: #111827;
+    margin: 25px 0 12px;
+    font-weight: 700;
+}
+
+/* 段落样式优化 */
+.blog-article p {
+    margin-bottom: 16px;
+    color: #4b5563;
+    line-height: 1.8;
+}
+
+/* 列表样式优化 */
+.blog-article ul {
+    margin-left: 24px;
+    margin-bottom: 16px;
+    list-style-type: disc;
+}
+
+.blog-article ol {
+    margin-left: 24px;
+    margin-bottom: 16px;
+    list-style-type: decimal;
+}
+
+.blog-article li {
+    margin-bottom: 8px;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+/* 加粗文本优化 */
+.blog-article strong {
+    color: #111827;
+    font-weight: 600;
+}
+
+/* 链接样式优化 */
+.blog-article a {
+    color: #0ea5e9;
+    text-decoration: underline;
+    text-decoration-color: #bae6fd;
+    transition: all 0.2s;
+}
+
+.blog-article a:hover {
+    color: #0284c7;
+    text-decoration-color: #0ea5e9;
+}
+
+/* 引用块样式优化 */
+.blog-article blockquote {
+    border-left: 4px solid #0ea5e9;
+    background: #f0f9ff;
+    padding: 16px 24px;
+    font-style: italic;
+    margin: 24px 0;
+    color: #4b5563;
+    border-radius: 0 8px 8px 0;
+}
+
+/* 代码样式优化 */
+.blog-article code {
+    background: #f3f4f6;
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: #0ea5e9;
+    font-size: 0.875rem;
+    font-family: 'Courier New', Consolas, Monaco, monospace;
+    border: 1px solid #e5e7eb;
+}
+
+.blog-article pre {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.blog-article pre code {
+    background: none;
+    padding: 0;
+    border: none;
+    color: #374151;
+    font-size: 0.875rem;
+}
+
+/* 表格样式优化 */
+.blog-article table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    border: 1px solid #d1d5db;
+    background: white;
+}
+
+.blog-article thead {
+    background: #f0f9ff;
+}
+
+.blog-article th {
+    padding: 12px 24px;
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: bold;
+    color: #111827;
+    border: 1px solid #d1d5db;
+}
+
+.blog-article td {
+    padding: 12px 24px;
+    font-size: 0.875rem;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+}
+
+.blog-article tbody tr {
+    background: white;
+    border-bottom: 1px solid #d1d5db;
+    transition: background-color 0.2s;
+}
+
+.blog-article tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* 水平线样式优化 */
+.blog-article hr {
+    border: none;
+    border-top: 2px solid #e5e7eb;
+    margin: 32px 0;
+}
+
+/* 图片样式优化 */
+.blog-article img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 24px auto;
+    display: block;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* 确保文章内容有适当的间距 */
+.blog-article > div > *:first-child {
+    margin-top: 0;
+}
+
+.blog-article > div > *:last-child {
+    margin-bottom: 0;
+}

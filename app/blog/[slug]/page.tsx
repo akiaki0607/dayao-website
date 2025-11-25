@@ -9,6 +9,7 @@ import Container from "@/components/ui/Container";
 import Card from "@/components/ui/Card";
 import { generateMetadata as generateSEOMetadata, generateArticleSchema, generateBreadcrumbSchema } from "@/lib/metadata";
 import { getCategoryStyles } from "@/lib/blog-utils";
+import "../blog-optimized.css";
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -150,7 +151,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
 
           {/* 文章内容 */}
-          <div className="bg-white rounded-2xl shadow-md p-8 md:p-12">
+          <div className="bg-white rounded-2xl shadow-md p-8 md:p-12 blog-article">
             <div className="prose prose-lg max-w-none">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
