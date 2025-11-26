@@ -255,7 +255,7 @@ export default function ContactPage() {
                           <div className="flex-shrink-0">
                             <div className="bg-white p-2 sm:p-3 rounded-lg sm:rounded-xl shadow-xl">
                               <img
-                                src="/sales-wechat-qrcode.png"
+                                src="/sales-wechat-qrcode.11-26.png"
                                 alt="移山科技企业微信二维码-咨询GEO优化方案"
                                 className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28"
                               />

@@ -6,20 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function FloatingContact() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const [showFirstVisitTip, setShowFirstVisitTip] = useState(false);
-
-  // 检测设备类型
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.matchMedia("(max-width: 768px)").matches);
-    };
-    
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
 
   // 首次访问检测
   useEffect(() => {
@@ -47,7 +34,7 @@ export default function FloatingContact() {
           className={`
             relative flex items-center justify-center bg-blue-400/60 hover:bg-blue-400/80 text-white hover:text-white
             rounded-full shadow-lg transition-all duration-300 backdrop-blur-sm
-            ${isMobile ? 'w-14 h-14' : 'py-3 px-5 gap-2'}
+            w-14 h-14 md:w-auto md:h-auto md:py-3 md:px-5 md:gap-2
             ${showFirstVisitTip ? 'animate-pulse' : ''}
           `}
           whileHover={{ scale: 1.05 }}
@@ -113,7 +100,7 @@ export default function FloatingContact() {
             {/* 微信二维码 */}
             <div className="bg-white p-3 md:p-4 rounded-xl mb-4">
               <img
-                src="/sales-wechat-qrcode.png"
+                src="/sales-wechat-qrcode.11-26.png"
                 alt="移山科技企业微信二维码-扫码咨询GEO优化服务"
                 className="w-full h-auto"
               />
