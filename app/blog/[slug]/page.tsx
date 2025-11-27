@@ -300,7 +300,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               联系我们，获取专业的AI搜索引擎优化服务
             </p>
             <Link
-              href="/contact?from=blog#contact-form"
+              href="/contact?from=blog#contact-info"
               className="inline-block px-8 py-4 bg-white text-sky-600 rounded-xl font-bold hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl hover:scale-105"
             >
               立即咨询

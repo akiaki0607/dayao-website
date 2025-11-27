@@ -201,7 +201,7 @@ export default function WhitepaperPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link
-                    href="/contact?from=whitepaper#contact-form"
+                    href="/contact?from=whitepaper#contact-info"
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-blue-600 rounded-xl font-bold hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl hover:scale-105"
                   >
                     立即咨询
@@ -261,7 +261,7 @@ export default function WhitepaperPage() {
                   </Card>
                 </Link>
 
-                <Link href="/contact?from=whitepaper#contact-form">
+                <Link href="/contact?from=whitepaper#contact-info">
                   <Card className="h-full bg-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
                     <div className="flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mb-4 group-hover:bg-green-200 transition-colors">
                       <Download className="text-green-600" size={24} />
