@@ -23,9 +23,9 @@ const footerLinks = {
   resources: {
     title: "资源",
     links: [
-      { name: "行业报告", href: "/blog?category=report" },
-      { name: "GEO指南", href: "/blog?category=guide" },
-      { name: "最佳实践", href: "/blog?category=practice" },
+      { name: "行业报告", href: "/blog?category=行业研究" },
+      { name: "GEO指南", href: "/blog?category=实战技巧" },
+      { name: "最佳实践", href: "/blog?category=案例分析" },
       { name: "常见问题", href: "/faq" },
     ],
   },

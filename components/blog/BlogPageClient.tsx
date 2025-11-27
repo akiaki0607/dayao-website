@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
@@ -16,11 +17,33 @@ interface BlogPageClientProps {
 }
 
 export default function BlogPageClient({ allPosts, categories }: BlogPageClientProps) {
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<string>("全部");
 
+  // 从URL读取category参数并初始化selectedCategory
+  useEffect(() => {
+    const categoryParam = searchParams.get("category");
+    if (categoryParam && categories.includes(categoryParam)) {
+      setSelectedCategory(categoryParam);
+    }
+  }, [searchParams, categories]);
+
+  // 处理分类切换，同时更新URL
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+
+    // 更新URL
+    if (category === "全部") {
+      router.push("/blog");
+    } else {
+      router.push(`/blog?category=${category}`);
+    }
+  };
+
   // 筛选逻辑
-  const filteredPosts = selectedCategory === "全部" 
-    ? allPosts 
+  const filteredPosts = selectedCategory === "全部"
+    ? allPosts
     : allPosts.filter(post => post.category === selectedCategory);
 
   return (
@@ -53,7 +76,7 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
             {categories.map((category) => (
               <button
                 key={category}
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => handleCategoryChange(category)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   category === selectedCategory
                     ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-md"
