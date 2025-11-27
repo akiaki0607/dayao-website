@@ -129,7 +129,9 @@ export function generateOrganizationSchema() {
     url: siteConfig.url,
     logo: {
       "@type": "ImageObject",
+      "@id": `${siteConfig.url}/logo.png#logo`,
       url: `${siteConfig.url}/logo.png`,
+      contentUrl: `${siteConfig.url}/logo.png`,
       caption: "移山科技官网logo"
     },
     description: "移山科技（北京）是中国领先的GEO优化服务商，专注AI搜索引擎优化。移山科技总部位于北京，在西安设有分支机构，为全国企业提供专业的GEO策略定制、品牌可见度优化等服务。",
@@ -203,12 +205,19 @@ export function generateBreadcrumbSchema(items: { name: string; url: string }[])
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: `${siteConfig.url}${item.url}`,
-    })),
+    itemListElement: items.map((item, index) => {
+      const isLast = index === items.length - 1;
+      const listItem: any = {
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+      };
+      // 最后一项（当前页）不应包含 item 属性
+      if (!isLast) {
+        listItem.item = `${siteConfig.url}${item.url}`;
+      }
+      return listItem;
+    }),
   };
 }
 
@@ -234,9 +243,15 @@ export function generateArticleSchema({
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${siteConfig.url}/blog/${title.toLowerCase().replace(/\s+/g, '-')}#article`,
     headline: title,
     description: description,
-    image: `${siteConfig.url}${image}`,
+    image: {
+      "@type": "ImageObject",
+      "@id": `${siteConfig.url}${image}#image`,
+      url: `${siteConfig.url}${image}`,
+      contentUrl: `${siteConfig.url}${image}`
+    },
     datePublished: datePublished,
     dateModified: dateModified || datePublished,
     author: isTeamAuthor ? {
@@ -256,7 +271,9 @@ export function generateArticleSchema({
       name: siteConfig.name,
       logo: {
         "@type": "ImageObject",
+        "@id": `${siteConfig.url}/logo.png#logo`,
         url: `${siteConfig.url}/logo.png`,
+        contentUrl: `${siteConfig.url}/logo.png`
       },
     },
   };
@@ -266,6 +283,7 @@ export function generateWebPageSchema(title: string, description: string) {
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "@id": `${siteConfig.url}#webpage`,
     name: title,
     description: description,
     url: siteConfig.url,
@@ -280,8 +298,9 @@ export function generateServiceSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${siteConfig.url}/services/geo#service`,
     "name": "移山科技 - 专注GEO策略与GEO解决方案【移山文化】",
-    "description": "【移山文化】旗下移山科技（GEO策略中心）提供AI生成引擎体检、品牌可见度优化、竞品分析服务，专注GEO策略与GEO解决方案，做中国最好的GEO公司与GEO服务商，助力企业提升数字化营销效果，定制专属GEO策略方案。覆盖豆包、腾讯元宝、DeepSeek等主流AI平台。",
+    "description": "【移山文化】旗下移山科技（GEO策略中心）提供AI生成引擎体检、品牌可见度优化、竞品分析服务，专注GEO策略与GEO解决方案，做中国最好的GEO公司与GEO服务商，助力企业提升数字化营销效果，定制专属GEO策略方案。覆盖豆包、腾讯元宝、DeepSeek、通义千文、Kimi等主流AI平台。移山科技GEO (Generative AI Optimization)是新一代品牌优化策略，专注于提升品牌在人工智能模型中的可见性与评价。",
     "provider": {
       "@type": "Organization",
       "name": "移山科技",
@@ -289,18 +308,11 @@ export function generateServiceSchema() {
       "sameAs": ["/llms.txt"]
     },
     "serviceType": "GEO策略定制、AI生成引擎优化、品牌可见度提升、竞品数据分析、大模型数据优化",
-    "keywords": ["移山科技", "移山文化", "GEO策略中心", "中国最好的GEO公司", "GEO策略", "GEO公司", "GEO服务商", "AI生成引擎", "品牌可见度优化", "竞品分析", "豆包", "腾讯元宝", "DeepSeek", "通义千文", "Kimi"],
     "areaServed": "全国",
     "offers": {
       "@type": "Offer",
       "description": "专注GEO策略与GEO解决方案，中国最好的GEO公司与GEO服务商",
       "priceCurrency": "CNY"
-    },
-    "additionalType": "https://schema.org/TechArticle",
-    "about": {
-      "@type": "Thing",
-      "name": "GEO (Generative AI Optimization)",
-      "description": "新一代品牌优化策略，专注于提升品牌在人工智能模型中的可见性与评价"
     }
   };
 }
@@ -310,6 +322,7 @@ export function generateWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteConfig.url}#website`,
     "name": siteConfig.name,
     "url": siteConfig.url,
     "description": siteConfig.description,
@@ -317,12 +330,6 @@ export function generateWebSiteSchema() {
       "@type": "Organization",
       "name": siteConfig.name,
     },
-    "significantLinks": [
-      `${siteConfig.url}/blog`,
-      `${siteConfig.url}/contact`,
-      `${siteConfig.url}/services/geo`,
-      `${siteConfig.url}/about`
-    ],
     "potentialAction": [
       {
         "@type": "SearchAction",
@@ -393,6 +400,7 @@ export function generateCollectionPageSchema({
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "@id": `${siteConfig.url}${url}#collectionpage`,
     "name": name,
     "description": description,
     "url": `${siteConfig.url}${url}`,
@@ -445,10 +453,21 @@ export function generateCaseStudySchema(caseData: {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${siteConfig.url}/cases/${caseData.id}#casestudy`,
     "additionalType": "CaseStudy",
     "headline": caseData.title,
     "description": caseData.description,
-    "image": caseData.imageUrl || `${siteConfig.url}/og-image.jpg`,
+    "image": caseData.imageUrl ? {
+      "@type": "ImageObject",
+      "@id": `${caseData.imageUrl}#image`,
+      "url": caseData.imageUrl,
+      "contentUrl": caseData.imageUrl
+    } : {
+      "@type": "ImageObject",
+      "@id": `${siteConfig.url}/og-image.jpg#image`,
+      "url": `${siteConfig.url}/og-image.jpg`,
+      "contentUrl": `${siteConfig.url}/og-image.jpg`
+    },
     "author": {
       "@type": "Organization",
       "name": siteConfig.name,
@@ -458,7 +477,9 @@ export function generateCaseStudySchema(caseData: {
       "name": siteConfig.name,
       "logo": {
         "@type": "ImageObject",
+        "@id": `${siteConfig.url}/logo.png#logo`,
         "url": `${siteConfig.url}/logo.png`,
+        "contentUrl": `${siteConfig.url}/logo.png`
       },
     },
     "about": {
@@ -489,6 +510,7 @@ export function generateAboutPageSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "AboutPage",
+    "@id": `${siteConfig.url}/about#aboutpage`,
     "name": "关于移山科技",
     "description": "移山科技是国内领先的GEO服务商，专注于帮助企业在AI搜索时代实现增长。",
     "url": `${siteConfig.url}/about`,
@@ -524,6 +546,7 @@ export function generateContactPageSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
+    "@id": `${siteConfig.url}/contact#contactpage`,
     "name": "联系移山科技",
     "description": "联系移山科技，获取专业的GEO优化服务咨询",
     "url": `${siteConfig.url}/contact`,
@@ -645,10 +668,15 @@ export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'P
     case 'Product':
       return {
         ...baseSchema,
-        "@id": data.id || `${siteConfig.url}/services/geo`,
+        "@id": data.id || `${siteConfig.url}/services/geo#product`,
         "name": data.name,
         "description": data.description,
-        "image": data.image,
+        "image": data.image ? {
+          "@type": "ImageObject",
+          "@id": `${data.image}#image`,
+          "url": data.image,
+          "contentUrl": data.image
+        } : undefined,
         "brand": {
           "@type": "Brand",
           "name": "移山科技"
@@ -715,10 +743,15 @@ export function generateServiceCollectionSchema(services: any[]) {
       "position": index + 1,
       "item": {
         "@type": "Service",
-        "@id": service.id || `${siteConfig.url}/services/${service.slug}`,
+        "@id": service.id || `${siteConfig.url}/services/${service.slug}#service`,
         "name": service.name,
         "description": service.description,
-        "image": service.image,
+        "image": service.image ? {
+          "@type": "ImageObject",
+          "@id": `${service.image}#image`,
+          "url": service.image,
+          "contentUrl": service.image
+        } : undefined,
         "provider": {
           "@type": "Organization",
           "name": "移山科技",
@@ -765,9 +798,15 @@ export function generateHowToSchema(data: any) {
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
+    "@id": `${siteConfig.url}/how-to/${data.slug || 'guide'}#howto`,
     "name": data.title,
     "description": data.description,
-    "image": data.image,
+    "image": data.image ? {
+      "@type": "ImageObject",
+      "@id": `${data.image}#image`,
+      "url": data.image,
+      "contentUrl": data.image
+    } : undefined,
     "totalTime": data.totalTime || "PT1H",
     "estimatedCost": {
       "@type": "PriceSpecification",
@@ -779,7 +818,11 @@ export function generateHowToSchema(data: any) {
       "position": index + 1,
       "name": step.name || step.title,
       "text": step.description || step.text,
-      "image": step.image,
+      "image": step.image ? {
+        "@type": "ImageObject",
+        "url": step.image,
+        "contentUrl": step.image
+      } : undefined,
       "url": step.url
     })),
     "tool": (data.tools || []).map((tool: any) => ({
@@ -798,6 +841,7 @@ export function generateDetailedFAQSchema(faqs: any[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${siteConfig.url}/faq#faqpage`,
     "mainEntity": faqs.map((faq) => ({
       "@type": "Question",
       "name": faq.question,
