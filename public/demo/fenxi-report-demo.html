@@ -1555,6 +1555,69 @@
         </div>
     </footer>
 
+    <!-- 固定底部联系引导栏 - 腰封样式 -->
+    <div class="fixed-bottom" id="fixedBar" style="position: fixed; bottom: -1rem; left: 0; right: 0; background: white; border-top: 1px solid #e5e7eb; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05); z-index: 1000; animation: slideUp 0.6s ease-out;">
+        <div class="bottom-container" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1.5fr 1.5fr; gap: 30px; padding: 20px 40px; color: #333;">
+            <div class="col-main">
+                <h2 style="font-size: 20px; margin-bottom: 8px; font-weight: 600; color: #1f2937;">定制你的专属品牌诊断报告</h2>
+                <p style="font-size: 14px; color: #6b7280; line-height: 1.6;">GEO专家团队为您提供一对一深度解读服务</p>
+                <div class="benefit-list" style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
+                    <div class="benefit-item" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4b5563;">
+                        <span style="width: 16px; height: 16px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; font-weight: 600;">✓</span>
+                        行业趋势深度分析
+                    </div>
+                    <div class="benefit-item" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4b5563;">
+                        <span style="width: 16px; height: 16px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; font-weight: 600;">✓</span>
+                        竞争对手全面诊断
+                    </div>
+                    <div class="benefit-item" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4b5563;">
+                        <span style="width: 16px; height: 16px; background: #e0f2fe; color: #0284c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; font-weight: 600;">✓</span>
+                        专属优化建议方案
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-qr" style="padding: 15px; text-align: center;">
+                <img src="/sales-wechat-qrcode.11-26.png" alt="企业微信二维码" style="width: 110px; height: 110px; border-radius: 8px; margin: 0 auto 10px; display: block; border: 1px solid #e5e7eb;">
+                <h4 style="font-size: 14px; margin-bottom: 4px; font-weight: 600; color: #1f2937;">扫码添加企业微信</h4>
+                <p style="font-size: 12px; color: #6b7280;">GEO专家1对1解读</p>
+            </div>
+
+            <div class="col-phone" style="padding: 15px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 10px;">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <h4 style="font-size: 13px; margin-bottom: 6px; color: #6b7280;">咨询热线</h4>
+                <div class="phone-number" style="font-size: 20px; font-weight: 700; margin-bottom: 4px; color: #1f2937;">400-990-9800</div>
+                <div class="phone-time" style="font-size: 11px; color: #9ca3af;">工作日 9:00-18:00</div>
+            </div>
+        </div>
+        <div class="close-btn" onclick="this.parentElement.style.display='none'" style="position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; background: #f3f4f6; color: #6b7280; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; font-size: 16px; line-height: 1;">×</div>
+    </div>
+
+    <style>
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        body {
+            padding-bottom: 200px;
+        }
+
+        .close-btn:hover {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        @media (max-width: 968px) {
+            body { padding-bottom: 0; }
+            .fixed-bottom {
+                display: none !important;
+            }
+        }
+    </style>
+
     <script>
         // Chart.js CDN配置
         const CHART_JS_CDNS = [
