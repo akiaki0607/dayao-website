@@ -1,6 +1,7 @@
 # 最小化 .gitignore - 只排除自动生成的文件
 # 所有源代码、配置文件 100% 上传到 GitHub
 out/
+news/
 out.zip
 # 依赖包（通过 npm install 重新安装）
 node_modules/

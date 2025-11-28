@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 5280",
-    "build": "next build",
+    "build": "next build && node scripts/format-html.js",
     "start": "next start -p 5280",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
@@ -42,6 +42,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.1",
+    "js-beautify": "^1.15.4",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.18",
     "typescript": "^5"

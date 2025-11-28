@@ -91,10 +91,10 @@ export default function WhitepaperPage() {
         </Section>
 
         {/* 白皮书内容 */}
-        <Section className="bg-transparent">
+        <Section className="bg-transparent !py-4">
           <Container>
             <article className="max-w-4xl mx-auto">
-              <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 lg:p-16">
+              <div className="bg-white rounded-3xl shadow-xl px-8 md:px-12 lg:px-16 py-4 md:py-4 lg:py-4">
                 <div className="prose prose-lg max-w-none">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}

@@ -7,17 +7,33 @@ const nextConfig: NextConfig = {
   // Enable static exports
   output: 'export',
 
-  // 优化静态导出
+  // 禁用 CSS 优化,保持代码可读性
   experimental: {
-    // 减少客户端 JavaScript
-    optimizeCss: true,
+    optimizeCss: false,
   },
 
-  // 压缩配置
-  compress: true,
+  // 禁用压缩,方便查看源代码
+  compress: false,
 
   // 生成更干净的HTML
   poweredByHeader: false,
+
+  // 禁用代码压缩和混淆
+  compiler: {
+    removeConsole: false, // 保留 console 语句
+  },
+
+  // Webpack 配置 - 禁用代码压缩
+  webpack: (config, { dev }) => {
+    // 在生产环境也禁用压缩
+    if (!dev) {
+      config.optimization = {
+        ...config.optimization,
+        minimize: false, // 禁用代码压缩
+      };
+    }
+    return config;
+  },
 
   // Image optimization
   images: {
