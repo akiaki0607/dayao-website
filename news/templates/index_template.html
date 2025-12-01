@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{{SEO_DESCRIPTION}}">
-    <meta name="author" content="移山科技">
-    <meta name="robots" content="index, follow">
-    <meta name="googlebot" content="index, follow">
 
-    <title>{{SEO_TITLE}}</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="{{SEO_DESCRIPTION}}">
+        <meta name="author" content="移山科技">
+        <meta name="robots" content="index, follow">
+        <meta name="googlebot" content="index, follow">
 
-    <meta name="keywords" content="{{SEO_KEYWORDS}}">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    
-    <!-- Schema.org structured data -->
-    <script type="application/ld+json">
+        <title>{{SEO_TITLE}}</title>
+
+        <meta name="keywords" content="{{SEO_KEYWORDS}}">
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+        <!-- Schema.org structured data -->
+        <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -25,31 +26,32 @@
         "url": "{{SITE_URL}}"
     }
     </script>
-</head>
-<body>
-    <header class="header">
-        <div class="container">
-            <h1 class="logo">{{SITE_LOGO_TEXT}}</h1>
-        </div>
-    </header>
-    
-    <main class="main">
-        <div class="container">
-            <nav class="article-nav" aria-label="文章导航">
-                {{ARTICLES_LIST}}
-            </nav>
-            
-            {{PAGINATION}}
-        </div>
-    </main>
-    
-    <footer class="footer">
-        <div class="container">
-            <p>{{COPYRIGHT_TEXT}}</p>
-        </div>
-    </footer>
-    
-    <style>
+    </head>
+
+    <body>
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">{{SITE_LOGO_TEXT}}</h1>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="container">
+                <nav class="article-nav" aria-label="文章导航">
+                    {{ARTICLES_LIST}}
+                </nav>
+
+                {{PAGINATION}}
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p>{{COPYRIGHT_TEXT}}</p>
+            </div>
+        </footer>
+
+        <style>
         /* CSS Reset */
         *, *::before, *::after {
             box-sizing: border-box;
@@ -243,5 +245,6 @@
             outline-offset: 2px;
         }
     </style>
-</body>
+    </body>
+
 </html>

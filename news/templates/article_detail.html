@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{{SEO_DESCRIPTION}}">
-    <meta name="author" content="移山科技">
-    <meta name="robots" content="index, follow">
-    <meta name="googlebot" content="index, follow">
 
-    <title>{{SEO_TITLE}}</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="{{SEO_DESCRIPTION}}">
+        <meta name="author" content="移山科技">
+        <meta name="robots" content="index, follow">
+        <meta name="googlebot" content="index, follow">
 
-    <meta name="keywords" content="{{SEO_KEYWORDS}}">
+        <title>{{SEO_TITLE}}</title>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    
-    <!-- Schema.org structured data -->
-    <script type="application/ld+json">
+        <meta name="keywords" content="{{SEO_KEYWORDS}}">
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+        <!-- Schema.org structured data -->
+        <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -31,38 +32,39 @@
         "url": "{{ARTICLE_URL}}"
     }
     </script>
-</head>
-<body>
-    <header class="header" role="banner">
-        <div class="header-content">
-            <a href="../index.html" class="logo" aria-label="{{SITE_LOGO_TEXT}} 首页">{{SITE_LOGO_TEXT}}</a>
-            <nav class="nav" role="navigation" aria-label="主导航">
-                {{NAV_MENU}}
-            </nav>
-        </div>
-    </header>
-    
-    <main class="article" role="main">
-        <div class="container">
-            <article itemscope itemtype="https://schema.org/Article">
-                <header class="article-header">
-                    <h1 class="article-title" itemprop="headline">{{ARTICLE_TITLE}}</h1>
-                    <div class="article-meta">
-                        <span class="date">
-                            <time datetime="{{ARTICLE_DATE}}" itemprop="datePublished">{{ARTICLE_DATE}}</time>
-                        </span>
-                        <span class="author" itemprop="author">{{ARTICLE_AUTHOR}}</span>
-                    </div>
-                </header>
-                
-                <div class="article-content" itemprop="articleBody">
-                    {{ARTICLE_CONTENT}}
-                </div>
-            </article>
-        </div>
-    </main>
+    </head>
 
-    <style>
+    <body>
+        <header class="header" role="banner">
+            <div class="header-content">
+                <a href="../index.html" class="logo" aria-label="{{SITE_LOGO_TEXT}} 首页">{{SITE_LOGO_TEXT}}</a>
+                <nav class="nav" role="navigation" aria-label="主导航">
+                    {{NAV_MENU}}
+                </nav>
+            </div>
+        </header>
+
+        <main class="article" role="main">
+            <div class="container">
+                <article itemscope itemtype="https://schema.org/Article">
+                    <header class="article-header">
+                        <h1 class="article-title" itemprop="headline">{{ARTICLE_TITLE}}</h1>
+                        <div class="article-meta">
+                            <span class="date">
+                                <time datetime="{{ARTICLE_DATE}}" itemprop="datePublished">{{ARTICLE_DATE}}</time>
+                            </span>
+                            <span class="author" itemprop="author">{{ARTICLE_AUTHOR}}</span>
+                        </div>
+                    </header>
+
+                    <div class="article-content" itemprop="articleBody">
+                        {{ARTICLE_CONTENT}}
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <style>
         /* CSS Reset */
         *, *::before, *::after {
             box-sizing: border-box;
@@ -454,16 +456,16 @@
             }
         }
     </style>
-    
-    <a href="#" class="back-to-top" id="backToTop" aria-label="返回顶部">↑</a>
-    
-    <footer class="footer" role="contentinfo">
-        <div class="container">
-            <p>{{COPYRIGHT_TEXT}}</p>
-        </div>
-    </footer>
-    
-    <script>
+
+        <a href="#" class="back-to-top" id="backToTop" aria-label="返回顶部">↑</a>
+
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <p>{{COPYRIGHT_TEXT}}</p>
+            </div>
+        </footer>
+
+        <script>
         // Back to top functionality
         const backToTop = document.getElementById('backToTop');
         
@@ -534,5 +536,6 @@
             });
         }
     </script>
-</body>
+    </body>
+
 </html>

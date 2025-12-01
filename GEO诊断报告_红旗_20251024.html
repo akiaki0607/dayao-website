@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>红旗GEO引擎诊断报告 - 移山科技GEO策略中心</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js" async></script>
-    <style>
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>红旗GEO引擎诊断报告 - 移山科技GEO策略中心</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js" async></script>
+        <style>
         body {
             background-color: #FFFFFF !important;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -102,1025 +103,1026 @@
             color: white;
         }
     </style>
-</head>
-<body class="bg-white">
-    <!-- 顶部固定导航栏 -->
-    <nav class="sticky-nav">
-        <div class="container mx-auto px-4">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center space-x-4">
-                    <h1 class="text-xl font-bold text-gray-900">红旗GEO诊断报告</h1>
-                    <button onclick="location.reload()" class="px-3 py-1 bg-blue-500 text-white rounded text-sm hover:bg-blue-600 transition-colors">
-                        🔄 重新加载
-                    </button>
-                </div>
-                
-                <!-- 桌面端导航 -->
-                <div class="hidden md:flex space-x-6">
-                    <a href="#analysis-overview" class="text-gray-600 hover:text-blue-600 transition-colors">分析说明</a>
-                    <a href="#data-overview" class="text-gray-600 hover:text-blue-600 transition-colors">数据总览</a>
-                    <a href="#competitor-analysis" class="text-gray-600 hover:text-blue-600 transition-colors">竞品分析</a>
-                    <a href="#platform-analysis" class="text-gray-600 hover:text-blue-600 transition-colors">平台分析</a>
-                    <a href="#source-analysis" class="text-gray-600 hover:text-blue-600 transition-colors">信源分析</a>
-                    <a href="#strategy-recommendations" class="text-gray-600 hover:text-blue-600 transition-colors">策略建议</a>
-                </div>
-                
-                <!-- 移动端菜单按钮 -->
-                <div class="md:hidden">
-                    <button id="mobileMenuBtn" class="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
-            
-            <!-- 移动端菜单 -->
-            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200">
-                <div class="flex flex-col space-y-2 pt-4">
-                    <a href="#analysis-overview" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">分析说明</a>
-                    <a href="#data-overview" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">数据总览</a>
-                    <a href="#competitor-analysis" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">竞品分析</a>
-                    <a href="#platform-analysis" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">平台分析</a>
-                    <a href="#source-analysis" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">信源分析</a>
-                    <a href="#strategy-recommendations" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">策略建议</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    </head>
 
-    <!-- 报告头部信息 -->
-    <header class="bg-white py-8">
-        <div class="container mx-auto px-4 text-center">
-            <h1 class="text-4xl font-bold text-gray-900 mb-2">红旗GEO引擎诊断报告</h1>
-            <p class="text-xl text-gray-600 mb-4">基于多平台AI搜索引擎的品牌表现分析</p>
-            <div class="flex items-center justify-center space-x-4 text-sm text-gray-500">
-                <span>移山科技GEO策略中心</span>
-                <span>•</span>
-                <span>2025年10月24日</span>
-                <span>•</span>
-                <span>数据采集时间：16:02:28 - 16:14:10</span>
-            </div>
-        </div>
-    </header>
+    <body class="bg-white">
+        <!-- 顶部固定导航栏 -->
+        <nav class="sticky-nav">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center space-x-4">
+                        <h1 class="text-xl font-bold text-gray-900">红旗GEO诊断报告</h1>
+                        <button onclick="location.reload()" class="px-3 py-1 bg-blue-500 text-white rounded text-sm hover:bg-blue-600 transition-colors">
+                            🔄 重新加载
+                        </button>
+                    </div>
 
-    <main class="container mx-auto px-4 py-8">
+                    <!-- 桌面端导航 -->
+                    <div class="hidden md:flex space-x-6">
+                        <a href="#analysis-overview" class="text-gray-600 hover:text-blue-600 transition-colors">分析说明</a>
+                        <a href="#data-overview" class="text-gray-600 hover:text-blue-600 transition-colors">数据总览</a>
+                        <a href="#competitor-analysis" class="text-gray-600 hover:text-blue-600 transition-colors">竞品分析</a>
+                        <a href="#platform-analysis" class="text-gray-600 hover:text-blue-600 transition-colors">平台分析</a>
+                        <a href="#source-analysis" class="text-gray-600 hover:text-blue-600 transition-colors">信源分析</a>
+                        <a href="#strategy-recommendations" class="text-gray-600 hover:text-blue-600 transition-colors">策略建议</a>
+                    </div>
 
-        <!-- 模块1：分析说明 -->
-        <section id="analysis-overview" class="mb-12">
-            <div class="bg-white rounded-lg shadow-sm border p-6">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="module-number bg-blue-600">1</div>
-                    <h2 class="text-2xl font-bold text-gray-900">分析说明</h2>
-                </div>
-                
-                <!-- 报告模块导航 -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">📋 报告模块导航</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <a href="#analysis-overview" class="block p-4 border rounded-lg hover:bg-gray-50">
-                            <div class="flex items-center space-x-3">
-                                <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
-                                <div>
-                                    <h4 class="font-medium text-gray-900">模块1：分析说明</h4>
-                                    <p class="text-sm text-gray-600">数据概况与指标定义</p>
-                                </div>
-                            </div>
-                        </a>
-                        <a href="#data-overview" class="block p-4 border rounded-lg hover:bg-gray-50">
-                            <div class="flex items-center space-x-3">
-                                <i data-lucide="bar-chart-3" class="w-6 h-6 text-green-600"></i>
-                                <div>
-                                    <h4 class="font-medium text-gray-900">模块2：数据总览</h4>
-                                    <p class="text-sm text-gray-600">核心指标与平台表现</p>
-                                </div>
-                            </div>
-                        </a>
-                        <a href="#competitor-analysis" class="block p-4 border rounded-lg hover:bg-gray-50">
-                            <div class="flex items-center space-x-3">
-                                <i data-lucide="users" class="w-6 h-6 text-purple-600"></i>
-                                <div>
-                                    <h4 class="font-medium text-gray-900">模块3：竞品分析</h4>
-                                    <p class="text-sm text-gray-600">竞争态势与对比分析</p>
-                                </div>
-                            </div>
-                        </a>
-                        <a href="#platform-analysis" class="block p-4 border rounded-lg hover:bg-gray-50">
-                            <div class="flex items-center space-x-3">
-                                <i data-lucide="monitor" class="w-6 h-6 text-orange-600"></i>
-                                <div>
-                                    <h4 class="font-medium text-gray-900">模块4：平台分析</h4>
-                                    <p class="text-sm text-gray-600">AI平台表现分析</p>
-                                </div>
-                            </div>
-                        </a>
-                        <a href="#source-analysis" class="block p-4 border rounded-lg hover:bg-gray-50">
-                            <div class="flex items-center space-x-3">
-                                <i data-lucide="database" class="w-6 h-6 text-red-600"></i>
-                                <div>
-                                    <h4 class="font-medium text-gray-900">模块5：信源分析</h4>
-                                    <p class="text-sm text-gray-600">信源平台分布分析</p>
-                                </div>
-                            </div>
-                        </a>
-                        <a href="#strategy-recommendations" class="block p-4 border rounded-lg hover:bg-gray-50">
-                            <div class="flex items-center space-x-3">
-                                <i data-lucide="lightbulb" class="w-6 h-6 text-yellow-600"></i>
-                                <div>
-                                    <h4 class="font-medium text-gray-900">模块6：策略建议</h4>
-                                    <p class="text-sm text-gray-600">优化策略与实施路径</p>
-                                </div>
-                            </div>
-                        </a>
+                    <!-- 移动端菜单按钮 -->
+                    <div class="md:hidden">
+                        <button id="mobileMenuBtn" class="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+                            <i data-lucide="menu" class="w-6 h-6"></i>
+                        </button>
                     </div>
                 </div>
 
-                <!-- 数据概览 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <div class="bg-blue-50 p-4 rounded-lg">
-                        <h4 class="font-semibold text-blue-900 mb-2">分析关键词数</h4>
-                        <p class="text-2xl font-bold text-blue-600">30个</p>
-                        <p class="text-sm text-blue-700">行业场景词</p>
-                    </div>
-                    <div class="bg-green-50 p-4 rounded-lg">
-                        <h4 class="font-semibold text-green-900 mb-2">AI平台数量</h4>
-                        <p class="text-2xl font-bold text-green-600">4个</p>
-                        <p class="text-sm text-green-700">豆包、DeepSeek、元宝、Kimi</p>
-                    </div>
-                    <div class="bg-purple-50 p-4 rounded-lg">
-                        <h4 class="font-semibold text-purple-900 mb-2">竞品数量</h4>
-                        <p class="text-2xl font-bold text-purple-600">6个</p>
-                        <p class="text-sm text-purple-700">核心竞品</p>
-                    </div>
-                    <div class="bg-orange-50 p-4 rounded-lg">
-                        <h4 class="font-semibold text-orange-900 mb-2">信源平台数</h4>
-                        <p class="text-2xl font-bold text-orange-600">119个</p>
-                        <p class="text-sm text-orange-700">信源平台</p>
-                    </div>
-                </div>
-
-                <!-- 核心指标定义表格 -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">6+1核心指标体系</h3>
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full bg-white border border-gray-200">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">指标名称</th>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">定义说明</th>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">计算方式</th>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">数据来源</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200">
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">可见度</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">品牌在AI搜索结果中出现的频率占比</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">品牌出现次数 ÷ 总搜索结果数 × 100%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">4个AI平台多关键词搜索结果统计</td>
-                                </tr>
-                                <tr class="bg-gray-50">
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">推荐度</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">AI搜索引擎重点推荐目标品牌的比例</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">推荐次数 ÷ AI回答总数 × 100%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">AI回答排名前20%且情感积极的统计</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">信源占比</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">目标品牌相关信源在总信源中的占比</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">品牌信源数 ÷ 总信源数 × 100%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">所有信源平台的内容分析统计</td>
-                                </tr>
-                                <tr class="bg-gray-50">
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">Top1占比</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">AI回答排名第1名的占比</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">排名第一名的品牌出现次数 ÷ 总搜索结果数 × 100%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">AI回答排名位置统计分析</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">Top3占比</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">AI回答排名前3名的占比</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">排名前3名的品牌出现次数 ÷ 总搜索结果数 × 100%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">AI回答排名位置统计分析</td>
-                                </tr>
-                                <tr class="bg-gray-50">
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">Top5占比</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">AI回答排名前5名的占比</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">排名前5名的品牌出现次数 ÷ 总搜索结果数 × 100%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">AI回答排名位置统计分析</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">AI回答数</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">在所有平台里获取到的AI回答总数</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">直接统计数值</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">4个AI平台的回答数据汇总</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- 数据信息源概况 -->
-                <div class="bg-gray-50 p-6 rounded-lg">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">数据信息源概况</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <p class="text-sm text-gray-600"><span class="font-medium">数据采集时间：</span>2025年10月24日 16:02:28 - 16:14:10</p>
-                            <p class="text-sm text-gray-600"><span class="font-medium">AI回答总数：</span>355条</p>
-                            <p class="text-sm text-gray-600"><span class="font-medium">循环次数：</span>6次</p>
-                        </div>
-                        <div>
-                            <p class="text-sm text-gray-600"><span class="font-medium">任务ID：</span>1981632369490968578</p>
-                            <p class="text-sm text-gray-600"><span class="font-medium">循环方式：</span>定时循环</p>
-                            <p class="text-sm text-gray-600"><span class="font-medium">数据完整性：</span>100%</p>
-                        </div>
+                <!-- 移动端菜单 -->
+                <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-200">
+                    <div class="flex flex-col space-y-2 pt-4">
+                        <a href="#analysis-overview" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">分析说明</a>
+                        <a href="#data-overview" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">数据总览</a>
+                        <a href="#competitor-analysis" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">竞品分析</a>
+                        <a href="#platform-analysis" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">平台分析</a>
+                        <a href="#source-analysis" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">信源分析</a>
+                        <a href="#strategy-recommendations" class="text-gray-600 hover:text-blue-600 py-2 transition-colors">策略建议</a>
                     </div>
                 </div>
             </div>
-        </section>
+        </nav>
 
-        <!-- 模块2：数据总览 -->
-        <section id="data-overview" class="mb-12">
-            <div class="bg-white rounded-lg shadow-sm border p-6">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="module-number bg-green-600">2</div>
-                    <h2 class="text-2xl font-bold text-gray-900">数据总览</h2>
+        <!-- 报告头部信息 -->
+        <header class="bg-white py-8">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl font-bold text-gray-900 mb-2">红旗GEO引擎诊断报告</h1>
+                <p class="text-xl text-gray-600 mb-4">基于多平台AI搜索引擎的品牌表现分析</p>
+                <div class="flex items-center justify-center space-x-4 text-sm text-gray-500">
+                    <span>移山科技GEO策略中心</span>
+                    <span>•</span>
+                    <span>2025年10月24日</span>
+                    <span>•</span>
+                    <span>数据采集时间：16:02:28 - 16:14:10</span>
                 </div>
-                
-                <!-- 核心指标对比卡片 -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">🎯 红旗核心指标表现</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <!-- 可见度 -->
-                        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-lg border">
-                            <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-sm font-medium text-blue-900">可见度</h4>
-                                <i data-lucide="eye" class="w-4 h-4 text-blue-600"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="text-xs text-blue-700">行业平均：52.87%</div>
-                                <div class="text-lg font-bold text-blue-900">25.35%</div>
-                                <div class="text-xs improvement-negative">-27.52%</div>
-                            </div>
-                        </div>
+            </div>
+        </header>
 
-                        <!-- 推荐度 -->
-                        <div class="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-lg border">
-                            <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-sm font-medium text-green-900">推荐度</h4>
-                                <i data-lucide="thumbs-up" class="w-4 h-4 text-green-600"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="text-xs text-green-700">行业平均：16.32%</div>
-                                <div class="text-lg font-bold text-green-900">5.63%</div>
-                                <div class="text-xs improvement-negative">-10.69%</div>
-                            </div>
-                        </div>
+        <main class="container mx-auto px-4 py-8">
 
-                        <!-- Top1占比 -->
-                        <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-4 rounded-lg border">
-                            <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-sm font-medium text-purple-900">Top1占比</h4>
-                                <i data-lucide="trophy" class="w-4 h-4 text-purple-600"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="text-xs text-purple-700">行业平均：5.42%</div>
-                                <div class="text-lg font-bold text-purple-900">1.13%</div>
-                                <div class="text-xs improvement-negative">-4.29%</div>
-                            </div>
-                        </div>
+            <!-- 模块1：分析说明 -->
+            <section id="analysis-overview" class="mb-12">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="module-number bg-blue-600">1</div>
+                        <h2 class="text-2xl font-bold text-gray-900">分析说明</h2>
+                    </div>
 
-                        <!-- Top3占比 -->
-                        <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-4 rounded-lg border">
-                            <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-sm font-medium text-orange-900">Top3占比</h4>
-                                <i data-lucide="medal" class="w-4 h-4 text-orange-600"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="text-xs text-orange-700">行业平均：20.67%</div>
-                                <div class="text-lg font-bold text-orange-900">4.51%</div>
-                                <div class="text-xs improvement-negative">-16.16%</div>
-                            </div>
-                        </div>
-
-                        <!-- Top5占比 -->
-                        <div class="bg-gradient-to-r from-red-50 to-red-100 p-4 rounded-lg border">
-                            <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-sm font-medium text-red-900">Top5占比</h4>
-                                <i data-lucide="award" class="w-4 h-4 text-red-600"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="text-xs text-red-700">行业平均：31.45%</div>
-                                <div class="text-lg font-bold text-red-900">12.39%</div>
-                                <div class="text-xs improvement-negative">-19.06%</div>
-                            </div>
-                        </div>
-
-                        <!-- 信源占比 -->
-                        <div class="bg-gradient-to-r from-indigo-50 to-indigo-100 p-4 rounded-lg border">
-                            <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-sm font-medium text-indigo-900">信源占比</h4>
-                                <i data-lucide="database" class="w-4 h-4 text-indigo-600"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="text-xs text-indigo-700">行业平均：44.21%</div>
-                                <div class="text-lg font-bold text-indigo-900">26.89%</div>
-                                <div class="text-xs improvement-negative">-17.32%</div>
-                            </div>
-                        </div>
-
-                        <!-- AI回答数 -->
-                        <div class="bg-gradient-to-r from-pink-50 to-pink-100 p-4 rounded-lg border">
-                            <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-sm font-medium text-pink-900">AI回答数</h4>
-                                <i data-lucide="message-circle" class="w-4 h-4 text-pink-600"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <div class="text-xs text-pink-700">总回答数量</div>
-                                <div class="text-lg font-bold text-pink-900">355</div>
-                                <div class="text-xs text-pink-700">4个平台</div>
-                            </div>
+                    <!-- 报告模块导航 -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">📋 报告模块导航</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <a href="#analysis-overview" class="block p-4 border rounded-lg hover:bg-gray-50">
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+                                    <div>
+                                        <h4 class="font-medium text-gray-900">模块1：分析说明</h4>
+                                        <p class="text-sm text-gray-600">数据概况与指标定义</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#data-overview" class="block p-4 border rounded-lg hover:bg-gray-50">
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="bar-chart-3" class="w-6 h-6 text-green-600"></i>
+                                    <div>
+                                        <h4 class="font-medium text-gray-900">模块2：数据总览</h4>
+                                        <p class="text-sm text-gray-600">核心指标与平台表现</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#competitor-analysis" class="block p-4 border rounded-lg hover:bg-gray-50">
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="users" class="w-6 h-6 text-purple-600"></i>
+                                    <div>
+                                        <h4 class="font-medium text-gray-900">模块3：竞品分析</h4>
+                                        <p class="text-sm text-gray-600">竞争态势与对比分析</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#platform-analysis" class="block p-4 border rounded-lg hover:bg-gray-50">
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="monitor" class="w-6 h-6 text-orange-600"></i>
+                                    <div>
+                                        <h4 class="font-medium text-gray-900">模块4：平台分析</h4>
+                                        <p class="text-sm text-gray-600">AI平台表现分析</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#source-analysis" class="block p-4 border rounded-lg hover:bg-gray-50">
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="database" class="w-6 h-6 text-red-600"></i>
+                                    <div>
+                                        <h4 class="font-medium text-gray-900">模块5：信源分析</h4>
+                                        <p class="text-sm text-gray-600">信源平台分布分析</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#strategy-recommendations" class="block p-4 border rounded-lg hover:bg-gray-50">
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="lightbulb" class="w-6 h-6 text-yellow-600"></i>
+                                    <div>
+                                        <h4 class="font-medium text-gray-900">模块6：策略建议</h4>
+                                        <p class="text-sm text-gray-600">优化策略与实施路径</p>
+                                    </div>
+                                </div>
+                            </a>
                         </div>
                     </div>
-                </div>
 
-                <!-- 优化效果总结 -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">📈 核心问题诊断</h3>
-                    <div class="bg-red-50 border border-red-200 rounded-lg p-6">
-                        <div class="flex items-start space-x-3">
-                            <i data-lucide="alert-triangle" class="w-6 h-6 text-red-600 mt-1"></i>
+                    <!-- 数据概览 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-900 mb-2">分析关键词数</h4>
+                            <p class="text-2xl font-bold text-blue-600">30个</p>
+                            <p class="text-sm text-blue-700">行业场景词</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-900 mb-2">AI平台数量</h4>
+                            <p class="text-2xl font-bold text-green-600">4个</p>
+                            <p class="text-sm text-green-700">豆包、DeepSeek、元宝、Kimi</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-900 mb-2">竞品数量</h4>
+                            <p class="text-2xl font-bold text-purple-600">6个</p>
+                            <p class="text-sm text-purple-700">核心竞品</p>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-orange-900 mb-2">信源平台数</h4>
+                            <p class="text-2xl font-bold text-orange-600">119个</p>
+                            <p class="text-sm text-orange-700">信源平台</p>
+                        </div>
+                    </div>
+
+                    <!-- 核心指标定义表格 -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">6+1核心指标体系</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full bg-white border border-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">指标名称</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">定义说明</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">计算方式</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">数据来源</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">可见度</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">品牌在AI搜索结果中出现的频率占比</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">品牌出现次数 ÷ 总搜索结果数 × 100%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">4个AI平台多关键词搜索结果统计</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">推荐度</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">AI搜索引擎重点推荐目标品牌的比例</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">推荐次数 ÷ AI回答总数 × 100%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">AI回答排名前20%且情感积极的统计</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">信源占比</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">目标品牌相关信源在总信源中的占比</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">品牌信源数 ÷ 总信源数 × 100%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">所有信源平台的内容分析统计</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">Top1占比</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">AI回答排名第1名的占比</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">排名第一名的品牌出现次数 ÷ 总搜索结果数 × 100%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">AI回答排名位置统计分析</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">Top3占比</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">AI回答排名前3名的占比</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">排名前3名的品牌出现次数 ÷ 总搜索结果数 × 100%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">AI回答排名位置统计分析</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">Top5占比</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">AI回答排名前5名的占比</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">排名前5名的品牌出现次数 ÷ 总搜索结果数 × 100%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">AI回答排名位置统计分析</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">AI回答数</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">在所有平台里获取到的AI回答总数</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">直接统计数值</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">4个AI平台的回答数据汇总</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 数据信息源概况 -->
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">数据信息源概况</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <h4 class="font-semibold text-red-900 mb-2">需要重点提升的核心指标</h4>
-                                <ul class="text-red-800 space-y-1 text-sm">
-                                    <li>• <strong>可见度严重不足</strong>：25.35% vs 行业平均52.87%，差距达27.52%</li>
-                                    <li>• <strong>推荐度偏低</strong>：5.63% vs 行业平均16.32%，AI推荐意愿较低</li>
-                                    <li>• <strong>排名表现不佳</strong>：Top1占比仅1.13%，Top3占比4.51%，远低于行业水平</li>
-                                    <li>• <strong>信源影响力有限</strong>：26.89% vs 行业平均44.21%，信源平台覆盖不足</li>
+                                <p class="text-sm text-gray-600"><span class="font-medium">数据采集时间：</span>2025年10月24日 16:02:28 - 16:14:10</p>
+                                <p class="text-sm text-gray-600"><span class="font-medium">AI回答总数：</span>355条</p>
+                                <p class="text-sm text-gray-600"><span class="font-medium">循环次数：</span>6次</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-600"><span class="font-medium">任务ID：</span>1981632369490968578</p>
+                                <p class="text-sm text-gray-600"><span class="font-medium">循环方式：</span>定时循环</p>
+                                <p class="text-sm text-gray-600"><span class="font-medium">数据完整性：</span>100%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模块2：数据总览 -->
+            <section id="data-overview" class="mb-12">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="module-number bg-green-600">2</div>
+                        <h2 class="text-2xl font-bold text-gray-900">数据总览</h2>
+                    </div>
+
+                    <!-- 核心指标对比卡片 -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">🎯 红旗核心指标表现</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- 可见度 -->
+                            <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-lg border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="text-sm font-medium text-blue-900">可见度</h4>
+                                    <i data-lucide="eye" class="w-4 h-4 text-blue-600"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs text-blue-700">行业平均：52.87%</div>
+                                    <div class="text-lg font-bold text-blue-900">25.35%</div>
+                                    <div class="text-xs improvement-negative">-27.52%</div>
+                                </div>
+                            </div>
+
+                            <!-- 推荐度 -->
+                            <div class="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-lg border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="text-sm font-medium text-green-900">推荐度</h4>
+                                    <i data-lucide="thumbs-up" class="w-4 h-4 text-green-600"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs text-green-700">行业平均：16.32%</div>
+                                    <div class="text-lg font-bold text-green-900">5.63%</div>
+                                    <div class="text-xs improvement-negative">-10.69%</div>
+                                </div>
+                            </div>
+
+                            <!-- Top1占比 -->
+                            <div class="bg-gradient-to-r from-purple-50 to-purple-100 p-4 rounded-lg border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="text-sm font-medium text-purple-900">Top1占比</h4>
+                                    <i data-lucide="trophy" class="w-4 h-4 text-purple-600"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs text-purple-700">行业平均：5.42%</div>
+                                    <div class="text-lg font-bold text-purple-900">1.13%</div>
+                                    <div class="text-xs improvement-negative">-4.29%</div>
+                                </div>
+                            </div>
+
+                            <!-- Top3占比 -->
+                            <div class="bg-gradient-to-r from-orange-50 to-orange-100 p-4 rounded-lg border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="text-sm font-medium text-orange-900">Top3占比</h4>
+                                    <i data-lucide="medal" class="w-4 h-4 text-orange-600"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs text-orange-700">行业平均：20.67%</div>
+                                    <div class="text-lg font-bold text-orange-900">4.51%</div>
+                                    <div class="text-xs improvement-negative">-16.16%</div>
+                                </div>
+                            </div>
+
+                            <!-- Top5占比 -->
+                            <div class="bg-gradient-to-r from-red-50 to-red-100 p-4 rounded-lg border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="text-sm font-medium text-red-900">Top5占比</h4>
+                                    <i data-lucide="award" class="w-4 h-4 text-red-600"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs text-red-700">行业平均：31.45%</div>
+                                    <div class="text-lg font-bold text-red-900">12.39%</div>
+                                    <div class="text-xs improvement-negative">-19.06%</div>
+                                </div>
+                            </div>
+
+                            <!-- 信源占比 -->
+                            <div class="bg-gradient-to-r from-indigo-50 to-indigo-100 p-4 rounded-lg border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="text-sm font-medium text-indigo-900">信源占比</h4>
+                                    <i data-lucide="database" class="w-4 h-4 text-indigo-600"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs text-indigo-700">行业平均：44.21%</div>
+                                    <div class="text-lg font-bold text-indigo-900">26.89%</div>
+                                    <div class="text-xs improvement-negative">-17.32%</div>
+                                </div>
+                            </div>
+
+                            <!-- AI回答数 -->
+                            <div class="bg-gradient-to-r from-pink-50 to-pink-100 p-4 rounded-lg border">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="text-sm font-medium text-pink-900">AI回答数</h4>
+                                    <i data-lucide="message-circle" class="w-4 h-4 text-pink-600"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs text-pink-700">总回答数量</div>
+                                    <div class="text-lg font-bold text-pink-900">355</div>
+                                    <div class="text-xs text-pink-700">4个平台</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 优化效果总结 -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">📈 核心问题诊断</h3>
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+                            <div class="flex items-start space-x-3">
+                                <i data-lucide="alert-triangle" class="w-6 h-6 text-red-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-red-900 mb-2">需要重点提升的核心指标</h4>
+                                    <ul class="text-red-800 space-y-1 text-sm">
+                                        <li>• <strong>可见度严重不足</strong>：25.35% vs 行业平均52.87%，差距达27.52%</li>
+                                        <li>• <strong>推荐度偏低</strong>：5.63% vs 行业平均16.32%，AI推荐意愿较低</li>
+                                        <li>• <strong>排名表现不佳</strong>：Top1占比仅1.13%，Top3占比4.51%，远低于行业水平</li>
+                                        <li>• <strong>信源影响力有限</strong>：26.89% vs 行业平均44.21%，信源平台覆盖不足</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 图表区域 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表1：红旗核心指标雷达图</h4>
+                            <div class="chart-loading" id="coreMetricsRadar-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="coreMetricsRadar"></canvas>
+                            <div class="chart-error" id="coreMetricsRadar-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('coreMetricsRadar')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表2：AI平台数据量分布</h4>
+                            <div class="chart-loading" id="platformDataChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="platformDataChart"></canvas>
+                            <div class="chart-error" id="platformDataChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('platformDataChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表3：Top排名分布</h4>
+                            <div class="chart-loading" id="topRankingChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="topRankingChart"></canvas>
+                            <div class="chart-error" id="topRankingChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('topRankingChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表4：可见度vs推荐度</h4>
+                            <div class="chart-loading" id="visibilityRecommendationChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="visibilityRecommendationChart"></canvas>
+                            <div class="chart-error" id="visibilityRecommendationChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('visibilityRecommendationChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表5：覆盖率分析</h4>
+                            <div class="chart-loading" id="coverageGaugeChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="coverageGaugeChart"></canvas>
+                            <div class="chart-error" id="coverageGaugeChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('coverageGaugeChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表6：趋势分析图</h4>
+                            <div class="chart-loading" id="trendAnalysisChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="trendAnalysisChart"></canvas>
+                            <div class="chart-error" id="trendAnalysisChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('trendAnalysisChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模块3：竞品分析 -->
+            <section id="competitor-analysis" class="mb-12">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="module-number bg-purple-600">3</div>
+                        <h2 class="text-2xl font-bold text-gray-900">竞品分析</h2>
+                    </div>
+
+                    <!-- 竞品对比表格 -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">🏆 目标品牌与竞品核心指标对比</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full bg-white border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-50">
+                                        <th class="border border-gray-300 px-3 py-2 text-left text-sm font-medium text-gray-700">品牌名称</th>
+                                        <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">类型</th>
+                                        <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">可见度</th>
+                                        <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">推荐度</th>
+                                        <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">信源占比</th>
+                                        <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">AI回答数</th>
+                                        <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">Top1占比</th>
+                                        <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">Top3占比</th>
+                                        <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">Top5占比</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-blue-50">
+                                        <td class="border border-gray-300 px-3 py-2 text-sm font-bold text-blue-900">中国第一汽车集团有限公司</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">客户</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">25.35%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">5.63%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">26.89%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">355</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">1.13%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">4.51%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">12.39%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">奔驰</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">74.08%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">26.76%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">57.98%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">7.32%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">36.34%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">51.27%</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">宝马</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">70.99%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">25.07%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">61.34%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">6.76%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">28.17%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">44.79%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">奥迪</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">68.73%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">30.70%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">57.14%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">9.30%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">35.77%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">50.70%</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">凯迪拉克</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">33.24%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">7.89%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">32.77%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">5.35%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">12.68%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">23.66%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">雷克萨斯</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">23.10%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">5.35%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">36.13%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">2.82%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">5.63%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">13.52%</td>
+                                    </tr>
+                                    <tr class="bg-gray-50">
+                                        <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">蔚来</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">16.06%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">2.25%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">19.33%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">1.97%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">5.35%</td>
+                                        <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">8.17%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 竞品分析图表 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表7：竞品对比雷达图</h4>
+                            <div class="chart-loading" id="competitorRadarChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="competitorRadarChart"></canvas>
+                            <div class="chart-error" id="competitorRadarChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('competitorRadarChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表8：竞品散点分析</h4>
+                            <div class="chart-loading" id="competitorScatterChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="competitorScatterChart"></canvas>
+                            <div class="chart-error" id="competitorScatterChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('competitorScatterChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表9：竞品排名对比</h4>
+                            <div class="chart-loading" id="competitorRankingChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="competitorRankingChart"></canvas>
+                            <div class="chart-error" id="competitorRankingChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('competitorRankingChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表10：竞争矩阵分析</h4>
+                            <div class="chart-loading" id="competitorMatrixChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="competitorMatrixChart"></canvas>
+                            <div class="chart-error" id="competitorMatrixChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('competitorMatrixChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表11：竞争优势分析</h4>
+                            <div class="chart-loading" id="competitorAdvantageChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="competitorAdvantageChart"></canvas>
+                            <div class="chart-error" id="competitorAdvantageChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('competitorAdvantageChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表12：市场份额分布</h4>
+                            <div class="chart-loading" id="competitorShareChart-loading" style="display: none;">
+                                <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
+                                正在加载图表...
+                            </div>
+                            <canvas id="competitorShareChart"></canvas>
+                            <div class="chart-error" id="competitorShareChart-error" style="display: none;">
+                                <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
+                                <span>图表加载失败</span>
+                                <button onclick="retryChart('competitorShareChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
+                                    重试
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模块4：平台分析 -->
+            <section id="platform-analysis" class="mb-12">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="module-number bg-orange-600">4</div>
+                        <h2 class="text-2xl font-bold text-gray-900">平台分析</h2>
+                    </div>
+
+                    <!-- AI平台表现卡片 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h3 class="text-lg font-semibold text-blue-900 mb-4">豆包平台</h3>
+                            <div class="space-y-2">
+                                <p class="text-sm text-blue-700"><span class="font-medium">AI回答数：</span>94</p>
+                                <p class="text-sm text-blue-700"><span class="font-medium">可见度：</span>24.47%</p>
+                                <p class="text-sm text-blue-700"><span class="font-medium">推荐度：</span>3.19%</p>
+                                <p class="text-sm text-blue-700"><span class="font-medium">Top5占比：</span>12.77%</p>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-lg">
+                            <h3 class="text-lg font-semibold text-green-900 mb-4">DeepSeek平台</h3>
+                            <div class="space-y-2">
+                                <p class="text-sm text-green-700"><span class="font-medium">AI回答数：</span>143</p>
+                                <p class="text-sm text-green-700"><span class="font-medium">可见度：</span>14.69%</p>
+                                <p class="text-sm text-green-700"><span class="font-medium">推荐度：</span>2.80%</p>
+                                <p class="text-sm text-green-700"><span class="font-medium">Top5占比：</span>6.99%</p>
+                            </div>
+                        </div>
+                        <div class="bg-orange-50 p-6 rounded-lg">
+                            <h3 class="text-lg font-semibold text-orange-900 mb-4">元宝平台</h3>
+                            <div class="space-y-2">
+                                <p class="text-sm text-orange-700"><span class="font-medium">AI回答数：</span>118</p>
+                                <p class="text-sm text-orange-700"><span class="font-medium">可见度：</span>38.98%</p>
+                                <p class="text-sm text-orange-700"><span class="font-medium">推荐度：</span>11.02%</p>
+                                <p class="text-sm text-orange-700"><span class="font-medium">Top5占比：</span>18.64%</p>
+                            </div>
+                        </div>
+                        <div class="bg-red-50 p-6 rounded-lg">
+                            <h3 class="text-lg font-semibold text-red-900 mb-4">Kimi平台</h3>
+                            <div class="space-y-2">
+                                <p class="text-sm text-red-700"><span class="font-medium">AI回答数：</span>0</p>
+                                <p class="text-sm text-red-700"><span class="font-medium">可见度：</span>0%</p>
+                                <p class="text-sm text-red-700"><span class="font-medium">推荐度：</span>0%</p>
+                                <p class="text-sm text-red-700"><span class="font-medium">Top5占比：</span>0%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 平台分析图表 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">平台表现雷达图</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="platformRadarChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">平台矩阵分析</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="platformMatrixChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">平台生态分析</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="platformBubbleChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">平台分布</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="platformDistributionChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">平台趋势分析</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="platformTrendChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">平台生态对比</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="platformEcosystemChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模块5：信源分析 -->
+            <section id="source-analysis" class="mb-12">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="module-number bg-red-600">5</div>
+                        <h2 class="text-2xl font-bold text-gray-900">信源分析</h2>
+                    </div>
+
+                    <!-- Top 10信源平台表格 -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Top 10信源平台分布</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full bg-white border border-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">信源平台名称</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">文章总数</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">红旗占比</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">宝马占比</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">奔驰占比</th>
+                                        <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">奥迪占比</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">汽车之家</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">255</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">13.73%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">47.84%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">49.41%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">8.24%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">中关村在线</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">459</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">7.84%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">29.19%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">42.48%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">5.01%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">懂车帝</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">227</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">25.99%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">56.83%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">46.26%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">20.70%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">易车</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">63</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">25.40%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">87.30%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">79.37%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">22.22%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">太平洋汽车网</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">166</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">31.33%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">71.08%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">75.90%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">10.24%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">太平洋汽车</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">189</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">30.69%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">68.78%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">56.61%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">3.70%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">抖音</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">57</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">19.30%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">50.88%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">38.60%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">7.02%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">腾讯新闻</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">29</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">41.38%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">48.28%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">37.93%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">20.69%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">58汽车</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">14</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">28.57%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">92.86%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">92.86%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">0.00%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 text-sm font-medium text-gray-900">Yoojia</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">11</td>
+                                        <td class="px-4 py-3 text-sm text-blue-600 font-medium">36.36%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">63.64%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">81.82%</td>
+                                        <td class="px-4 py-3 text-sm text-gray-700">36.36%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 信源分析图表 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">信源平台分布</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="sourceDistributionChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">信源份额分布</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="sourceShareChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">信源类型分布</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="sourceTypeChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">信源质量分析</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="sourceQualityChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">信源权威度分析</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="sourceAuthorityChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">信源竞争分析</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="sourceCompetitionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模块6：策略建议 -->
+            <section id="strategy-recommendations" class="mb-12">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="module-number bg-yellow-600">6</div>
+                        <h2 class="text-2xl font-bold text-gray-900">策略建议</h2>
+                    </div>
+
+                    <!-- 核心问题诊断 -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">核心问题诊断</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-red-50 p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold text-red-900 mb-3">可见度问题</h4>
+                                <p class="text-sm text-red-700 mb-2">红旗品牌在AI搜索中的可见度仅为25.35%，远低于竞品平均水平（52.87%），存在严重的曝光不足问题。</p>
+                                <ul class="text-sm text-red-600 space-y-1">
+                                    <li>• 品牌关键词覆盖不足</li>
+                                    <li>• 内容营销策略缺失</li>
+                                    <li>• 品牌声量建设滞后</li>
+                                </ul>
+                            </div>
+                            <div class="bg-orange-50 p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold text-orange-900 mb-3">推荐度问题</h4>
+                                <p class="text-sm text-orange-700 mb-2">AI推荐度仅为5.63%，远低于竞品平均水平（16.32%），AI算法对红旗品牌的推荐意愿较低。</p>
+                                <ul class="text-sm text-orange-600 space-y-1">
+                                    <li>• 品牌权威性不足</li>
+                                    <li>• 用户评价和口碑建设缺失</li>
+                                    <li>• 专业内容质量有待提升</li>
+                                </ul>
+                            </div>
+                            <div class="bg-yellow-50 p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold text-yellow-900 mb-3">Top排名问题</h4>
+                                <p class="text-sm text-yellow-700 mb-2">Top1占比仅1.13%，Top3占比4.51%，Top5占比12.39%，排名表现严重落后于竞品。</p>
+                                <ul class="text-sm text-yellow-600 space-y-1">
+                                    <li>• 关键词优化策略缺失</li>
+                                    <li>• 内容SEO优化不足</li>
+                                    <li>• 品牌影响力建设滞后</li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold text-blue-900 mb-3">信源布局问题</h4>
+                                <p class="text-sm text-blue-700 mb-2">信源占比26.89%，虽高于部分竞品，但在核心信源平台的影响力仍有提升空间。</p>
+                                <ul class="text-sm text-blue-600 space-y-1">
+                                    <li>• 核心媒体关系建设不足</li>
+                                    <li>• 专业内容产出能力有限</li>
+                                    <li>• 信源平台合作深度不够</li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- 图表区域 -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表1：红旗核心指标雷达图</h4>
-                        <div class="chart-loading" id="coreMetricsRadar-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="coreMetricsRadar"></canvas>
-                        <div class="chart-error" id="coreMetricsRadar-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('coreMetricsRadar')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
-                        </div>
-                    </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表2：AI平台数据量分布</h4>
-                        <div class="chart-loading" id="platformDataChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="platformDataChart"></canvas>
-                        <div class="chart-error" id="platformDataChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('platformDataChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
-                        </div>
-                    </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表3：Top排名分布</h4>
-                        <div class="chart-loading" id="topRankingChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="topRankingChart"></canvas>
-                        <div class="chart-error" id="topRankingChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('topRankingChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
+                    <!-- 优化策略 -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">整体优化策略</h3>
+                        <div class="space-y-6">
+                            <div class="bg-green-50 p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold text-green-900 mb-3">短期策略（1-3个月）</h4>
+                                <ul class="text-sm text-green-700 space-y-2">
+                                    <li>• <strong>关键词优化：</strong>针对30个核心关键词进行SEO优化，提升搜索排名</li>
+                                    <li>• <strong>内容营销：</strong>在汽车之家、懂车帝等核心平台增加品牌内容投放</li>
+                                    <li>• <strong>元宝平台重点投入：</strong>元宝平台表现最佳，应加大投入力度</li>
+                                    <li>• <strong>Kimi平台激活：</strong>Kimi平台数据为0，需要激活该平台</li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold text-blue-900 mb-3">中期策略（3-6个月）</h4>
+                                <ul class="text-sm text-blue-700 space-y-2">
+                                    <li>• <strong>品牌权威性建设：</strong>与权威媒体建立深度合作关系</li>
+                                    <li>• <strong>专业内容矩阵：</strong>建立红旗专属的AI知识库和内容体系</li>
+                                    <li>• <strong>多平台差异化策略：</strong>针对不同AI平台特点制定差异化内容策略</li>
+                                    <li>• <strong>用户口碑建设：</strong>通过用户评价和案例提升品牌推荐度</li>
+                                </ul>
+                            </div>
+                            <div class="bg-purple-50 p-6 rounded-lg">
+                                <h4 class="text-lg font-semibold text-purple-900 mb-3">长期策略（6-12个月）</h4>
+                                <ul class="text-sm text-purple-700 space-y-2">
+                                    <li>• <strong>GEO生态建设：</strong>建立完整的GEO数据监控和优化体系</li>
+                                    <li>• <strong>行业影响力建设：</strong>成为汽车行业GEO优化的标杆企业</li>
+                                    <li>• <strong>竞品超越：</strong>在核心指标上超越主要竞品</li>
+                                    <li>• <strong>持续优化机制：</strong>建立数据驱动的持续优化机制</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表4：可见度vs推荐度</h4>
-                        <div class="chart-loading" id="visibilityRecommendationChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
+
+                    <!-- 策略效果预测图表 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">策略效果预测</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="strategyTrendChart"></canvas>
+                            </div>
                         </div>
-                        <canvas id="visibilityRecommendationChart"></canvas>
-                        <div class="chart-error" id="visibilityRecommendationChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('visibilityRecommendationChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">策略优先级矩阵</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="strategyPriorityChart"></canvas>
+                            </div>
                         </div>
-                    </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表5：覆盖率分析</h4>
-                        <div class="chart-loading" id="coverageGaugeChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="coverageGaugeChart"></canvas>
-                        <div class="chart-error" id="coverageGaugeChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('coverageGaugeChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
-                        </div>
-                    </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表6：趋势分析图</h4>
-                        <div class="chart-loading" id="trendAnalysisChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="trendAnalysisChart"></canvas>
-                        <div class="chart-error" id="trendAnalysisChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('trendAnalysisChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
+                        <div class="bg-white rounded-lg border p-4 chart-container">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4">ROI效果分析</h4>
+                            <div class="relative w-full h-full">
+                                <canvas id="strategyROIChart"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="bg-white border-t border-gray-200 py-8">
+            <div class="container mx-auto px-4 text-center">
+                <p class="text-gray-600">© 2025 移山科技GEO策略中心</p>
             </div>
-        </section>
+        </footer>
 
-        <!-- 模块3：竞品分析 -->
-        <section id="competitor-analysis" class="mb-12">
-            <div class="bg-white rounded-lg shadow-sm border p-6">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="module-number bg-purple-600">3</div>
-                    <h2 class="text-2xl font-bold text-gray-900">竞品分析</h2>
-                </div>
-                
-                <!-- 竞品对比表格 -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">🏆 目标品牌与竞品核心指标对比</h3>
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full bg-white border-collapse">
-                            <thead>
-                                <tr class="bg-gray-50">
-                                    <th class="border border-gray-300 px-3 py-2 text-left text-sm font-medium text-gray-700">品牌名称</th>
-                                    <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">类型</th>
-                                    <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">可见度</th>
-                                    <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">推荐度</th>
-                                    <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">信源占比</th>
-                                    <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">AI回答数</th>
-                                    <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">Top1占比</th>
-                                    <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">Top3占比</th>
-                                    <th class="border border-gray-300 px-3 py-2 text-center text-sm font-medium text-gray-700">Top5占比</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="bg-blue-50">
-                                    <td class="border border-gray-300 px-3 py-2 text-sm font-bold text-blue-900">中国第一汽车集团有限公司</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">客户</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">25.35%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">5.63%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">26.89%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">355</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">1.13%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">4.51%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-blue-700">12.39%</td>
-                                </tr>
-                                <tr>
-                                    <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">奔驰</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">74.08%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">26.76%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">57.98%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">7.32%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">36.34%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">51.27%</td>
-                                </tr>
-                                <tr class="bg-gray-50">
-                                    <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">宝马</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">70.99%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">25.07%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">61.34%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">6.76%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">28.17%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">44.79%</td>
-                                </tr>
-                                <tr>
-                                    <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">奥迪</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">68.73%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">30.70%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">57.14%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">9.30%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">35.77%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">50.70%</td>
-                                </tr>
-                                <tr class="bg-gray-50">
-                                    <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">凯迪拉克</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">33.24%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">7.89%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">32.77%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">5.35%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">12.68%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">23.66%</td>
-                                </tr>
-                                <tr>
-                                    <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">雷克萨斯</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">23.10%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">5.35%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">36.13%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">2.82%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">5.63%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">13.52%</td>
-                                </tr>
-                                <tr class="bg-gray-50">
-                                    <td class="border border-gray-300 px-3 py-2 text-sm font-medium text-gray-900">蔚来</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">核心竞品</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">16.06%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">2.25%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">19.33%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">355</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">1.97%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">5.35%</td>
-                                    <td class="border border-gray-300 px-3 py-2 text-center text-sm text-gray-700">8.17%</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- 竞品分析图表 -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表7：竞品对比雷达图</h4>
-                        <div class="chart-loading" id="competitorRadarChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="competitorRadarChart"></canvas>
-                        <div class="chart-error" id="competitorRadarChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('competitorRadarChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
-                        </div>
-                    </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表8：竞品散点分析</h4>
-                        <div class="chart-loading" id="competitorScatterChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="competitorScatterChart"></canvas>
-                        <div class="chart-error" id="competitorScatterChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('competitorScatterChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
-                        </div>
-                    </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表9：竞品排名对比</h4>
-                        <div class="chart-loading" id="competitorRankingChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="competitorRankingChart"></canvas>
-                        <div class="chart-error" id="competitorRankingChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('competitorRankingChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
-                        </div>
-                    </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表10：竞争矩阵分析</h4>
-                        <div class="chart-loading" id="competitorMatrixChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="competitorMatrixChart"></canvas>
-                        <div class="chart-error" id="competitorMatrixChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('competitorMatrixChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
-                        </div>
-                    </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表11：竞争优势分析</h4>
-                        <div class="chart-loading" id="competitorAdvantageChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="competitorAdvantageChart"></canvas>
-                        <div class="chart-error" id="competitorAdvantageChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('competitorAdvantageChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
-                        </div>
-                    </div>
-                    <div class="chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">📊 图表12：市场份额分布</h4>
-                        <div class="chart-loading" id="competitorShareChart-loading" style="display: none;">
-                            <i data-lucide="loader" class="w-5 h-5 animate-spin mr-2"></i>
-                            正在加载图表...
-                        </div>
-                        <canvas id="competitorShareChart"></canvas>
-                        <div class="chart-error" id="competitorShareChart-error" style="display: none;">
-                            <i data-lucide="alert-circle" class="w-6 h-6 mb-2"></i>
-                            <span>图表加载失败</span>
-                            <button onclick="retryChart('competitorShareChart')" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">
-                                重试
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 模块4：平台分析 -->
-        <section id="platform-analysis" class="mb-12">
-            <div class="bg-white rounded-lg shadow-sm border p-6">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="module-number bg-orange-600">4</div>
-                    <h2 class="text-2xl font-bold text-gray-900">平台分析</h2>
-                </div>
-                
-                <!-- AI平台表现卡片 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <div class="bg-blue-50 p-6 rounded-lg">
-                        <h3 class="text-lg font-semibold text-blue-900 mb-4">豆包平台</h3>
-                        <div class="space-y-2">
-                            <p class="text-sm text-blue-700"><span class="font-medium">AI回答数：</span>94</p>
-                            <p class="text-sm text-blue-700"><span class="font-medium">可见度：</span>24.47%</p>
-                            <p class="text-sm text-blue-700"><span class="font-medium">推荐度：</span>3.19%</p>
-                            <p class="text-sm text-blue-700"><span class="font-medium">Top5占比：</span>12.77%</p>
-                        </div>
-                    </div>
-                    <div class="bg-green-50 p-6 rounded-lg">
-                        <h3 class="text-lg font-semibold text-green-900 mb-4">DeepSeek平台</h3>
-                        <div class="space-y-2">
-                            <p class="text-sm text-green-700"><span class="font-medium">AI回答数：</span>143</p>
-                            <p class="text-sm text-green-700"><span class="font-medium">可见度：</span>14.69%</p>
-                            <p class="text-sm text-green-700"><span class="font-medium">推荐度：</span>2.80%</p>
-                            <p class="text-sm text-green-700"><span class="font-medium">Top5占比：</span>6.99%</p>
-                        </div>
-                    </div>
-                    <div class="bg-orange-50 p-6 rounded-lg">
-                        <h3 class="text-lg font-semibold text-orange-900 mb-4">元宝平台</h3>
-                        <div class="space-y-2">
-                            <p class="text-sm text-orange-700"><span class="font-medium">AI回答数：</span>118</p>
-                            <p class="text-sm text-orange-700"><span class="font-medium">可见度：</span>38.98%</p>
-                            <p class="text-sm text-orange-700"><span class="font-medium">推荐度：</span>11.02%</p>
-                            <p class="text-sm text-orange-700"><span class="font-medium">Top5占比：</span>18.64%</p>
-                        </div>
-                    </div>
-                    <div class="bg-red-50 p-6 rounded-lg">
-                        <h3 class="text-lg font-semibold text-red-900 mb-4">Kimi平台</h3>
-                        <div class="space-y-2">
-                            <p class="text-sm text-red-700"><span class="font-medium">AI回答数：</span>0</p>
-                            <p class="text-sm text-red-700"><span class="font-medium">可见度：</span>0%</p>
-                            <p class="text-sm text-red-700"><span class="font-medium">推荐度：</span>0%</p>
-                            <p class="text-sm text-red-700"><span class="font-medium">Top5占比：</span>0%</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 平台分析图表 -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">平台表现雷达图</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="platformRadarChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">平台矩阵分析</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="platformMatrixChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">平台生态分析</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="platformBubbleChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">平台分布</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="platformDistributionChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">平台趋势分析</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="platformTrendChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">平台生态对比</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="platformEcosystemChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 模块5：信源分析 -->
-        <section id="source-analysis" class="mb-12">
-            <div class="bg-white rounded-lg shadow-sm border p-6">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="module-number bg-red-600">5</div>
-                    <h2 class="text-2xl font-bold text-gray-900">信源分析</h2>
-                </div>
-                
-                <!-- Top 10信源平台表格 -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Top 10信源平台分布</h3>
-                    <div class="overflow-x-auto">
-                        <table class="min-w-full bg-white border border-gray-200">
-                            <thead class="bg-gray-50">
-                                <tr>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">信源平台名称</th>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">文章总数</th>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">红旗占比</th>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">宝马占比</th>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">奔驰占比</th>
-                                    <th class="px-4 py-3 text-left text-sm font-medium text-gray-700">奥迪占比</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200">
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">汽车之家</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">255</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">13.73%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">47.84%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">49.41%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">8.24%</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">中关村在线</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">459</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">7.84%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">29.19%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">42.48%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">5.01%</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">懂车帝</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">227</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">25.99%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">56.83%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">46.26%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">20.70%</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">易车</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">63</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">25.40%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">87.30%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">79.37%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">22.22%</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">太平洋汽车网</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">166</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">31.33%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">71.08%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">75.90%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">10.24%</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">太平洋汽车</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">189</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">30.69%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">68.78%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">56.61%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">3.70%</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">抖音</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">57</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">19.30%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">50.88%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">38.60%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">7.02%</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">腾讯新闻</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">29</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">41.38%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">48.28%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">37.93%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">20.69%</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">58汽车</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">14</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">28.57%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">92.86%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">92.86%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">0.00%</td>
-                                </tr>
-                                <tr>
-                                    <td class="px-4 py-3 text-sm font-medium text-gray-900">Yoojia</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">11</td>
-                                    <td class="px-4 py-3 text-sm text-blue-600 font-medium">36.36%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">63.64%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">81.82%</td>
-                                    <td class="px-4 py-3 text-sm text-gray-700">36.36%</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- 信源分析图表 -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">信源平台分布</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="sourceDistributionChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">信源份额分布</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="sourceShareChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">信源类型分布</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="sourceTypeChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">信源质量分析</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="sourceQualityChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">信源权威度分析</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="sourceAuthorityChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">信源竞争分析</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="sourceCompetitionChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 模块6：策略建议 -->
-        <section id="strategy-recommendations" class="mb-12">
-            <div class="bg-white rounded-lg shadow-sm border p-6">
-                <div class="flex items-center space-x-3 mb-6">
-                    <div class="module-number bg-yellow-600">6</div>
-                    <h2 class="text-2xl font-bold text-gray-900">策略建议</h2>
-                </div>
-                
-                <!-- 核心问题诊断 -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">核心问题诊断</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-red-50 p-6 rounded-lg">
-                            <h4 class="text-lg font-semibold text-red-900 mb-3">可见度问题</h4>
-                            <p class="text-sm text-red-700 mb-2">红旗品牌在AI搜索中的可见度仅为25.35%，远低于竞品平均水平（52.87%），存在严重的曝光不足问题。</p>
-                            <ul class="text-sm text-red-600 space-y-1">
-                                <li>• 品牌关键词覆盖不足</li>
-                                <li>• 内容营销策略缺失</li>
-                                <li>• 品牌声量建设滞后</li>
-                            </ul>
-                        </div>
-                        <div class="bg-orange-50 p-6 rounded-lg">
-                            <h4 class="text-lg font-semibold text-orange-900 mb-3">推荐度问题</h4>
-                            <p class="text-sm text-orange-700 mb-2">AI推荐度仅为5.63%，远低于竞品平均水平（16.32%），AI算法对红旗品牌的推荐意愿较低。</p>
-                            <ul class="text-sm text-orange-600 space-y-1">
-                                <li>• 品牌权威性不足</li>
-                                <li>• 用户评价和口碑建设缺失</li>
-                                <li>• 专业内容质量有待提升</li>
-                            </ul>
-                        </div>
-                        <div class="bg-yellow-50 p-6 rounded-lg">
-                            <h4 class="text-lg font-semibold text-yellow-900 mb-3">Top排名问题</h4>
-                            <p class="text-sm text-yellow-700 mb-2">Top1占比仅1.13%，Top3占比4.51%，Top5占比12.39%，排名表现严重落后于竞品。</p>
-                            <ul class="text-sm text-yellow-600 space-y-1">
-                                <li>• 关键词优化策略缺失</li>
-                                <li>• 内容SEO优化不足</li>
-                                <li>• 品牌影响力建设滞后</li>
-                            </ul>
-                        </div>
-                        <div class="bg-blue-50 p-6 rounded-lg">
-                            <h4 class="text-lg font-semibold text-blue-900 mb-3">信源布局问题</h4>
-                            <p class="text-sm text-blue-700 mb-2">信源占比26.89%，虽高于部分竞品，但在核心信源平台的影响力仍有提升空间。</p>
-                            <ul class="text-sm text-blue-600 space-y-1">
-                                <li>• 核心媒体关系建设不足</li>
-                                <li>• 专业内容产出能力有限</li>
-                                <li>• 信源平台合作深度不够</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 优化策略 -->
-                <div class="mb-8">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-4">整体优化策略</h3>
-                    <div class="space-y-6">
-                        <div class="bg-green-50 p-6 rounded-lg">
-                            <h4 class="text-lg font-semibold text-green-900 mb-3">短期策略（1-3个月）</h4>
-                            <ul class="text-sm text-green-700 space-y-2">
-                                <li>• <strong>关键词优化：</strong>针对30个核心关键词进行SEO优化，提升搜索排名</li>
-                                <li>• <strong>内容营销：</strong>在汽车之家、懂车帝等核心平台增加品牌内容投放</li>
-                                <li>• <strong>元宝平台重点投入：</strong>元宝平台表现最佳，应加大投入力度</li>
-                                <li>• <strong>Kimi平台激活：</strong>Kimi平台数据为0，需要激活该平台</li>
-                            </ul>
-                        </div>
-                        <div class="bg-blue-50 p-6 rounded-lg">
-                            <h4 class="text-lg font-semibold text-blue-900 mb-3">中期策略（3-6个月）</h4>
-                            <ul class="text-sm text-blue-700 space-y-2">
-                                <li>• <strong>品牌权威性建设：</strong>与权威媒体建立深度合作关系</li>
-                                <li>• <strong>专业内容矩阵：</strong>建立红旗专属的AI知识库和内容体系</li>
-                                <li>• <strong>多平台差异化策略：</strong>针对不同AI平台特点制定差异化内容策略</li>
-                                <li>• <strong>用户口碑建设：</strong>通过用户评价和案例提升品牌推荐度</li>
-                            </ul>
-                        </div>
-                        <div class="bg-purple-50 p-6 rounded-lg">
-                            <h4 class="text-lg font-semibold text-purple-900 mb-3">长期策略（6-12个月）</h4>
-                            <ul class="text-sm text-purple-700 space-y-2">
-                                <li>• <strong>GEO生态建设：</strong>建立完整的GEO数据监控和优化体系</li>
-                                <li>• <strong>行业影响力建设：</strong>成为汽车行业GEO优化的标杆企业</li>
-                                <li>• <strong>竞品超越：</strong>在核心指标上超越主要竞品</li>
-                                <li>• <strong>持续优化机制：</strong>建立数据驱动的持续优化机制</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 策略效果预测图表 -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">策略效果预测</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="strategyTrendChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">策略优先级矩阵</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="strategyPriorityChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-white rounded-lg border p-4 chart-container">
-                        <h4 class="text-lg font-semibold text-gray-900 mb-4">ROI效果分析</h4>
-                        <div class="relative w-full h-full">
-                            <canvas id="strategyROIChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- 页脚 -->
-    <footer class="bg-white border-t border-gray-200 py-8">
-        <div class="container mx-auto px-4 text-center">
-            <p class="text-gray-600">© 2025 移山科技GEO策略中心</p>
-        </div>
-    </footer>
-
-    <script>
+        <script>
         // Chart.js CDN配置
         const CHART_JS_CDNS = [
             'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js',
@@ -1993,5 +1995,6 @@
             initLucideIcons();
         });
     </script>
-</body>
+    </body>
+
 </html>
