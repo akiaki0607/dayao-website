@@ -109,6 +109,23 @@ _paq.push(['enableLinkTracking']);
           suppressHydrationWarning
         />
 
+        {/* Google Analytics (gtag.js) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-KPC3YVECWS"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KPC3YVECWS');
+            `,
+          }}
+          suppressHydrationWarning
+        />
+
         {/* 结构化数据 - 使用稳定的JSON字符串 */}
         <script
           type="application/ld+json"
