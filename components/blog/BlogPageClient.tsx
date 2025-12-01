@@ -7,13 +7,51 @@ import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
-import { Calendar, Clock, User, ArrowRight, Sparkles, BookOpen } from "lucide-react";
-import { getCategoryStyles, getCategoryIcon, getCategoryGradient } from "@/lib/blog-utils";
+import {
+  Calendar,
+  Clock,
+  User,
+  ArrowRight,
+  Sparkles,
+  BookOpen,
+  TrendingUp,
+  BarChart3,
+  Target,
+  Lightbulb,
+  PenTool,
+  LineChart,
+  FileText,
+  Users,
+  Rocket,
+} from "lucide-react";
+import { getCategoryStyles, getCategoryIconName, getCategoryGradient, getCategoryIconColor } from "@/lib/blog-utils";
 import type { BlogPost } from "@/lib/blog";
 
 interface BlogPageClientProps {
   allPosts: BlogPost[];
   categories: string[];
+}
+
+// 图标映射组件
+const iconComponents = {
+  TrendingUp,
+  BarChart3,
+  Target,
+  Lightbulb,
+  PenTool,
+  LineChart,
+  FileText,
+  Users,
+  BookOpen,
+  Rocket,
+} as const;
+
+function CategoryIcon({ category, size = 48 }: { category: string; size?: number }) {
+  const iconName = getCategoryIconName(category) as keyof typeof iconComponents;
+  const IconComponent = iconComponents[iconName] || FileText;
+  const colorClass = getCategoryIconColor(category);
+
+  return <IconComponent className={colorClass} size={size} strokeWidth={1.5} />;
 }
 
 export default function BlogPageClient({ allPosts, categories }: BlogPageClientProps) {
@@ -94,7 +132,7 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
               <Card hover className="mb-16 overflow-hidden group bg-white shadow-md hover:shadow-xl transition-all duration-300">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   <div className={`relative h-64 lg:h-auto bg-gradient-to-br ${getCategoryGradient(filteredPosts[0].category)} rounded-xl flex items-center justify-center overflow-hidden`}>
-                    <div className="text-8xl">{getCategoryIcon(filteredPosts[0].category)}</div>
+                    <CategoryIcon category={filteredPosts[0].category} size={120} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                   </div>
                   <div className="flex flex-col justify-center py-4">
@@ -138,10 +176,10 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
             {filteredPosts.slice(1).map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`}>
                 <Card hover className="h-full group bg-white shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                  {/* Image Placeholder */}
+                  {/* Image Placeholder with Icon */}
                   <div className={`relative h-48 mb-4 rounded-xl overflow-hidden bg-gradient-to-br ${getCategoryGradient(post.category)}`}>
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-6xl">{getCategoryIcon(post.category)}</div>
+                      <CategoryIcon category={post.category} size={72} />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                     <div className="absolute top-4 left-4">
@@ -247,7 +285,9 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
               <div className="flex justify-center items-center">
                 <div className="relative w-64 h-80 bg-gradient-to-br from-sky-600 to-emerald-600 rounded-lg shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-300">
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-white p-6">
-                    <div className="text-6xl mb-4">📊</div>
+                    <div className="mb-4">
+                      <BarChart3 size={64} strokeWidth={2} />
+                    </div>
                     <h3 className="text-2xl font-bold text-center mb-2">移山科技</h3>
                     <p className="text-lg text-center">B2B企业数字营销</p>
                     <div className="mt-4 text-4xl font-black">GEO<br/>白皮书</div>

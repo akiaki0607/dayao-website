@@ -48,9 +48,21 @@ export const categoryColors = {
     border: 'border-teal-200',
     badge: 'bg-teal-100 text-teal-700 border-teal-200',
   },
+  'GEO基础': {
+    bg: 'bg-blue-50',
+    text: 'text-blue-600',
+    border: 'border-blue-200',
+    badge: 'bg-blue-100 text-blue-700 border-blue-200',
+  },
+  '行业趋势': {
+    bg: 'bg-purple-50',
+    text: 'text-purple-600',
+    border: 'border-purple-200',
+    badge: 'bg-purple-100 text-purple-700 border-purple-200',
+  },
 } as const;
 
-// 获取分类样式（带默认值）
+// 获取分类样式(带默认值)
 export function getCategoryStyles(category: string) {
   return categoryColors[category as keyof typeof categoryColors] || {
     bg: 'bg-gray-50',
@@ -60,7 +72,25 @@ export function getCategoryStyles(category: string) {
   };
 }
 
-// 获取分类图标（用于占位符）
+// 获取分类图标名称(用于lucide-react图标)
+export function getCategoryIconName(category: string): string {
+  const iconNames = {
+    '行业洞察': 'TrendingUp',
+    '趋势报告': 'BarChart3',
+    '实战指南': 'Target',
+    '优化技巧': 'Lightbulb',
+    '内容营销': 'PenTool',
+    '数据分析': 'LineChart',
+    '案例分析': 'FileText',
+    '用户研究': 'Users',
+    'GEO基础': 'BookOpen',
+    '行业趋势': 'Rocket',
+  } as const;
+
+  return iconNames[category as keyof typeof iconNames] || 'FileText';
+}
+
+// 获取分类图标(emoji - 保留用于fallback)
 export function getCategoryIcon(category: string) {
   const icons = {
     '行业洞察': '🔍',
@@ -71,12 +101,14 @@ export function getCategoryIcon(category: string) {
     '数据分析': '📈',
     '案例分析': '📋',
     '用户研究': '👥',
+    'GEO基础': '📚',
+    '行业趋势': '🚀',
   } as const;
-  
+
   return icons[category as keyof typeof icons] || '📝';
 }
 
-// 获取分类渐变背景（用于卡片占位符）
+// 获取分类渐变背景(用于卡片占位符)
 export function getCategoryGradient(category: string) {
   const gradients = {
     '行业洞察': 'from-sky-100 to-sky-200',
@@ -87,8 +119,29 @@ export function getCategoryGradient(category: string) {
     '数据分析': 'from-indigo-100 to-indigo-200',
     '案例分析': 'from-orange-100 to-orange-200',
     '用户研究': 'from-teal-100 to-teal-200',
+    'GEO基础': 'from-blue-100 to-blue-200',
+    '行业趋势': 'from-purple-100 to-purple-200',
   } as const;
-  
+
   return gradients[category as keyof typeof gradients] || 'from-gray-100 to-gray-200';
 }
+
+// 获取分类图标颜色类
+export function getCategoryIconColor(category: string): string {
+  const colors = {
+    '行业洞察': 'text-sky-600',
+    '趋势报告': 'text-emerald-600',
+    '实战指南': 'text-amber-600',
+    '优化技巧': 'text-violet-600',
+    '内容营销': 'text-rose-600',
+    '数据分析': 'text-indigo-600',
+    '案例分析': 'text-orange-600',
+    '用户研究': 'text-teal-600',
+    'GEO基础': 'text-blue-600',
+    '行业趋势': 'text-purple-600',
+  } as const;
+
+  return colors[category as keyof typeof colors] || 'text-gray-600';
+}
+
 
