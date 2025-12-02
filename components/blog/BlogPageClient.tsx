@@ -10,7 +10,6 @@ import Card from "@/components/ui/Card";
 import {
   Calendar,
   Clock,
-  User,
   ArrowRight,
   Sparkles,
   BookOpen,
@@ -160,10 +159,6 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
                         <Clock size={16} />
                         <span>{filteredPosts[0].readTime}</span>
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <User size={16} />
-                        <span>{filteredPosts[0].author}</span>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -218,10 +213,6 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
                       <div className="flex items-center space-x-1">
                         <Clock size={14} />
                         <span>{post.readTime}</span>
-                      </div>
-                      <div className="hidden sm:flex items-center space-x-1">
-                        <User size={14} />
-                        <span className="truncate max-w-[80px]">{post.author}</span>
                       </div>
                     </div>
                     <ArrowRight
