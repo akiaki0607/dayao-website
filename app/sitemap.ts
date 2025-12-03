@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 1.0, // 首页最重要
+      images: [`${baseUrl}/og-image.jpg`], // 添加 OG 图片
     },
     {
       url: `${baseUrl}/services/geo`,

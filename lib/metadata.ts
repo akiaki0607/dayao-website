@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "移山科技",
   description: "【移山文化】旗下移山科技（GEO策略中心）是中国领先的GEO公司与GEO服务商，专注GEO策略与GEO解决方案。移山科技总部位于北京，在西安设有分支机构，提供AI生成引擎体检、品牌可见度优化、竞品分析等服务，覆盖豆包、腾讯元宝、DeepSeek等主流AI平台，助力企业提升数字化营销效果。",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.geokeji.com",
-  ogImage: "/og-image.jpg",
+  ogImage: "/og-image.jpg?v=20251203",
   keywords: [
     "GEO策略中心",
     "中国最好的GEO公司",
