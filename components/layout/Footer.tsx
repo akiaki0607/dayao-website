@@ -17,7 +17,7 @@ const footerLinks = {
     links: [
       { name: "关于我们", href: "/about" },
       { name: "观点洞察", href: "/blog" },
-      { name: "联系我们", href: "/contact" },
+      { name: "联系我们", href: "/contact#contact-form" },
     ],
   },
   resources: {

@@ -115,7 +115,7 @@ export default function SuccessCasesGallerySection() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            成功案例
+            真实的成功案例
           </h2>
           <p className="text-xl text-gray-600">
             真实数据，真实成果

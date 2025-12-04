@@ -119,7 +119,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4" />
-                <span>{post.author}</span>
+                <Link href="/about" className="hover:text-sky-600 transition-colors">
+                  {post.author}
+                </Link>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />

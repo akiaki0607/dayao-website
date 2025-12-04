@@ -42,7 +42,7 @@ const solutionCards = [
   },
 ];
 
-function CardWithMouseEffect({ solution, index }: { solution: (typeof solutionCards)[0]; index: number }) {
+function CardWithMouseEffect({ solution, index, onClick }: { solution: (typeof solutionCards)[0]; index: number; onClick: () => void }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovering, setIsHovering] = useState(false);
 
@@ -58,7 +58,8 @@ function CardWithMouseEffect({ solution, index }: { solution: (typeof solutionCa
       ref={cardRef}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
-      className="h-full"
+      onClick={onClick}
+      className="h-full cursor-pointer"
     >
       <motion.div
         animate={{
@@ -133,7 +134,7 @@ export default function GeoUnderstandingSection() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 auto-rows-fr">
         {solutionCards.map((solution, index) => (
-          <CardWithMouseEffect key={index} solution={solution} index={index} />
+          <CardWithMouseEffect key={index} solution={solution} index={index} onClick={handleCtaClick} />
         ))}
       </div>
 

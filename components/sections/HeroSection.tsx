@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
@@ -31,19 +32,21 @@ export default function HeroSection() {
             <div className="">
               {/* 顶部标签 - 响应式布局 */}
               <div className="flex flex-wrap gap-3 mb-4">
-                <motion.div
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-3 py-1.5 sm:px-4 sm:py-2"
-                >
-                  <div className="w-4 h-4 sm:w-5 sm:h-5 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-[10px] sm:text-xs font-bold">✓</span>
-                  </div>
-                  <span className="text-xs sm:text-sm text-gray-700">
-                    《2025 GEO 生成引擎优化技术白皮书》发布单位
-                  </span>
-                </motion.div>
+                <Link href="/whitepaper">
+                  <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 }}
+                    className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 hover:bg-blue-100 hover:border-blue-300 transition-colors cursor-pointer"
+                  >
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                      <span className="text-white text-[10px] sm:text-xs font-bold">✓</span>
+                    </div>
+                    <span className="text-xs sm:text-sm text-gray-700">
+                      《2025 GEO 生成引擎优化技术白皮书》发布单位
+                    </span>
+                  </motion.div>
+                </Link>
               </div>
 
               {/* 主标题 */}

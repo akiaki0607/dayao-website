@@ -45,22 +45,22 @@ function rehypeAddClasses() {
           break;
         case 'table':
           // 包裹 table 元素
-          props.className = 'min-w-full border-collapse';
+          props.className = 'w-full border-collapse bg-white';
           break;
         case 'thead':
-          props.className = 'bg-gradient-to-r from-blue-500 to-purple-500';
+          props.className = 'bg-gradient-to-r from-blue-600 to-purple-600';
           break;
         case 'tbody':
-          props.className = 'bg-white';
+          props.className = 'bg-white divide-y divide-gray-200';
           break;
         case 'tr':
-          props.className = 'border-b border-gray-200 hover:bg-gray-50 transition-colors';
+          props.className = 'border-b border-gray-200 hover:bg-blue-50/30 transition-colors duration-150';
           break;
         case 'th':
-          props.className = 'px-6 py-4 text-left text-sm font-bold text-white border-r border-white/20 last:border-r-0';
+          props.className = 'px-8 py-5 text-left text-base font-bold text-white uppercase tracking-wider border-r border-white/30 last:border-r-0';
           break;
         case 'td':
-          props.className = 'px-6 py-4 text-sm text-gray-700 border-r border-gray-200 last:border-r-0';
+          props.className = 'px-8 py-6 text-base text-gray-800 leading-relaxed border-r border-gray-100 last:border-r-0';
           break;
         case 'hr':
           props.className = 'my-12 border-0 h-1 bg-gradient-to-r from-blue-200 via-purple-200 to-blue-200 rounded-full';
@@ -92,7 +92,7 @@ function rehypeAddClasses() {
           type: 'element',
           tagName: 'div',
           properties: {
-            className: 'overflow-x-auto my-8 rounded-lg border border-gray-200 shadow-sm'
+            className: 'overflow-x-auto my-8 rounded-xl border border-gray-200 shadow-lg hover:shadow-xl transition-shadow duration-300'
           },
           children: [node]
         };

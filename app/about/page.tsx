@@ -148,7 +148,7 @@ export default function AboutPage() {
       />
       <div className="bg-white min-h-screen">
       {/* Hero Section - 让AI为您发声,让世界看见价值 */}
-      <Section className="bg-gradient-to-br from-gray-50 to-white">
+      <Section className="bg-gradient-to-br from-gray-50 to-white md:pb-0 lg:pb-0">
         <Container>
           <div className="max-w-4xl mx-auto text-center py-16">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent" style={{ lineHeight: '5rem' }}>
@@ -165,7 +165,7 @@ export default function AboutPage() {
       <Section className="bg-gray-50 sm:!pt-0 md:!pt-0 lg:!pt-0">
         <Container>
           <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
+            <div className="text-center pt-12 mb-12">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                 公司简介
               </h2>

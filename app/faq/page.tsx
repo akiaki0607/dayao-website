@@ -49,7 +49,7 @@ const faqSections = [
       {
         question: "什么是GEO（生成式引擎优化）？",
         answer:
-          "GEO（Generative Engine Optimization）是生成式引擎优化的缩写，专门针对AI搜索引擎（如ChatGPT、豆包、DeepSeek、Kimi等）的优化策略。与传统SEO不同，GEO的目标是让AI在回答用户问题时优先引用和推荐您的品牌、产品或服务。",
+          "GEO（Generative Engine Optimization）是生成式引擎优化的缩写，专门针对AI搜索引擎（如豆包、DeepSeek、Kimi、元宝等）的优化策略。与传统SEO不同，GEO的目标是让AI在回答用户问题时优先引用和推荐您的品牌、产品或服务。",
       },
       {
         question: "GEO和SEO有什么区别？",
@@ -69,7 +69,7 @@ const faqSections = [
       {
         question: "哪些AI平台支持GEO优化？",
         answer:
-          "移山科技专注于主流国产AI平台的优化，包括豆包（字节跳动）、DeepSeek、腾讯元宝、Kimi（月之暗面）、通义千问（阿里）、文心一言（百度）、智谱清言等。我们也支持国际平台如ChatGPT、Claude、Perplexity的优化。",
+          "移山科技专注于主流国产AI平台的优化，包括豆包、DeepSeek、腾讯元宝、Kimi等。",
       },
       {
         question: "GEO优化的核心是什么？",
@@ -251,7 +251,7 @@ export default function FAQPage() {
         {faqSections.map((section, sectionIndex) => (
           <Section
             key={sectionIndex}
-            className={sectionIndex % 2 === 0 ? "bg-gray-50" : "bg-white"}
+            className={sectionIndex % 2 === 0 ? "bg-gray-50 md:pt-0 lg:pt-0" : "bg-white"}
           >
             <Container>
               <div className="max-w-4xl mx-auto">
@@ -290,10 +290,13 @@ export default function FAQPage() {
                         itemType="https://schema.org/Answer"
                       >
                         <div
-                          className="text-gray-600 leading-relaxed pl-11"
+                          className="text-gray-600 leading-relaxed pl-11 flex items-start gap-3"
                           itemProp="text"
                         >
-                          {faq.answer}
+                          <span className="inline-flex items-center justify-center w-8 h-8 bg-green-100 text-green-600 rounded-full flex-shrink-0 text-sm font-bold -ml-11">
+                            A
+                          </span>
+                          <span>{faq.answer}</span>
                         </div>
                       </div>
                     </Card>

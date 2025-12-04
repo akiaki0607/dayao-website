@@ -75,14 +75,13 @@ export default async function WhitepaperPage() {
         <Section className="bg-transparent pt-8">
           <Container>
             <div className="max-w-4xl mx-auto text-center">
-              <div className="inline-flex items-center space-x-2 bg-purple-100 backdrop-blur-lg border border-purple-200 rounded-full px-4 py-2 mb-6">
+              {/* <div className="inline-flex items-center space-x-2 bg-purple-100 backdrop-blur-lg border border-purple-200 rounded-full px-4 py-2 mb-6">
                 <FileText className="text-purple-600" size={18} />
                 <span className="text-sm text-purple-700">技术白皮书</span>
-              </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 leading-tight">
-                算法沉默时代
-                <br />
-                <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              </div> */}
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-gray-900 leading-relaxed">
+                <span className="block mb-4">算法沉默时代</span>
+                <span className="block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                   你的品牌还能被AI"看见"吗?
                 </span>
               </h1>
