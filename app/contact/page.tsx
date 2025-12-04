@@ -28,6 +28,7 @@ type ContactFormData = z.infer<typeof contactFormSchema>;
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [timeLeft, setTimeLeft] = useState({ hours: 0, minutes: 0, seconds: 0 });
   const [spotsLeft, setSpotsLeft] = useState(100);
   const searchParams = useSearchParams();
@@ -45,22 +46,29 @@ export default function ContactPage() {
     const formTitle = document.getElementById('contact-form');
     if (formTitle) {
       // 滚动到表单标题区域,考虑header高度(80px)
-      const offset = formTitle.offsetTop - 100;
+      const offset = formTitle.offsetTop - 80;
       window.scrollTo({ top: offset, behavior: 'smooth' });
     }
   };
 
-  // 倒计时逻辑 - 4小时循环，名额递减
+  // 标记组件已挂载，避免 hydration 错误
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // 倒计时逻辑 - 8小时循环，名额递减
+  useEffect(() => {
+    if (!mounted) return;
+
     const updateCountdown = () => {
       // 获取当前时间戳
       const now = new Date().getTime();
-      // 4小时的毫秒数
-      const fourHours = 4 * 60 * 60 * 1000;
-      // 计算当前在哪个4小时周期内
-      const cycleNumber = Math.floor(now / fourHours);
+      // 8小时的毫秒数
+      const eightHours = 8 * 60 * 60 * 1000;
+      // 计算当前在哪个8小时周期内
+      const cycleNumber = Math.floor(now / eightHours);
       // 计算当前周期的结束时间
-      const cycleEndTime = (cycleNumber + 1) * fourHours;
+      const cycleEndTime = (cycleNumber + 1) * eightHours;
       // 计算剩余时间
       const difference = cycleEndTime - now;
 
@@ -73,7 +81,7 @@ export default function ContactPage() {
 
       // 计算剩余名额 - 指数衰减
       // 每个周期从100开始，随时间递减
-      const cycleProgress = 1 - (difference / fourHours); // 0到1之间
+      const cycleProgress = 1 - (difference / eightHours); // 0到1之间
       const remainingSpots = Math.max(10, Math.floor(100 * Math.pow(1 - cycleProgress, 2)));
       setSpotsLeft(remainingSpots);
     };
@@ -84,7 +92,7 @@ export default function ContactPage() {
     const interval = setInterval(updateCountdown, 1000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [mounted]);
 
   // 检测URL参数，自动滚动到表单区
   useEffect(() => {
@@ -193,13 +201,10 @@ export default function ContactPage() {
         <Section className="bg-[#F7FAFC]">
           <Container>
             <div className="max-w-4xl mx-auto text-center">
-              <button 
-                onClick={scrollToForm}
-                className="inline-flex items-center space-x-2 bg-[#635BFF]/10 border border-[#635BFF]/20 rounded-full px-4 py-2 mb-6 cursor-pointer hover:bg-[#635BFF]/20 hover:scale-105 transition-all duration-300"
-              >
+              {/* <div className="inline-flex items-center space-x-2 bg-[#635BFF]/10 border border-[#635BFF]/20 rounded-full px-4 py-2 mb-6">
                 <Sparkles className="text-[#635BFF]" size={18} />
                 <span className="text-sm text-gray-900">联系我们</span>
-              </button>
+              </div> */}
               <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
                 开启您的GEO增长之旅
               </h1>
@@ -213,7 +218,7 @@ export default function ContactPage() {
         </Section>
 
         {/* Contact Form Section */}
-        <Section id="contact-form" className="bg-[#F7FAFC]">
+        <Section id="contact-form" className="bg-[#F7FAFC] !pt-0 sm:!pt-0 md:!pt-0 lg:!pt-0">
           <Container>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               {/* Form */}

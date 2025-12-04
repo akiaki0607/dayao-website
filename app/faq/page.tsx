@@ -231,10 +231,10 @@ export default function FAQPage() {
         <Section className="bg-[#F7FAFC] pt-8">
           <Container>
             <div className="max-w-4xl mx-auto text-center">
-              <div className="inline-flex items-center space-x-2 bg-[#635BFF]/10 border border-[#635BFF]/20 rounded-full px-4 py-2 mb-6">
+              {/* <div className="inline-flex items-center space-x-2 bg-[#635BFF]/10 border border-[#635BFF]/20 rounded-full px-4 py-2 mb-6">
                 <Sparkles className="text-[#635BFF]" size={18} />
                 <span className="text-sm text-gray-900">常见问题</span>
-              </div>
+              </div> */}
               <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
                 GEO常见问题解答
               </h1>

@@ -23,10 +23,10 @@ export default function BlogSection({ posts }: BlogSectionProps) {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center space-x-2 bg-sky-100 border border-sky-200 rounded-full px-4 py-2 mb-4">
+          {/* <div className="inline-flex items-center space-x-2 bg-sky-100 border border-sky-200 rounded-full px-4 py-2 mb-4">
             <Sparkles className="text-sky-600" size={16} />
             <span className="text-sm text-sky-700 font-medium">观点洞察</span>
-          </div>
+          </div> */}
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             GEO知识库
           </h2>

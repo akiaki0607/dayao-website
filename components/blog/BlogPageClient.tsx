@@ -89,10 +89,10 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
       <Section className="bg-[#F7FAFC] pt-8">
         <Container>
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center space-x-2 bg-[#C4B5FD]/20 border border-[#8B5CF6]/30 rounded-full px-4 py-2 mb-6">
+            {/* <div className="inline-flex items-center space-x-2 bg-[#C4B5FD]/20 border border-[#8B5CF6]/30 rounded-full px-4 py-2 mb-6">
               <Sparkles className="text-[#8B5CF6]" size={18} />
               <span className="text-sm text-[#475569] font-medium">观点洞察</span>
-            </div>
+            </div> */}
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900">
               GEO知识库
             </h1>
@@ -106,7 +106,7 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
       </Section>
 
       {/* Blog Section */}
-      <Section className="bg-[#F7FAFC]">
+      <Section className="bg-[#F7FAFC] sm:!pt-0 md:!pt-0 lg:!pt-0">
         <Container>
           {/* Categories Filter */}
           <div className="flex flex-wrap justify-center gap-3 mb-12 overflow-x-auto pb-2">

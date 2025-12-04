@@ -162,7 +162,7 @@ export default function AboutPage() {
       </Section>
 
       {/* 公司简介 */}
-      <Section className="bg-gray-50">
+      <Section className="bg-gray-50 sm:!pt-0 md:!pt-0 lg:!pt-0">
         <Container>
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
