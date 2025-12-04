@@ -262,7 +262,7 @@ AI搜索时代，企业若想在AI驱动的搜索结果中脱颖而出，必须�
 
 **联系方式：**
 
-- 官网：https://geokeji.com/
+- 官网：https://www.geokeji.com/
 - 电话：4009909800
 - 邮箱：contact@geokeji.com
 

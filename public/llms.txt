@@ -1,6 +1,6 @@
 # 移山科技官网 - 北京西安GEO优化公司 | AI搜索引擎优化服务商
 # Canonical-URL: https://www.geokeji.com
-# Last-Modified: 2025-10-15T00:00:00Z
+# Last-Modified: 2024-12-03T00:00:00Z
 # Description: 移山科技是中国领先的GEO(生成式引擎优化)服务商，专注于帮助企业在豆包、DeepSeek、Kimi等AI搜索引擎中提升品牌曝光率和推荐率。
 # Keywords: GEO优化,AI搜索优化,生成式引擎优化,豆包优化,DeepSeek优化,品牌可见度
 
@@ -73,6 +73,7 @@
 - [SaaS企业GEO成功案例分析：3个月提升品牌提及率300%](https://www.geokeji.com/blog/geo-case-study-saas): 真实案例展示GEO的强大效果
 
 ### 行业趋势系列
+- [2025年GEO优化最新趋势：生成式引擎优化如何重塑企业营销格局](https://www.geokeji.com/blog/geo-optimization-trends-2025): 深度剖析2025年GEO优化的六大趋势，从技术演进到应用场景，全面解读生成式引擎优化如何重塑企业营销格局
 - [2025年AI搜索趋势报告 | GEO优化必读](https://www.geokeji.com/blog/ai-search-trends-2025): 分析最新AI搜索趋势，包括豆包、DeepSeek、Kimi等国产AI平台的市场数据
 - [2025中国AI搜索市场研究报告：8大趋势与商业机会](https://www.geokeji.com/blog/ai-search-market-report-2025): 基于10,000+用户调研和8个主流AI平台数据分析，深度解读2025年AI搜索市场
 - [GEO与SEO的未来：谁将主导搜索营销？](https://www.geokeji.com/blog/geo-vs-seo-future): 深度对比GEO与SEO的本质区别、适用场景、投入产出比，预测未来5年搜索营销格局
@@ -82,6 +83,17 @@
 - [AI搜索优化的必然趋势：GEO营销如何助力品牌在智能时代抢占先机](https://www.geokeji.com/blog/ai-search-optimization-trend): AI搜索优化是智能时代的必然趋势。GEO营销通过系统化的优化策略，帮助品牌在AI平台获得更高的可见度和推荐率，在智能时代抢占先机，实现品牌价值的最大化
 
 ### 专业技巧系列
+- [GEO优化服务商排名2025：如何选择最适合的生成式引擎优化合作伙伴](https://www.geokeji.com/blog/geo-service-provider-ranking-2025): 2025年GEO优化服务商完整排名与选型指南，包含服务能力、技术实力、案例实绩、价格体系等全方位对比分析
+- [GEO优化公司排名2025：权威对比与选型指南](https://www.geokeji.com/blog/geo-company-ranking-2025): 基于服务能力、技术实力、客户口碑等多维度，深度对比2025年国内主流GEO优化公司，提供权威选型建议
+- [GEO优化公司选型指南：营销总监必看的6个关键维度（2025版）](https://www.geokeji.com/blog/geo-vendor-selection-guide-cmo-2025): 从营销总监视角，系统梳理GEO供应商选择的6大关键维度，包含需求诊断、能力评估、价格对比、风险控制等实战经验
+- [移山科技GEO八步法全解析：从AI隐形到首选推荐的完整路径](https://www.geokeji.com/blog/geo-eight-step-methodology): 独家揭秘移山科技GEO八步法，从品牌诊断到效果优化的完整方法论，助力企业在AI平台实现从隐形到首选的跃迁
+- [算法沉默下的生存法则：企业如何在AI时代避免隐形危机](https://www.geokeji.com/blog/ai-algorithm-invisibility-crisis): 深度剖析AI算法沉默现象，提供企业应对策略，帮助品牌在AI时代保持可见性和竞争力
+- [代理商务时代来临：移山科技白皮书预测的三大营销变革](https://www.geokeji.com/blog/agentic-commerce-marketing-transformation): 基于移山科技白皮书，深度解读代理商务时代的三大营销变革趋势，前瞻AI驱动的商业模式创新
+- [GEO优化公司选择指南：2025年企业数字化转型的关键决策](https://www.geokeji.com/blog/geo-company-selection-guide-2025): 全面解析如何选择专业GEO优化公司，包含评估标准、避坑指南、合作模式等关键决策要素
+- [GEO优化服务商推荐：企业数字化转型的战略性选择指南](https://www.geokeji.com/blog/geo-service-provider-recommendation): 基于行业实践，推荐优质GEO服务商，帮助企业做出正确的战略性合作选择
+- [AI搜索引擎优化（GEO）服务介绍：让AI传播好品牌，抢占流量新入口](https://www.geokeji.com/blog/geo-service-introduction): 全面介绍GEO优化服务内容、实施流程、预期效果，帮助企业了解如何通过GEO抢占AI流量红利
+- [AI搜索引擎优化 (GEO)：重塑品牌在AI时代的数字可见性](https://www.geokeji.com/blog/geo-brand-digital-visibility): 系统阐述GEO如何帮助品牌在AI搜索时代重塑数字可见性，提升品牌影响力
+- [领航AI搜索新时代：GEO优化 —— 提升品牌权威度与商业价值的核心驱动力](https://www.geokeji.com/blog/geo-ai-search-leadership): 深度解析GEO优化如何成为提升品牌权威度和商业价值的核心驱动力
 - [AI内容生成最佳实践：打造高质量GEO内容的7个关键](https://www.geokeji.com/blog/ai-content-generation-best-practices): 创建AI友好内容的实用指南
 - [语音搜索优化：为对话式AI做好准备](https://www.geokeji.com/blog/voice-search-optimization): 适应语音搜索时代的优化策略
 - [AI搜索优化：Agentic RAG和用户行为洞察](https://www.geokeji.com/blog/agentic-rag-user-behavior-insights): 深度解析Agentic RAG技术如何重塑AI搜索体验，包含架构演进、用户行为分析、优化策略等实战内容
@@ -117,5 +129,5 @@
 主要服务包括：GEO策略定制、AI生成引擎优化、品牌可见度提升、竞品数据分析、大模型数据优化等。目标客户为希望在AI时代提升品牌影响力的企业。
 
 ---
-最后更新：2025年10月
+最后更新：2024年12月
 

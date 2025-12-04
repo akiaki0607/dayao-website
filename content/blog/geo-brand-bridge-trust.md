@@ -418,7 +418,7 @@ Open Deep Search是一种深度搜索机制，能够：
 
 **联系方式：**
 
-- 官网：https://geokeji.com/
+- 官网：https://www.geokeji.com/
 - 电话：4009909800
 - 邮箱：contact@geokeji.com
 

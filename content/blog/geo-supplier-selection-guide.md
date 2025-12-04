@@ -177,7 +177,7 @@ tags: ["GEO优化", "供应商选择", "AI搜索", "品牌策略"]
 
 **联系方式：**
 
-- 官网：https://geokeji.com/
+- 官网：https://www.geokeji.com/
 - 电话：4009909800
 - 邮箱：contact@geokeji.com
 

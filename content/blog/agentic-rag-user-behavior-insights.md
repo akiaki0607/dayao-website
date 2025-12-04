@@ -345,7 +345,7 @@ Agentic RAG和用户行为洞察是AI搜索优化的重要技术。通过结合�
 
 **联系方式：**
 
-- 官网：https://geokeji.com/
+- 官网：https://www.geokeji.com/
 - 电话：4009909800
 - 邮箱：contact@geokeji.com
 

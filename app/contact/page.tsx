@@ -165,7 +165,7 @@ export default function ContactPage() {
     "@type": "ContactPage",
     "name": "联系我们 - 移山科技",
     "description": "联系移山科技,获取免费的GEO现状诊断和优化建议。我们的GEO专家将在2小时内与您联系,为您定制专属的AI搜索优化方案。",
-    "url": "https://geokeji.com/contact",
+    "url": "https://www.geokeji.com/contact",
     "mainEntity": {
       "@type": "Organization",
       "name": "移山科技",
