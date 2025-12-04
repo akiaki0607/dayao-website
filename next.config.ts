@@ -32,6 +32,12 @@ const nextConfig: NextConfig = {
         minimize: false, // 禁用代码压缩
       };
     }
+
+    // 忽略某些警告
+    config.ignoreWarnings = [
+      /Critical dependency: the request of a dependency is an expression/,
+    ];
+
     return config;
   },
 
@@ -49,8 +55,20 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60,
     unoptimized: true, // 必须设置为true以支持静态导出
   },
+
+  // 静态导出配置
+  trailingSlash: false, // 禁用尾部斜杠,避免重定向循环
+
+  // 改善错误报告
+  onDemandEntries: {
+    // period (in ms) where the server will keep pages in the buffer
+    maxInactiveAge: 25 * 1000,
+    // number of pages that should be kept simultaneously without being disposed
+    pagesBufferLength: 2,
+  },
 };
 
 export default nextConfig;
+
 
 

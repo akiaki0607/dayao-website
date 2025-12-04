@@ -1,14 +1,13 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { Calendar, Clock, User, Tag, ArrowLeft, BookOpen } from "lucide-react";
 import { getBlogPostBySlug, getAllBlogPosts, getRelatedPosts } from "@/lib/blog";
 import Container from "@/components/ui/Container";
 import Card from "@/components/ui/Card";
 import { generateMetadata as generateSEOMetadata, generateArticleSchema, generateBreadcrumbSchema } from "@/lib/metadata";
 import { getCategoryStyles } from "@/lib/blog-utils";
+import { renderBlogMarkdownToHTML } from "@/lib/blog-markdown-renderer";
 import "../blog-optimized.css";
 
 interface BlogPostPageProps {
@@ -59,6 +58,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const relatedPosts = getRelatedPosts(slug);
+
+  // 预渲染 Markdown 为带样式的 HTML
+  const contentHtml = await renderBlogMarkdownToHTML(post.content);
 
   // 生成结构化数据
   const articleSchema = generateArticleSchema({
@@ -152,108 +154,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
           {/* 文章内容 */}
           <div className="bg-white rounded-2xl shadow-md p-8 md:p-12 blog-article">
-            <div className="prose prose-lg max-w-none">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  h1: ({ children }) => (
-                    <h2 className="text-3xl font-bold mt-12 mb-6 text-gray-900 border-b-4 border-sky-500 pb-3 inline-block">
-                      {children}
-                    </h2>
-                  ),
-                  h2: ({ children }) => (
-                    <h2 className="text-2xl font-bold mt-10 mb-4 text-gray-900">
-                      {children}
-                    </h2>
-                  ),
-                  h3: ({ children }) => (
-                    <h3 className="text-xl font-bold mt-8 mb-3 text-gray-900">
-                      {children}
-                    </h3>
-                  ),
-                  p: ({ children }) => (
-                    <p className="text-gray-700 leading-relaxed mb-6">
-                      {children}
-                    </p>
-                  ),
-                  ul: ({ children }) => (
-                    <ul className="list-disc list-inside space-y-2 mb-6 text-gray-700 ml-4">
-                      {children}
-                    </ul>
-                  ),
-                  ol: ({ children }) => (
-                    <ol className="list-decimal list-inside space-y-2 mb-6 text-gray-700 ml-4">
-                      {children}
-                    </ol>
-                  ),
-                  li: ({ children }) => (
-                    <li className="text-gray-700">{children}</li>
-                  ),
-                  blockquote: ({ children }) => (
-                    <blockquote className="border-l-4 border-sky-500 bg-sky-50 pl-6 py-4 italic my-6 text-gray-700 rounded-r-lg">
-                      {children}
-                    </blockquote>
-                  ),
-                  code: ({ children }) => (
-                    <code className="bg-gray-100 px-2 py-1 rounded text-sky-600 text-sm font-mono border border-gray-200">
-                      {children}
-                    </code>
-                  ),
-                  pre: ({ children }) => (
-                    <pre className="bg-gray-100 border border-gray-200 p-4 rounded-lg overflow-x-auto mb-6 shadow-sm">
-                      {children}
-                    </pre>
-                  ),
-                  a: ({ href, children }) => (
-                    <a
-                      href={href}
-                      className="text-sky-600 hover:text-sky-700 underline decoration-sky-300 hover:decoration-sky-500 transition-colors"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {children}
-                    </a>
-                  ),
-                  strong: ({ children }) => (
-                    <strong className="text-gray-900 font-bold">{children}</strong>
-                  ),
-                  table: ({ children }) => (
-                    <div className="overflow-x-auto my-8">
-                      <table className="min-w-full border-collapse border border-gray-300">
-                        {children}
-                      </table>
-                    </div>
-                  ),
-                  thead: ({ children }) => (
-                    <thead className="bg-sky-50">
-                      {children}
-                    </thead>
-                  ),
-                  tbody: ({ children }) => (
-                    <tbody className="bg-white">
-                      {children}
-                    </tbody>
-                  ),
-                  tr: ({ children }) => (
-                    <tr className="border-b border-gray-300">
-                      {children}
-                    </tr>
-                  ),
-                  th: ({ children }) => (
-                    <th className="px-6 py-3 text-left text-sm font-bold text-gray-900 border border-gray-300">
-                      {children}
-                    </th>
-                  ),
-                  td: ({ children }) => (
-                    <td className="px-6 py-4 text-sm text-gray-700 border border-gray-300">
-                      {children}
-                    </td>
-                  ),
-                }}
-              >
-                {post.content}
-              </ReactMarkdown>
-            </div>
+            {/* 直接渲染预处理的 HTML，已包含所有样式类 */}
+            <div
+              className="blog-content prose prose-lg max-w-none"
+              dangerouslySetInnerHTML={{ __html: contentHtml }}
+            />
           </div>
         </article>
 
@@ -300,7 +205,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               联系我们，获取专业的AI搜索引擎优化服务
             </p>
             <Link
-              href="/contact?from=blog#contact-info"
+              href="/contact?from=blog#contact-form"
               className="inline-block px-8 py-4 bg-white text-sky-600 rounded-xl font-bold hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl hover:scale-105"
             >
               立即咨询

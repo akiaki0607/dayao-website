@@ -42,10 +42,10 @@ export default function ContactPage() {
   });
 
   const scrollToForm = () => {
-    const limitedOfferSection = document.getElementById('limited-offer');
-    if (limitedOfferSection) {
-      // 滚动到限时优惠区域，考虑header高度(80px)
-      const offset = limitedOfferSection.offsetTop - 100;
+    const formTitle = document.getElementById('contact-form');
+    if (formTitle) {
+      // 滚动到表单标题区域,考虑header高度(80px)
+      const offset = formTitle.offsetTop - 100;
       window.scrollTo({ top: offset, behavior: 'smooth' });
     }
   };

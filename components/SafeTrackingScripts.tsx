@@ -1,0 +1,122 @@
+"use client";
+
+import { useEffect } from 'react';
+
+/**
+ * 安全的追踪脚本加载器
+ * 在客户端动态加载追踪脚本,避免 hydration 错误
+ */
+export default function SafeTrackingScripts() {
+  useEffect(() => {
+    // 确保只在客户端执行
+    if (typeof window === 'undefined') return;
+
+    // 防止重复加载
+    if (window.__trackingScriptsLoaded) return;
+    window.__trackingScriptsLoaded = true;
+
+    // 延迟加载追踪脚本,避免阻塞首屏渲染
+    const loadTrackingScripts = () => {
+      try {
+        // 1. 百度统计
+        const hmtScript = document.createElement('script');
+        hmtScript.src = 'https://hm.baidu.com/hm.js?71a2f74c8e1abbc3cca5bac1483d1cc0';
+        hmtScript.async = true;
+        hmtScript.onerror = () => console.warn('Failed to load Baidu Analytics');
+        document.head.appendChild(hmtScript);
+
+        // 初始化百度统计变量
+        window._hmt = window._hmt || [];
+
+        // 2. Matomo 统计
+        window._paq = window._paq || [];
+        window._paq.push(['trackPageView']);
+        window._paq.push(['enableLinkTracking']);
+
+        const matomoScript = document.createElement('script');
+        matomoScript.src = '//mtm.geokeji.com/matomo.js';
+        matomoScript.async = true;
+        matomoScript.onerror = () => console.warn('Failed to load Matomo');
+
+        // 配置 Matomo
+        window._paq.push(['setTrackerUrl', '//mtm.geokeji.com/matomo.php']);
+        window._paq.push(['setSiteId', '1']);
+
+        document.head.appendChild(matomoScript);
+
+        // 3. Google Analytics
+        const gtagScript = document.createElement('script');
+        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-KPC3YVECWS';
+        gtagScript.async = true;
+        gtagScript.onerror = () => console.warn('Failed to load Google Analytics');
+        document.head.appendChild(gtagScript);
+
+        // 初始化 Google Analytics
+        window.dataLayer = window.dataLayer || [];
+        function gtag(...args: any[]) {
+          if (window.dataLayer) {
+            window.dataLayer.push(args);
+          }
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-KPC3YVECWS');
+
+        // 4. Microsoft Clarity
+        (function(c: any, l: Document, a: string, r: string, i: string) {
+          c[a] = c[a] || function() {
+            (c[a].q = c[a].q || []).push(arguments);
+          };
+          const t = l.createElement(r) as HTMLScriptElement;
+          t.async = true;
+          t.src = 'https://www.clarity.ms/tag/' + i;
+          t.onerror = () => console.warn('Failed to load Microsoft Clarity');
+          const y = l.getElementsByTagName(r)[0];
+          if (y && y.parentNode) {
+            y.parentNode.insertBefore(t, y);
+          }
+        })(window, document, 'clarity', 'script', 'ueiu7qpaez');
+
+      } catch (error) {
+        console.warn('Error loading tracking scripts:', error);
+      }
+    };
+
+    // 延迟3秒加载追踪脚本,优先保证首屏加载速度
+    // 也可以等待用户交互后再加载
+    const timeoutId = setTimeout(loadTrackingScripts, 3000);
+
+    // 如果用户有交互行为,立即加载
+    const events = ['mousedown', 'keydown', 'touchstart', 'scroll'];
+    const loadOnInteraction = () => {
+      clearTimeout(timeoutId);
+      loadTrackingScripts();
+      events.forEach(event => {
+        window.removeEventListener(event, loadOnInteraction);
+      });
+    };
+
+    events.forEach(event => {
+      window.addEventListener(event, loadOnInteraction, { once: true, passive: true });
+    });
+
+    return () => {
+      clearTimeout(timeoutId);
+      events.forEach(event => {
+        window.removeEventListener(event, loadOnInteraction);
+      });
+    };
+  }, []);
+
+  return null;
+}
+
+// 类型声明
+declare global {
+  interface Window {
+    __trackingScriptsLoaded?: boolean;
+    _hmt?: (string | number)[][];
+    _paq?: any[];
+    dataLayer?: any[];
+    clarity?: any;
+  }
+}

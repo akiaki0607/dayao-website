@@ -1,7 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { FileText, Download, BookOpen, ArrowRight } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
@@ -10,6 +8,7 @@ import Button from "@/components/ui/Button";
 import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/metadata";
 import { readFileSync } from "fs";
 import { join } from "path";
+import { renderMarkdownToHTML } from "@/lib/markdown-renderer";
 
 export const metadata: Metadata = {
   title: "移山科技GEO技术白皮书_算法沉默时代品牌生存法则 | 移山科技",
@@ -33,15 +32,19 @@ export const metadata: Metadata = {
   ],
 };
 
-// 读取白皮书内容
-function getWhitepaperContent() {
+// 读取并预渲染白皮书内容为带样式的 HTML
+async function getWhitepaperContent() {
   const filePath = join(process.cwd(), "whitepaper.md");
   const fileContent = readFileSync(filePath, "utf8");
-  return fileContent;
+
+  // 在服务端将 Markdown 转换为带样式类的 HTML
+  const html = await renderMarkdownToHTML(fileContent);
+
+  return html;
 }
 
-export default function WhitepaperPage() {
-  const content = getWhitepaperContent();
+export default async function WhitepaperPage() {
+  const content = await getWhitepaperContent();
 
   // 生成结构化数据
   const articleSchema = generateArticleSchema({
@@ -95,91 +98,11 @@ export default function WhitepaperPage() {
           <Container>
             <article className="max-w-4xl mx-auto">
               <div className="bg-white rounded-3xl shadow-xl px-8 md:px-12 lg:px-16 py-4 md:py-4 lg:py-4">
-                <div className="prose prose-lg max-w-none">
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    components={{
-                      h1: ({ children }) => (
-                        <h2 className="text-3xl md:text-4xl font-bold mt-12 mb-6 text-gray-900 border-b-4 border-blue-500 pb-3 inline-block">
-                          {children}
-                        </h2>
-                      ),
-                      h2: ({ children }) => (
-                        <h2 className="text-2xl md:text-3xl font-bold mt-10 mb-4 text-gray-900">
-                          {children}
-                        </h2>
-                      ),
-                      h3: ({ children }) => (
-                        <h3 className="text-xl md:text-2xl font-bold mt-8 mb-3 text-gray-900">
-                          {children}
-                        </h3>
-                      ),
-                      p: ({ children }) => (
-                        <p className="text-gray-700 leading-relaxed mb-6 text-base md:text-lg">
-                          {children}
-                        </p>
-                      ),
-                      ul: ({ children }) => (
-                        <ul className="list-disc list-inside space-y-3 mb-6 text-gray-700 ml-4">
-                          {children}
-                        </ul>
-                      ),
-                      ol: ({ children }) => (
-                        <ol className="list-decimal list-inside space-y-3 mb-6 text-gray-700 ml-4">
-                          {children}
-                        </ol>
-                      ),
-                      li: ({ children }) => (
-                        <li className="text-gray-700 leading-relaxed">{children}</li>
-                      ),
-                      blockquote: ({ children }) => (
-                        <blockquote className="border-l-4 border-blue-500 bg-blue-50 pl-6 py-4 italic my-6 text-gray-700 rounded-r-lg">
-                          {children}
-                        </blockquote>
-                      ),
-                      strong: ({ children }) => (
-                        <strong className="text-gray-900 font-bold">{children}</strong>
-                      ),
-                      table: ({ children }) => (
-                        <div className="overflow-x-auto my-8 rounded-lg border border-gray-200 shadow-sm">
-                          <table className="min-w-full border-collapse">
-                            {children}
-                          </table>
-                        </div>
-                      ),
-                      thead: ({ children }) => (
-                        <thead className="bg-gradient-to-r from-blue-500 to-purple-500">
-                          {children}
-                        </thead>
-                      ),
-                      tbody: ({ children }) => (
-                        <tbody className="bg-white">
-                          {children}
-                        </tbody>
-                      ),
-                      tr: ({ children }) => (
-                        <tr className="border-b border-gray-200 hover:bg-gray-50 transition-colors">
-                          {children}
-                        </tr>
-                      ),
-                      th: ({ children }) => (
-                        <th className="px-6 py-4 text-left text-sm font-bold text-white border-r border-white/20 last:border-r-0">
-                          {children}
-                        </th>
-                      ),
-                      td: ({ children }) => (
-                        <td className="px-6 py-4 text-sm text-gray-700 border-r border-gray-200 last:border-r-0">
-                          {children}
-                        </td>
-                      ),
-                      hr: () => (
-                        <hr className="my-12 border-0 h-1 bg-gradient-to-r from-blue-200 via-purple-200 to-blue-200 rounded-full" />
-                      ),
-                    }}
-                  >
-                    {content}
-                  </ReactMarkdown>
-                </div>
+                {/* 直接渲染预处理的 HTML，已包含所有样式类 */}
+                <div
+                  className="whitepaper-content"
+                  dangerouslySetInnerHTML={{ __html: content }}
+                />
               </div>
             </article>
           </Container>
@@ -201,7 +124,7 @@ export default function WhitepaperPage() {
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link
-                    href="/contact?from=whitepaper#contact-info"
+                    href="/contact?from=whitepaper#contact-form"
                     className="inline-flex items-center justify-center px-8 py-4 bg-white text-blue-600 rounded-xl font-bold hover:bg-gray-50 transition-all shadow-lg hover:shadow-xl hover:scale-105"
                   >
                     立即咨询
@@ -261,7 +184,7 @@ export default function WhitepaperPage() {
                   </Card>
                 </Link>
 
-                <Link href="/contact?from=whitepaper#contact-info">
+                <Link href="/contact?from=whitepaper#contact-form">
                   <Card className="h-full bg-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
                     <div className="flex items-center justify-center w-12 h-12 bg-green-100 rounded-lg mb-4 group-hover:bg-green-200 transition-colors">
                       <Download className="text-green-600" size={24} />

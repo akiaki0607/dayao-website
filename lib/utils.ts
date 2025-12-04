@@ -38,12 +38,12 @@ export function scrollToAnchor(anchorId: string) {
 }
 
 /**
- * 导航到联系页面并自动滚动到联系方式标题
+ * 导航到联系页面并自动滚动到表单标题
  * @param router - Next.js路由实例
  * @param from - 来源标识（用于数据追踪）
  */
 export function navigateToContactForm(router: AppRouterInstance, from: string = 'cta') {
   // 跳转到联系页面,带上 hash 锚点让 ScrollHandler 自动处理滚动
-  router.push(`/contact?from=${from}#contact-info`);
+  router.push(`/contact?from=${from}#contact-form`);
 }
 

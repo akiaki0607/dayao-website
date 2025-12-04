@@ -10,6 +10,8 @@ import BaiduAnalytics from "@/components/BaiduAnalytics";
 import BaiduPushScript from "@/components/BaiduPushScript";
 import SemParamsCapture from "@/components/SemParamsCapture";
 import ScrollHandler from "@/components/ScrollHandler";
+import SafeTrackingScripts from "@/components/SafeTrackingScripts";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import { generateMetadata, generateOrganizationSchema, generateServiceSchema, generateLocalBusinessSchema } from "@/lib/metadata";
 
 const inter = Inter({
@@ -73,76 +75,6 @@ export default function RootLayout({
         <meta name="renderer" content="webkit" />
         <meta httpEquiv="Cache-Control" content="no-siteapp" />
 
-        {/* 百度统计代码 */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?71a2f74c8e1abbc3cca5bac1483d1cc0";
-  var s = document.getElementsByTagName("script")[0];
-  s.parentNode.insertBefore(hm, s);
-})();
-            `,
-          }}
-          suppressHydrationWarning
-        />
-
-        {/* Matomo 统计代码 */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-var _paq = window._paq = window._paq || [];
-/* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-_paq.push(['trackPageView']);
-_paq.push(['enableLinkTracking']);
-(function() {
-  var u="//mtm.geokeji.com/";
-  _paq.push(['setTrackerUrl', u+'matomo.php']);
-  _paq.push(['setSiteId', '1']);
-  var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-  g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-})();
-            `,
-          }}
-          suppressHydrationWarning
-        />
-
-        {/* Google Analytics (gtag.js) */}
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-KPC3YVECWS"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-KPC3YVECWS', {
-  page_path: window.location.pathname,
-});
-            `,
-          }}
-          suppressHydrationWarning
-        />
-
-        {/* Microsoft Clarity */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-(function(c,l,a,r,i,t,y){
-  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "ueiu7qpaez");
-            `,
-          }}
-          suppressHydrationWarning
-        />
-
-
         {/* 结构化数据 - 使用稳定的JSON字符串 */}
         <script
           type="application/ld+json"
@@ -165,12 +97,21 @@ gtag('config', 'G-KPC3YVECWS', {
       </head>
       <body
         className={`${inter.variable} ${notoSansSC.variable} font-sans antialiased bg-[#F7FAFC] text-gray-900`}
+        suppressHydrationWarning
       >
-        <Suspense fallback={null}>
-          <Analytics />
-          <BaiduAnalytics />
-          <SemParamsCapture />
-        </Suspense>
+        {/* 客户端安全加载追踪脚本 */}
+        <ErrorBoundary>
+          <SafeTrackingScripts />
+        </ErrorBoundary>
+
+        <ErrorBoundary>
+          <Suspense fallback={null}>
+            <Analytics />
+            <BaiduAnalytics />
+            <SemParamsCapture />
+          </Suspense>
+        </ErrorBoundary>
+
         <ScrollHandler />
         <BaiduPushScript />
         <Header />

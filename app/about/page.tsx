@@ -308,7 +308,7 @@ export default function AboutPage() {
               <p className="text-lg text-gray-600 mb-8">
                 口碑是最好的证明
               </p>
-              <Link href="/contact?from=about#contact-info">
+              <Link href="/contact?from=about#contact-form">
                 <Button variant="primary" size="lg">
                   开启合作
                 </Button>
@@ -483,7 +483,7 @@ export default function AboutPage() {
                 <p className="text-gray-700 mb-6 text-sm leading-relaxed">
                   访问<strong>移山科技官网</strong>，了解更多GEO优化服务详情。北京移山科技和西安移山科技团队随时为您提供专业咨询。
                 </p>
-                <Link href="/contact?from=about#contact-info">
+                <Link href="/contact?from=about#contact-form">
                   <Button variant="primary" size="lg">
                     立即咨询移山科技
                   </Button>
