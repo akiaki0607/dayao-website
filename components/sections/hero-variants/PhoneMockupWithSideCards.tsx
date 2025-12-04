@@ -7,6 +7,7 @@ import { X } from "lucide-react";
 import { Search, TrendingUp, Target, BarChart, Database } from "lucide-react";
 // import { navigateToContactForm } from "@/lib/utils";  // 暂时注释，表单功能恢复时需要
 import { WifiIcon, BatteryIcon } from "./PhoneIcons";
+import { trackEvent } from "@/lib/analytics";
 
 // 痛点数据 - 与目标图片一致
 const painPoints = [
@@ -66,7 +67,7 @@ export default function PhoneMockupWithSideCards() {
   // const router = useRouter();  // 表单功能暂时注释，以后可能恢复
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [expandedModule, setExpandedModule] = useState<number | null>(3); // 默认展开模块3
+  // const [expandedModule, setExpandedModule] = useState<number | null>(3); // 已注释：默认展开模块3的toggle功能已移除
   const initialPathname = useRef(pathname);
 
   // const handleContactClick = () => {  // 表单功能暂时注释，以后可能恢复
@@ -76,10 +77,14 @@ export default function PhoneMockupWithSideCards() {
   // Modal相关功能 - 显示报告示例
   const openModal = () => {
     setIsModalOpen(true);
+    // 追踪报告样例打开事件
+    trackEvent("Report Preview", "open", "hero-phone-mockup");
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
+    // 追踪报告样例关闭事件
+    trackEvent("Report Preview", "close", "hero-phone-mockup");
   };
 
   // 监听路由变化，当路由改变时关闭模态框
@@ -154,8 +159,8 @@ export default function PhoneMockupWithSideCards() {
                 </div>
               </div>
 
-              {/* 手机内容 */}
-              <div className="pt-12 px-4 pb-4 h-full overflow-y-auto">
+              {/* 手机内容 - 点击整个区域打开报告 */}
+              <div className="pt-12 px-4 pb-4 h-full overflow-y-auto cursor-pointer" onClick={openModal}>
                 <div className="text-center mb-4">
                   <h2 className="text-lg font-bold text-gray-900">移山科技 GEO 诊断报告</h2>
                 </div>
@@ -167,8 +172,8 @@ export default function PhoneMockupWithSideCards() {
                     {painPoints.map((point, index) => (
                       <div key={point.id}>
                         <div
-                          className="bg-white rounded-lg p-3 cursor-pointer hover:shadow-sm transition-all"
-                          onClick={() => setExpandedModule(expandedModule === point.id ? null : point.id)}
+                          className="bg-white rounded-lg p-3 hover:shadow-sm transition-all"
+                          // onClick={() => setExpandedModule(expandedModule === point.id ? null : point.id)}
                         >
                           <div className="flex items-center gap-3">
                             <div className={`w-8 h-8 ${point.bgColor} rounded-full flex items-center justify-center`}>
@@ -181,14 +186,9 @@ export default function PhoneMockupWithSideCards() {
                           </div>
                         </div>
 
-                        {/* 模块3展开内容 - 竞品分析 */}
-                        {expandedModule === 3 && point.id === 3 && point.details && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="bg-orange-50 rounded-lg p-3 mt-2 border border-orange-200"
-                          >
+                        {/* 模块3展开内容 - 竞品分析 - 默认展开，无toggle交互 */}
+                        {point.id === 3 && point.details && (
+                          <div className="bg-orange-50 rounded-lg p-3 mt-2 border border-orange-200">
                             <div className="space-y-2">
                               <div className="flex items-center justify-between">
                                 <span className="text-xs text-gray-600">{point.details.yourBrand.label}</span>
@@ -214,20 +214,21 @@ export default function PhoneMockupWithSideCards() {
                                 <div className={`${point.details.competitor2.color} h-1.5 rounded-full`} style={{ width: `${point.details.competitor2.value}%` }}></div>
                               </div>
                             </div>
-                          </motion.div>
+                          </div>
                         )}
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* 底部按钮 - 点击显示报告示例 */}
-                <div
-                  className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-3 text-center cursor-pointer hover:from-blue-600 hover:to-blue-700 transition-all"
-                  onClick={openModal}
+                {/* 底部按钮 - 链接到联系表单 */}
+                <a
+                  href="/contact#contact-form"
+                  className="block bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-3 text-center hover:from-blue-600 hover:to-blue-700 transition-all"
+                  onClick={(e) => e.stopPropagation()}
                 >
                   <p className="text-white text-sm font-medium">预约免费获取完整报告</p>
-                </div>
+                </a>
               </div>
             </div>
           </div>
