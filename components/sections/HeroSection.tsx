@@ -102,18 +102,15 @@ export default function HeroSection() {
                   {clients.map((client) => {
                     // 根据不同的品牌设置不同的高度类
                     let heightClass = "h-14";
-                    let imageHeight = 56;
-                    let imageWidth = 140;
+                    let widthClass = "w-28";
 
                     // 调整较大的Logo尺寸
                     if (client.name === "可口可乐" || client.name === "Coca-Cola") {
                       heightClass = "h-10";
-                      imageHeight = 40;
-                      imageWidth = 100;
+                      widthClass = "w-24";
                     } else if (client.name === "嘉士伯" || client.name === "Carlsberg" || client.name === "泸州老窖" || client.name === "瑞辉" || client.name === "Pfizer") {
                       heightClass = "h-10";
-                      imageHeight = 40;
-                      imageWidth = 100;
+                      widthClass = "w-24";
                     }
 
                     return (
@@ -121,13 +118,12 @@ export default function HeroSection() {
                         key={client.id}
                         className="flex items-center justify-center p-2"
                       >
-                        <div className={`${heightClass} grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all`}>
+                        <div className={`relative ${heightClass} ${widthClass} grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all`}>
                           <Image
                             src={client.image}
                             alt={client.name}
-                            width={imageWidth}
-                            height={imageHeight}
-                            className={`${heightClass} w-auto object-contain`}
+                            fill
+                            className="object-contain"
                           />
                         </div>
                       </div>

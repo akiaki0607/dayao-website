@@ -17,6 +17,10 @@ export default function SafeTrackingScripts() {
 
     // 延迟加载追踪脚本,避免阻塞首屏渲染
     const loadTrackingScripts = () => {
+      // 再次检查防止重复加载（应对 React 严格模式）
+      if (window.__trackingScriptsExecuted) return;
+      window.__trackingScriptsExecuted = true;
+
       try {
         // 1. 百度统计
         const hmtScript = document.createElement('script');
@@ -61,20 +65,24 @@ export default function SafeTrackingScripts() {
         gtag('js', new Date());
         gtag('config', 'G-KPC3YVECWS');
 
-        // 4. Microsoft Clarity
-        (function(c: any, l: Document, a: string, r: string, i: string) {
-          c[a] = c[a] || function() {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-          const t = l.createElement(r) as HTMLScriptElement;
-          t.async = true;
-          t.src = 'https://www.clarity.ms/tag/' + i;
-          t.onerror = () => console.warn('Failed to load Microsoft Clarity');
-          const y = l.getElementsByTagName(r)[0];
-          if (y && y.parentNode) {
-            y.parentNode.insertBefore(t, y);
-          }
-        })(window, document, 'clarity', 'script', 'ueiu7qpaez');
+        // 4. Microsoft Clarity - 检查是否已加载
+        if (!window.clarity) {
+          (function(c: any, l: Document, a: string, r: string, i: string) {
+            c[a] = c[a] || function() {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+            // 确保 q 数组已初始化
+            c[a].q = c[a].q || [];
+            const t = l.createElement(r) as HTMLScriptElement;
+            t.async = true;
+            t.src = 'https://www.clarity.ms/tag/' + i;
+            t.onerror = () => console.warn('Failed to load Microsoft Clarity');
+            const y = l.getElementsByTagName(r)[0];
+            if (y && y.parentNode) {
+              y.parentNode.insertBefore(t, y);
+            }
+          })(window, document, 'clarity', 'script', 'ueiu7qpaez');
+        }
 
       } catch (error) {
         console.warn('Error loading tracking scripts:', error);
@@ -114,6 +122,7 @@ export default function SafeTrackingScripts() {
 declare global {
   interface Window {
     __trackingScriptsLoaded?: boolean;
+    __trackingScriptsExecuted?: boolean;
     _hmt?: (string | number)[][];
     _paq?: any[];
     dataLayer?: any[];

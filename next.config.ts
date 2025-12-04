@@ -8,9 +8,10 @@ const nextConfig: NextConfig = {
   output: 'export',
 
   // 禁用 CSS 优化,保持代码可读性
-  experimental: {
-    optimizeCss: false,
-  },
+  // 注释掉以避免 CSS preload 警告
+  // experimental: {
+  //   optimizeCss: false,
+  // },
 
   // 禁用压缩,方便查看源代码
   compress: false,

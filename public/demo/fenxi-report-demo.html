@@ -2838,6 +2838,8 @@
             c[a] = c[a] || function() {
                 (c[a].q = c[a].q || []).push(arguments);
             };
+            // 确保 q 数组已初始化
+            c[a].q = c[a].q || [];
             t = l.createElement(r);
             t.async = 1;
             t.src = "https://www.clarity.ms/tag/" + i;

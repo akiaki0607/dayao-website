@@ -63,10 +63,9 @@ function rehypeAddBlogClasses() {
           break;
         case 'code':
           // 区分行内代码和代码块
-          const className = node.properties?.className;
-          if (Array.isArray(className) && className.some(c => String(c).includes('language-'))) {
-            props.className = 'block bg-gray-100 border border-gray-200 p-4 rounded-lg overflow-x-auto shadow-sm';
-          } else {
+          // 只有在 pre 标签内的 code 才是代码块
+          // 不要基于 className 判断，因为可能导致 hydration 不匹配
+          if (!props.className) {
             props.className = 'bg-gray-100 px-2 py-1 rounded text-sky-600 text-sm font-mono border border-gray-200';
           }
           break;
