@@ -66,7 +66,7 @@ export default function RootLayout({
   );
 
   return (
-    <html lang="zh-CN" className="scroll-smooth" data-scroll-behavior="smooth">
+    <html lang="zh-CN" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* 百度SEO专属标签 */}
         <meta name="baidu-site-verification" content="codeva-LsHTNBH2fc" />

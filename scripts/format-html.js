@@ -39,7 +39,9 @@ function formatJsonLd(html) {
 }
 
 // 递归格式化目录中的所有 HTML 文件
-function formatHtmlInDirectory(dir) {
+// 注意：只格式化 /demo/ 目录下的静态文件，跳过 Next.js 生成的页面
+// 因为格式化会破坏 React 的 hydration 标记，导致 React Error #418
+function formatHtmlInDirectory(dir, isInsideDemoDir = false) {
   const files = fs.readdirSync(dir);
 
   files.forEach((file) => {
@@ -47,9 +49,17 @@ function formatHtmlInDirectory(dir) {
     const stat = fs.statSync(filePath);
 
     if (stat.isDirectory()) {
+      // 检查是否是 demo 目录
+      const isDemoDir = file === 'demo' || isInsideDemoDir;
       // 递归处理子目录
-      formatHtmlInDirectory(filePath);
+      formatHtmlInDirectory(filePath, isDemoDir);
     } else if (path.extname(file) === '.html') {
+      // 只格式化 demo 目录下的文件
+      if (!isInsideDemoDir) {
+        console.log(`⊘ Skipped (Next.js page): ${filePath}`);
+        return;
+      }
+
       try {
         // 读取 HTML 文件
         let content = fs.readFileSync(filePath, 'utf-8');
