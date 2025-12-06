@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react";
-import Button from "../ui/Button";
+import { Menu, X } from "lucide-react";
 import Container from "../ui/Container";
-import { cn, navigateToContactForm } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   { name: "首页", href: "/" },
@@ -18,7 +16,6 @@ const navLinks = [
 ];
 
 export default function Header() {
-  const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -29,15 +26,6 @@ export default function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const handleContactClick = () => {
-    navigateToContactForm(router, 'header');
-  };
-
-  const handleMobileContactClick = () => {
-    setIsMobileMenuOpen(false);
-    navigateToContactForm(router, 'header-mobile');
-  };
 
   return (
     <header
@@ -78,24 +66,6 @@ export default function Header() {
             </nav>
           </div>
 
-          {/* 右侧：电话和按钮 */}
-          <div className="hidden lg:flex items-center space-x-4">
-            <a
-              href="tel:4009909800"
-              className="flex items-center gap-2 text-gray-800 hover:text-blue-600 transition-colors font-semibold text-base"
-            >
-              <Phone size={20} className="text-blue-600" />
-              <span>400-990-9800</span>
-            </a>
-            <Button
-              variant="primary"
-              size="md"
-              onClick={handleContactClick}
-              className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl"
-            >
-              获取专属诊断
-            </Button>
-          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -130,23 +100,6 @@ export default function Header() {
                     {link.name}
                   </Link>
                 ))}
-                <div className="pt-2 space-y-3">
-                  <Button
-                    variant="primary"
-                    size="md"
-                    className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl"
-                    onClick={handleMobileContactClick}
-                  >
-                    获取专属诊断
-                  </Button>
-                  <a
-                    href="tel:4009909800"
-                    className="flex items-center justify-center gap-2 text-gray-800 hover:text-blue-600 transition-colors font-semibold text-base py-2"
-                  >
-                    <Phone size={20} className="text-blue-600" />
-                    <span>400-990-9800</span>
-                  </a>
-                </div>
               </nav>
             </Container>
           </motion.div>

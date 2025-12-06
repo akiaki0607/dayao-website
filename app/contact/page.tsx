@@ -10,7 +10,7 @@ import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import { Mail, Phone, MapPin, Send, Sparkles, CheckCircle2, QrCode, Zap, Clock, Users } from "lucide-react";
-import { trackContactFormSubmit, trackEvent } from "@/lib/analytics";
+import { trackContactFormSubmit, trackEvent, getClarityIds } from "@/lib/analytics";
 import { getSemParamsFromCookie, clearSemCookie } from "@/lib/cookie-utils";
 
 const contactFormSchema = z.object({
@@ -111,6 +111,9 @@ export default function ContactPage() {
     // 读取 SEM 参数
     const semParams = getSemParamsFromCookie();
 
+    // 读取 Clarity 追踪 ID
+    const clarityIds = getClarityIds();
+
     try {
       const requestData = {
         name: data.name,
@@ -122,6 +125,10 @@ export default function ContactPage() {
         // 新增:SEM 追踪字段
         keyword: semParams?.keyword,
         params: semParams ? JSON.stringify(semParams) : undefined,
+
+        // 新增: Clarity 追踪字段
+        claritySessionId: clarityIds.sessionId,
+        clarityUserId: clarityIds.userId,
       };
 
       const response = await fetch("https://api.wanhuchangan.com/geoWebsite/add", {

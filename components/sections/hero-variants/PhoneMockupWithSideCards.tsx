@@ -2,12 +2,14 @@
 
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { X } from "lucide-react";
 import { Search, TrendingUp, Target, BarChart, Database } from "lucide-react";
 // import { navigateToContactForm } from "@/lib/utils";  // 暂时注释，表单功能恢复时需要
 import { WifiIcon, BatteryIcon } from "./PhoneIcons";
 import { trackEvent } from "@/lib/analytics";
+
+const REPORT_URL = "/demo/fenxi-report-demo.html";
 
 // 痛点数据 - 与目标图片一致
 const painPoints = [
@@ -67,25 +69,56 @@ export default function PhoneMockupWithSideCards() {
   // const router = useRouter();  // 表单功能暂时注释，以后可能恢复
   const pathname = usePathname();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isIframeReady, setIsIframeReady] = useState(false);
   // const [expandedModule, setExpandedModule] = useState<number | null>(3); // 已注释：默认展开模块3的toggle功能已移除
   const initialPathname = useRef(pathname);
+  const preloadIframeRef = useRef<HTMLIFrameElement | null>(null);
 
   // const handleContactClick = () => {  // 表单功能暂时注释，以后可能恢复
   //   navigateToContactForm(router, 'hero-phone-side-cards');
   // };
 
+  // 预加载报告 iframe - 组件挂载后延迟加载
+  useEffect(() => {
+    // 延迟 1 秒后开始预加载，避免影响首屏渲染
+    const timer = setTimeout(() => {
+      // 添加 prefetch link
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = REPORT_URL;
+      document.head.appendChild(link);
+
+      // 创建隐藏的 iframe 进行预渲染
+      const iframe = document.createElement('iframe');
+      iframe.src = REPORT_URL;
+      iframe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;';
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.onload = () => setIsIframeReady(true);
+      document.body.appendChild(iframe);
+      preloadIframeRef.current = iframe;
+    }, 1000);
+
+    return () => {
+      clearTimeout(timer);
+      // 清理预加载的 iframe
+      if (preloadIframeRef.current) {
+        preloadIframeRef.current.remove();
+      }
+    };
+  }, []);
+
   // Modal相关功能 - 显示报告示例
-  const openModal = () => {
+  const openModal = useCallback(() => {
     setIsModalOpen(true);
     // 追踪报告样例打开事件
     trackEvent("Report Preview", "open", "hero-phone-mockup");
-  };
+  }, []);
 
-  const closeModal = () => {
+  const closeModal = useCallback(() => {
     setIsModalOpen(false);
     // 追踪报告样例关闭事件
     trackEvent("Report Preview", "close", "hero-phone-mockup");
-  };
+  }, []);
 
   // 监听路由变化，当路由改变时关闭模态框
   useEffect(() => {
@@ -221,14 +254,16 @@ export default function PhoneMockupWithSideCards() {
                   </div>
                 </div>
 
-                {/* 底部按钮 - 链接到联系表单 */}
-                <a
-                  href="/contact#contact-form"
-                  className="block bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-3 text-center hover:from-blue-600 hover:to-blue-700 transition-all"
-                  onClick={(e) => e.stopPropagation()}
+                {/* 底部按钮 - 打开报告示例 - 带呼吸灯效果 */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openModal();
+                  }}
+                  className="w-full bg-blue-600 hover:bg-blue-700 rounded-lg p-3 text-center transition-all animate-btn-breathe"
                 >
                   <p className="text-white text-sm font-medium">预约免费获取完整报告</p>
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -309,8 +344,17 @@ export default function PhoneMockupWithSideCards() {
           >
             {/* iframe 内容区域 */}
             <div className="flex-1 relative overflow-auto bg-white">
+              {/* 加载指示器 - 当 iframe 未预加载完成时显示 */}
+              {!isIframeReady && (
+                <div className="absolute inset-0 flex items-center justify-center bg-white z-10">
+                  <div className="flex flex-col items-center gap-3">
+                    <div className="w-8 h-8 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                    <p className="text-gray-500 text-sm">加载中...</p>
+                  </div>
+                </div>
+              )}
               <iframe
-                src="/demo/fenxi-report-demo.html"
+                src={REPORT_URL}
                 className="w-full h-full border-0"
                 title="移山科技 GEO 诊断报告完整版"
               />

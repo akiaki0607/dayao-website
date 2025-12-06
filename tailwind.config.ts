@@ -49,6 +49,32 @@ const config: Config = {
       },
       animation: {
         "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "btn-breathe": "btn-breathe 2s infinite",
+        "report-scroll": "report-scroll 12s linear forwards",
+      },
+      keyframes: {
+        "btn-breathe": {
+          "0%": {
+            boxShadow: "0 0 0 0 rgba(37, 99, 235, 0.7)",
+          },
+          "70%": {
+            boxShadow: "0 0 0 15px rgba(37, 99, 235, 0)",
+          },
+          "100%": {
+            boxShadow: "0 0 0 0 rgba(37, 99, 235, 0)",
+          },
+        },
+        "report-scroll": {
+          "0%": {
+            transform: "translateY(0)",
+          },
+          "15%": {
+            transform: "translateY(0)",
+          },
+          "100%": {
+            transform: "translateY(-50%)",
+          },
+        },
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

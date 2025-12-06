@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import FloatingContact from "@/components/ui/FloatingContact";
+import StickyBar from "@/components/ui/StickyBar";
+import PopupModal from "@/components/ui/PopupModal";
 import Analytics from "@/components/Analytics";
 import BaiduAnalytics from "@/components/BaiduAnalytics";
 import BaiduPushScript from "@/components/BaiduPushScript";
@@ -117,7 +118,8 @@ export default function RootLayout({
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
-        <FloatingContact />
+        <StickyBar />
+        <PopupModal />
       </body>
     </html>
   );

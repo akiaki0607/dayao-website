@@ -8,8 +8,57 @@ declare global {
       config?: Record<string, unknown>
     ) => void;
     _hmt?: Array<Array<string | number>>;
+    clarity?: (command: string, ...args: any[]) => void;
   }
 }
+
+// ==================== Microsoft Clarity ====================
+
+/**
+ * 获取 Clarity Session ID 和 User ID
+ * Clarity 会在 cookie 中存储这些信息
+ */
+export const getClarityIds = (): { sessionId: string | null; userId: string | null } => {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return { sessionId: null, userId: null };
+  }
+
+  try {
+    // Clarity 将信息存储在 _clck 和 _clsk cookie 中
+    const cookies = document.cookie.split(";").reduce((acc, cookie) => {
+      const [key, value] = cookie.trim().split("=");
+      acc[key] = value;
+      return acc;
+    }, {} as Record<string, string>);
+
+    // _clck cookie 格式: {userId}|{sessionNumber}|{sessionId}|{timestamp}|{...}
+    // _clsk cookie 格式: {sessionId}|{timestamp}|{pageCount}|{...}
+    const clckCookie = cookies["_clck"];
+    const clskCookie = cookies["_clsk"];
+
+    let userId: string | null = null;
+    let sessionId: string | null = null;
+
+    if (clckCookie) {
+      const parts = clckCookie.split("|");
+      if (parts.length > 0) {
+        userId = parts[0] || null;
+      }
+    }
+
+    if (clskCookie) {
+      const parts = clskCookie.split("|");
+      if (parts.length > 0) {
+        sessionId = parts[0] || null;
+      }
+    }
+
+    return { sessionId, userId };
+  } catch (error) {
+    console.warn("Error getting Clarity IDs:", error);
+    return { sessionId: null, userId: null };
+  }
+};
 
 export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_ID || "G-KPC3YVECWS";
 export const BAIDU_TONGJI_ID = process.env.NEXT_PUBLIC_BAIDU_TONGJI_ID || "";
