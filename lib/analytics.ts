@@ -31,8 +31,9 @@ export const getClarityIds = (): { sessionId: string | null; userId: string | nu
       return acc;
     }, {} as Record<string, string>);
 
-    // _clck cookie 格式: {userId}|{sessionNumber}|{sessionId}|{timestamp}|{...}
-    // _clsk cookie 格式: {sessionId}|{timestamp}|{pageCount}|{...}
+    // _clck cookie 格式: {userId}^{sessionNumber}^{sessionId}^{timestamp}^{...}
+    // _clsk cookie 格式: {sessionId}^{timestamp}^{pageCount}^{...}
+    // 注意: cookie 值是 URL 编码的，需要先解码
     const clckCookie = cookies["_clck"];
     const clskCookie = cookies["_clsk"];
 
@@ -40,16 +41,34 @@ export const getClarityIds = (): { sessionId: string | null; userId: string | nu
     let sessionId: string | null = null;
 
     if (clckCookie) {
-      const parts = clckCookie.split("|");
-      if (parts.length > 0) {
-        userId = parts[0] || null;
+      try {
+        const decoded = decodeURIComponent(clckCookie);
+        const parts = decoded.split("^");
+        if (parts.length > 0) {
+          userId = parts[0] || null;
+        }
+      } catch {
+        // 解码失败时尝试直接分割
+        const parts = clckCookie.split("^");
+        if (parts.length > 0) {
+          userId = parts[0] || null;
+        }
       }
     }
 
     if (clskCookie) {
-      const parts = clskCookie.split("|");
-      if (parts.length > 0) {
-        sessionId = parts[0] || null;
+      try {
+        const decoded = decodeURIComponent(clskCookie);
+        const parts = decoded.split("^");
+        if (parts.length > 0) {
+          sessionId = parts[0] || null;
+        }
+      } catch {
+        // 解码失败时尝试直接分割
+        const parts = clskCookie.split("^");
+        if (parts.length > 0) {
+          sessionId = parts[0] || null;
+        }
       }
     }
 
