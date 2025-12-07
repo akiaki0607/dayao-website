@@ -80,6 +80,18 @@ export default function PopupModal() {
     }
   }, []);
 
+  // 停止自动滚动
+  const stopAutoScroll = useCallback(() => {
+    if (scrollDelayRef.current) {
+      clearTimeout(scrollDelayRef.current);
+      scrollDelayRef.current = null;
+    }
+    if (scrollAnimationRef.current) {
+      cancelAnimationFrame(scrollAnimationRef.current);
+      scrollAnimationRef.current = null;
+    }
+  }, []);
+
   // 自动滚动 iframe 内容
   const startAutoScroll = useCallback(() => {
     const iframe = iframeRef.current;
@@ -93,7 +105,7 @@ export default function PopupModal() {
 
         const scrollElement = iframeDoc.documentElement || iframeDoc.body;
         const startTime = Date.now();
-        const duration = 12000; // 12秒滚动完成
+        const duration = 30000; // 30秒滚动完成，更慢更平滑
         const startScrollTop = 0;
         const endScrollTop = scrollElement.scrollHeight - scrollElement.clientHeight;
 
@@ -123,6 +135,51 @@ export default function PopupModal() {
       }
     }, 2000);
   }, []);
+
+  // 监听用户手动滚动，停止自动滚动
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+
+    const handleUserScroll = () => {
+      stopAutoScroll();
+    };
+
+    // 等待 iframe 加载后添加事件监听
+    const setupScrollListener = () => {
+      try {
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+        if (iframeDoc) {
+          // 监听 wheel 事件（鼠标滚轮）
+          iframeDoc.addEventListener("wheel", handleUserScroll, { passive: true });
+          // 监听 touchmove 事件（触摸滑动）
+          iframeDoc.addEventListener("touchmove", handleUserScroll, { passive: true });
+        }
+      } catch {
+        // 跨域错误时忽略
+      }
+    };
+
+    // iframe 加载完成后设置监听
+    iframe.addEventListener("load", setupScrollListener);
+    // 如果已经加载完成，直接设置
+    setupScrollListener();
+
+    return () => {
+      iframe.removeEventListener("load", setupScrollListener);
+      try {
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+        if (iframeDoc) {
+          iframeDoc.removeEventListener("wheel", handleUserScroll);
+          iframeDoc.removeEventListener("touchmove", handleUserScroll);
+        }
+      } catch {
+        // 跨域错误时忽略
+      }
+    };
+  }, [isOpen, stopAutoScroll]);
 
   // 弹窗打开时启动自动滚动
   useEffect(() => {

@@ -126,6 +126,5 @@ declare global {
     _hmt?: (string | number)[][];
     _paq?: any[];
     dataLayer?: any[];
-    clarity?: any;
   }
 }

@@ -17,7 +17,7 @@ const painPoints = [
     id: 1,
     number: "模块1",
     title: "分析说明",
-    description: "首页帧率与功能性文",
+    description: "数据概况与指标定义",
     icon: BarChart,
     bgColor: "bg-blue-100",
     iconColor: "text-blue-600"
@@ -26,7 +26,7 @@ const painPoints = [
     id: 2,
     number: "模块2",
     title: "数据总览",
-    description: "曝光模块开发公式",
+    description: "核心指标与平台表现",
     icon: Database,
     bgColor: "bg-green-100",
     iconColor: "text-green-600"
@@ -58,7 +58,7 @@ const painPoints = [
     id: 5,
     number: "模块5",
     title: "信源分析",
-    description: "原始信息分布分析",
+    description: "信源平台分布分析",
     icon: Target,
     bgColor: "bg-red-100",
     iconColor: "text-red-600"
