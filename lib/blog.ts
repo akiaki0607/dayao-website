@@ -42,10 +42,10 @@ export function getAllBlogPosts(): BlogPost[] {
         slug,
         title: data.title || "",
         date: data.date || "",
-        excerpt: data.excerpt || "",
+        excerpt: data.excerpt || data.description || "",
         author: data.author || "移山科技",
         category: data.category || "GEO",
-        readTime: data.readTime || "5分钟",
+        readTime: data.readingTime || data.readTime || "5分钟",
         tags: data.tags || [],
         // 不加载content - 用于性能优化
       } as BlogPost;
@@ -74,10 +74,10 @@ export function getBlogPostBySlug(slug: string): BlogPostFull | null {
       slug,
       title: data.title || "",
       date: data.date || "",
-      excerpt: data.excerpt || "",
+      excerpt: data.excerpt || data.description || "",
       author: data.author || "移山科技",
       category: data.category || "GEO",
-      readTime: data.readTime || "5分钟",
+      readTime: data.readingTime || data.readTime || "5分钟",
       tags: data.tags || [],
       content,
     } as BlogPostFull;
