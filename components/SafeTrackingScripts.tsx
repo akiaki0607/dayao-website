@@ -3,13 +3,34 @@
 import { useEffect } from 'react';
 
 /**
+ * 判断是否为开发环境（localhost、局域网IP）
+ */
+function isDevEnvironment(): boolean {
+  if (typeof window === 'undefined') return false;
+  const hostname = window.location.hostname;
+  return hostname === 'localhost' ||
+         hostname === '127.0.0.1' ||
+         hostname.startsWith('192.168.') ||
+         hostname.startsWith('10.') ||
+         hostname.startsWith('172.') ||
+         hostname.endsWith('.local');
+}
+
+/**
  * 安全的追踪脚本加载器
  * 在客户端动态加载追踪脚本,避免 hydration 错误
+ * 开发环境下自动禁用统计代码，防止污染数据
  */
 export default function SafeTrackingScripts() {
   useEffect(() => {
     // 确保只在客户端执行
     if (typeof window === 'undefined') return;
+
+    // 开发环境下不加载统计代码
+    if (isDevEnvironment()) {
+      console.log('[Analytics] 开发环境，统计代码已禁用');
+      return;
+    }
 
     // 防止重复加载
     if (window.__trackingScriptsLoaded) return;
