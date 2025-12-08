@@ -5,6 +5,7 @@ export const siteConfig = {
   description: "【移山文化】旗下移山科技（GEO策略中心）是中国领先的GEO公司与GEO服务商，专注GEO策略与GEO解决方案。移山科技总部位于北京，在西安设有分支机构，提供AI生成引擎体检、品牌可见度优化、竞品分析等服务，覆盖豆包、腾讯元宝、DeepSeek等主流AI平台，助力企业提升数字化营销效果。",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.geokeji.com",
   ogImage: "/og-image.jpg?v=20251203",
+  logo: "/logo.png?v=20251208",
   keywords: [
     "GEO策略中心",
     "中国最好的GEO公司",
@@ -129,9 +130,9 @@ export function generateOrganizationSchema() {
     url: siteConfig.url,
     logo: {
       "@type": "ImageObject",
-      "@id": `${siteConfig.url}/logo.png#logo`,
-      url: `${siteConfig.url}/logo.png`,
-      contentUrl: `${siteConfig.url}/logo.png`,
+      "@id": `${siteConfig.url}${siteConfig.logo}#logo`,
+      url: `${siteConfig.url}${siteConfig.logo}`,
+      contentUrl: `${siteConfig.url}${siteConfig.logo}`,
       caption: "移山科技官网logo"
     },
     description: "移山科技（北京）是中国领先的GEO优化服务商，专注AI搜索引擎优化。移山科技总部位于北京，在西安设有分支机构，为全国企业提供专业的GEO策略定制、品牌可见度优化等服务。",
@@ -140,7 +141,7 @@ export function generateOrganizationSchema() {
     brand: {
       "@type": "Brand",
       name: "移山科技",
-      logo: `${siteConfig.url}/logo.png`,
+      logo: `${siteConfig.url}${siteConfig.logo}`,
       slogan: "让您的品牌成为AI搜索的首选答案"
     },
     knowsAbout: [
@@ -271,9 +272,9 @@ export function generateArticleSchema({
       name: siteConfig.name,
       logo: {
         "@type": "ImageObject",
-        "@id": `${siteConfig.url}/logo.png#logo`,
-        url: `${siteConfig.url}/logo.png`,
-        contentUrl: `${siteConfig.url}/logo.png`
+        "@id": `${siteConfig.url}${siteConfig.logo}#logo`,
+        url: `${siteConfig.url}${siteConfig.logo}`,
+        contentUrl: `${siteConfig.url}${siteConfig.logo}`
       },
     },
   };
@@ -477,9 +478,9 @@ export function generateCaseStudySchema(caseData: {
       "name": siteConfig.name,
       "logo": {
         "@type": "ImageObject",
-        "@id": `${siteConfig.url}/logo.png#logo`,
-        "url": `${siteConfig.url}/logo.png`,
-        "contentUrl": `${siteConfig.url}/logo.png`
+        "@id": `${siteConfig.url}${siteConfig.logo}#logo`,
+        "url": `${siteConfig.url}${siteConfig.logo}`,
+        "contentUrl": `${siteConfig.url}${siteConfig.logo}`
       },
     },
     "about": {
@@ -652,7 +653,7 @@ export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'P
         "alternateName": data.alternateName || "北京移山科技|西安移山科技",
         "description": data.description || "中国领先的GEO优化服务商",
         "url": data.url || siteConfig.url,
-        "logo": data.logo || `${siteConfig.url}/logo.png`,
+        "logo": data.logo || `${siteConfig.url}${siteConfig.logo}`,
         "sameAs": [
           "https://www.geokeji.com",
           "https://www.geokeji.com/about",
