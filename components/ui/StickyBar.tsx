@@ -21,10 +21,12 @@ export default function StickyBar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // 当滚动超过 300px 时显示吸底栏
-      setIsVisible(window.scrollY > 300);
+      // 当滚动超过 100px 时显示吸底栏（刚开始滚动就出现）
+      setIsVisible(window.scrollY > 100);
     };
 
+    // 初始检查
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -35,13 +37,19 @@ export default function StickyBar() {
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.div
-          initial={{ y: "100%" }}
-          animate={{ y: 0 }}
-          exit={{ y: "100%" }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed bottom-0 left-0 right-0 z-40 bg-white/75 backdrop-blur-xl border-t border-white/60 shadow-[0_-4px_30px_rgba(0,0,0,0.15)]"
-        >
+        <div className="fixed bottom-0 left-0 right-0 z-40 overflow-hidden">
+          <motion.div
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{
+              type: "spring",
+              stiffness: 300,
+              damping: 20,
+              mass: 0.8,
+            }}
+            className="bg-white/75 backdrop-blur-xl border-t border-white/60 shadow-[0_-4px_30px_rgba(0,0,0,0.15)]"
+          >
           <div className="max-w-7xl mx-auto px-4 md:px-6 h-[130px] flex items-center justify-between">
             {/* 左侧文案 */}
             <div>
@@ -92,7 +100,8 @@ export default function StickyBar() {
               </a>
             </div>
           </div>
-        </motion.div>
+          </motion.div>
+        </div>
       )}
     </AnimatePresence>
   );

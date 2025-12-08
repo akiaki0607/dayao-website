@@ -12,6 +12,7 @@ import Button from "@/components/ui/Button";
 import { Mail, Phone, MapPin, Send, Sparkles, CheckCircle2, QrCode, Zap, Clock, Users } from "lucide-react";
 import { trackContactFormSubmit, trackEvent, getClarityIds } from "@/lib/analytics";
 import { getSemParamsFromCookie, clearSemCookie } from "@/lib/cookie-utils";
+import { markFormSubmitted } from "@/components/ui/PopupModal";
 
 const contactFormSchema = z.object({
   name: z.string().min(2, "姓名至少2个字符"),
@@ -145,6 +146,9 @@ export default function ContactPage() {
 
         // 提交成功后清除 SEM Cookie
         clearSemCookie();
+
+        // 标记用户今天已提交表单，不再弹出弹窗
+        markFormSubmitted();
 
         // 追踪表单提交事件
         trackContactFormSubmit(data.company);

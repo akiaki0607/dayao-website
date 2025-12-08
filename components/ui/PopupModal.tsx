@@ -4,10 +4,42 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { X, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { getClarityIds } from "@/lib/analytics";
 
 const REPORT_URL = "/demo/fenxi-report-demo.html";
-const IDLE_TIMEOUT = 3000; // 3秒无操作后弹出
-const STORAGE_KEY_PREFIX = "popup-modal-shown-"; // 每个页面单独的 key（会话级）
+const IDLE_TIMEOUT = 15000; // 15秒无操作后弹出
+
+// Storage keys
+const SESSION_PAGE_PREFIX = "popup-modal-page-"; // 会话+页面维度
+const SESSION_COUNT_KEY = "popup-modal-session-count"; // 会话弹出次数
+const USER_DATE_COUNT_PREFIX = "popup-modal-user-count-"; // 用户+日期维度
+const USER_FORM_SUBMITTED_PREFIX = "popup-modal-form-submitted-"; // 用户提交表单日期
+
+// 限制常量
+const MAX_SESSION_COUNT = 3; // 每个会话最多弹出3次
+const MAX_DAILY_USER_COUNT = 3; // 每个用户每天最多弹出3次
+
+// 获取今天的日期字符串 (YYYY-MM-DD)
+const getTodayString = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
+
+/**
+ * 标记用户今天已提交表单，当天不再弹出弹窗
+ * 供表单提交成功后调用
+ */
+export const markFormSubmitted = () => {
+  try {
+    const clarityIds = getClarityIds();
+    const userId = clarityIds.userId || "default";
+    const today = getTodayString();
+    const key = `${USER_FORM_SUBMITTED_PREFIX}${userId}-${today}`;
+    localStorage.setItem(key, "true");
+  } catch {
+    // ignore storage errors
+  }
+};
 
 export default function PopupModal() {
   const pathname = usePathname();
@@ -15,15 +47,122 @@ export default function PopupModal() {
   const [isMobile, setIsMobile] = useState(true); // 默认为 true，避免在移动设备上闪烁
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
   const hasShownRef = useRef(false);
+  const hasUserActivityRef = useRef(false); // 是否有用户操作
   const currentPathnameRef = useRef(pathname);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const scrollAnimationRef = useRef<number | null>(null);
   const scrollDelayRef = useRef<NodeJS.Timeout | null>(null);
 
-  // 获取当前页面的 storage key
-  const getStorageKey = useCallback(() => {
-    return `${STORAGE_KEY_PREFIX}${pathname}`;
+  // Clarity IDs 是否已就绪
+  const [clarityReady, setClarityReady] = useState(false);
+  const clarityIdsRef = useRef<{ sessionId: string | null; userId: string | null }>({ sessionId: null, userId: null });
+
+  // 初始化 Clarity IDs - 轮询直到获取成功
+  useEffect(() => {
+    let attempts = 0;
+    const maxAttempts = 20; // 最多尝试20次（10秒）
+
+    const tryGetClarityIds = () => {
+      const ids = getClarityIds();
+      attempts++;
+
+      // 如果获取到了有效的 ID，或者已达到最大尝试次数
+      if ((ids.sessionId && ids.userId) || attempts >= maxAttempts) {
+        clarityIdsRef.current = ids;
+        setClarityReady(true);
+        return;
+      }
+
+      // 继续尝试
+      setTimeout(tryGetClarityIds, 500);
+    };
+
+    // 首次延迟 500ms 后开始尝试
+    const timer = setTimeout(tryGetClarityIds, 500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // 获取当前会话的页面 storage key (使用 claritySessionId)
+  const getSessionPageKey = useCallback(() => {
+    const sessionId = clarityIdsRef.current.sessionId || "default";
+    return `${SESSION_PAGE_PREFIX}${sessionId}-${pathname}`;
   }, [pathname]);
+
+  // 获取会话弹出次数 key (使用 claritySessionId)
+  const getSessionCountKey = useCallback(() => {
+    const sessionId = clarityIdsRef.current.sessionId || "default";
+    return `${SESSION_COUNT_KEY}-${sessionId}`;
+  }, []);
+
+  // 获取用户每日弹出次数 key (使用 clarityUserId + 日期)
+  const getUserDailyCountKey = useCallback(() => {
+    const userId = clarityIdsRef.current.userId || "default";
+    const today = getTodayString();
+    return `${USER_DATE_COUNT_PREFIX}${userId}-${today}`;
+  }, []);
+
+  // 获取用户表单提交 key (使用 clarityUserId + 日期)
+  const getUserFormSubmittedKey = useCallback(() => {
+    const userId = clarityIdsRef.current.userId || "default";
+    const today = getTodayString();
+    return `${USER_FORM_SUBMITTED_PREFIX}${userId}-${today}`;
+  }, []);
+
+  // 检查是否可以弹出
+  const canShowPopup = useCallback(() => {
+    try {
+      // 1. 检查当前会话+页面是否已弹出
+      const sessionPageKey = getSessionPageKey();
+      if (sessionStorage.getItem(sessionPageKey)) {
+        return false;
+      }
+
+      // 2. 检查当前会话弹出次数是否超过3次
+      const sessionCountKey = getSessionCountKey();
+      const sessionCount = parseInt(sessionStorage.getItem(sessionCountKey) || "0", 10);
+      if (sessionCount >= MAX_SESSION_COUNT) {
+        return false;
+      }
+
+      // 3. 检查用户今天是否已提交表单
+      const formSubmittedKey = getUserFormSubmittedKey();
+      if (localStorage.getItem(formSubmittedKey)) {
+        return false;
+      }
+
+      // 4. 检查用户今天弹出次数是否超过3次
+      const userDailyCountKey = getUserDailyCountKey();
+      const userDailyCount = parseInt(localStorage.getItem(userDailyCountKey) || "0", 10);
+      if (userDailyCount >= MAX_DAILY_USER_COUNT) {
+        return false;
+      }
+
+      return true;
+    } catch {
+      return false;
+    }
+  }, [getSessionPageKey, getSessionCountKey, getUserFormSubmittedKey, getUserDailyCountKey]);
+
+  // 记录弹出
+  const recordPopupShown = useCallback(() => {
+    try {
+      // 1. 记录会话+页面已弹出
+      const sessionPageKey = getSessionPageKey();
+      sessionStorage.setItem(sessionPageKey, "true");
+
+      // 2. 增加会话弹出次数
+      const sessionCountKey = getSessionCountKey();
+      const sessionCount = parseInt(sessionStorage.getItem(sessionCountKey) || "0", 10);
+      sessionStorage.setItem(sessionCountKey, String(sessionCount + 1));
+
+      // 3. 增加用户每日弹出次数
+      const userDailyCountKey = getUserDailyCountKey();
+      const userDailyCount = parseInt(localStorage.getItem(userDailyCountKey) || "0", 10);
+      localStorage.setItem(userDailyCountKey, String(userDailyCount + 1));
+    } catch {
+      // ignore storage errors
+    }
+  }, [getSessionPageKey, getSessionCountKey, getUserDailyCountKey]);
 
   // 检测是否为移动设备
   useEffect(() => {
@@ -41,31 +180,54 @@ export default function PopupModal() {
     if (pathname !== currentPathnameRef.current) {
       currentPathnameRef.current = pathname;
       hasShownRef.current = false;
-
-      // 检查新页面是否已经显示过
-      const storageKey = `${STORAGE_KEY_PREFIX}${pathname}`;
-      const hasShown = sessionStorage.getItem(storageKey);
-      if (hasShown) {
-        hasShownRef.current = true;
+      hasUserActivityRef.current = false; // 重置用户活动状态
+      // 清除之前的计时器
+      if (idleTimerRef.current) {
+        clearTimeout(idleTimerRef.current);
+        idleTimerRef.current = null;
       }
     }
   }, [pathname]);
 
-  const showPopup = useCallback(() => {
+  // 在 Clarity 就绪之前就开始监听用户操作
+  useEffect(() => {
+    // 如果已经弹出过，不需要监听
     if (hasShownRef.current) return;
 
-    // 检查 sessionStorage，确保当前页面只显示一次（会话级）
-    const storageKey = getStorageKey();
-    const hasShown = sessionStorage.getItem(storageKey);
-    if (hasShown) {
+    const handleEarlyUserActivity = () => {
+      hasUserActivityRef.current = true;
+    };
+
+    const events = ["mousedown", "mousemove", "keydown", "scroll", "touchstart", "click"];
+    events.forEach((event) => {
+      window.addEventListener(event, handleEarlyUserActivity, { passive: true });
+    });
+
+    return () => {
+      events.forEach((event) => {
+        window.removeEventListener(event, handleEarlyUserActivity);
+      });
+    };
+  }, [pathname]); // 只在页面切换时重新绑定
+
+  const showPopup = useCallback(() => {
+    // 如果15秒内有用户操作，不弹出
+    if (hasUserActivityRef.current) {
+      return;
+    }
+
+    if (hasShownRef.current) return;
+
+    // 检查是否可以弹出
+    if (!canShowPopup()) {
       hasShownRef.current = true;
       return;
     }
 
     hasShownRef.current = true;
-    sessionStorage.setItem(storageKey, "true");
+    recordPopupShown();
     setIsOpen(true);
-  }, [getStorageKey]);
+  }, [canShowPopup, recordPopupShown]);
 
   const closePopup = useCallback(() => {
     setIsOpen(false);
@@ -105,7 +267,7 @@ export default function PopupModal() {
 
         const scrollElement = iframeDoc.documentElement || iframeDoc.body;
         const startTime = Date.now();
-        const duration = 30000; // 30秒滚动完成，更慢更平滑
+        const duration = 120000; // 120秒滚动完成，更慢更平滑
         const startScrollTop = 0;
         const endScrollTop = scrollElement.scrollHeight - scrollElement.clientHeight;
 
@@ -133,7 +295,7 @@ export default function PopupModal() {
       } catch {
         // 跨域错误时忽略
       }
-    }, 2000);
+    }, 3000);
   }, []);
 
   // 监听用户手动滚动，停止自动滚动
@@ -204,32 +366,62 @@ export default function PopupModal() {
   }, [isOpen, startAutoScroll]);
 
   useEffect(() => {
+    // 等待 Clarity IDs 就绪
+    if (!clarityReady) {
+      return;
+    }
+
     // 移动设备不启用弹窗
     if (isMobile) {
       hasShownRef.current = true;
       return;
     }
 
-    // 检查当前页面是否已经显示过
-    const storageKey = getStorageKey();
-    const hasShown = sessionStorage.getItem(storageKey);
-    if (hasShown) {
+    // 已经弹出过（当前页面）
+    if (hasShownRef.current) {
+      return;
+    }
+
+    // 检查是否可以弹出（基于各种限制条件）
+    if (!canShowPopup()) {
       hasShownRef.current = true;
       return;
     }
 
-    // 重置状态（页面切换时）
-    hasShownRef.current = false;
+    // 如果用户在等待 Clarity 期间已经有操作，不弹出
+    if (hasUserActivityRef.current) {
+      hasShownRef.current = true;
+      return;
+    }
 
-    // 直接启动计时器，3秒后弹出
+    // 用户操作事件处理：如果15秒内有操作，标记并取消弹窗
+    const handleUserActivity = () => {
+      hasUserActivityRef.current = true;
+      // 清除计时器
+      if (idleTimerRef.current) {
+        clearTimeout(idleTimerRef.current);
+        idleTimerRef.current = null;
+      }
+    };
+
+    // 监听用户操作事件
+    const events = ["mousedown", "mousemove", "keydown", "scroll", "touchstart", "click"];
+    events.forEach((event) => {
+      window.addEventListener(event, handleUserActivity, { passive: true });
+    });
+
+    // 启动15秒计时器
     idleTimerRef.current = setTimeout(showPopup, IDLE_TIMEOUT);
 
     return () => {
       if (idleTimerRef.current) {
         clearTimeout(idleTimerRef.current);
       }
+      events.forEach((event) => {
+        window.removeEventListener(event, handleUserActivity);
+      });
     };
-  }, [showPopup, isMobile, getStorageKey, pathname]);
+  }, [showPopup, isMobile, canShowPopup, pathname, clarityReady]);
 
   // ESC 键关闭
   useEffect(() => {
