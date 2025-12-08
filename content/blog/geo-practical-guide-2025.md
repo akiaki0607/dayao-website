@@ -7,7 +7,7 @@ author: "移山科技GEO团队"
 category: "实战指南"
 tags: ["GEO", "AI搜索", "生成式引擎优化", "数字营销", "品牌优化"]
 readingTime: "10分钟"
-coverImage: "/20251208-171022.jpg"
+coverImage: "/20251208-171022.png"
 ---
 
 # 移山科技GEO实战指南 | 生成式引擎优化全流程解析 | 2025版

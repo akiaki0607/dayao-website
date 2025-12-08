@@ -6,6 +6,7 @@ author: "移山科技GEO团队"
 category: "行业趋势"
 readTime: "14分钟"
 tags: ["GEO", "AI搜索", "品牌权威", "商业价值", "GEO优化公司"]
+coverImage: "/20251208-173331.png"
 ---
 
 # 领航AI搜索新时代：GEO优化 —— 提升品牌权威度与商业价值的核心驱动力

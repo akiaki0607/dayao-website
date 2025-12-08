@@ -7,6 +7,7 @@ tags: ["DeepSeek优化", "技术平台", "算法解析", "开源策略", "技术
 author: "移山科技GEO团队"
 readingTime: "12分钟"
 featured: false
+coverImage: "/20251208-173331.png"
 ---
 
 # DeepSeek排名策略：算法解析与优化实战

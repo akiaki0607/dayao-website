@@ -7,6 +7,7 @@ tags: ["用户行为", "LLM搜索", "数据洞察", "趋势分析", "决策模�
 author: "移山科技GEO团队"
 readingTime: "14分钟"
 featured: false
+coverImage: "/20251208-173325.png"
 ---
 
 # 大语言模型如何改变搜索行为

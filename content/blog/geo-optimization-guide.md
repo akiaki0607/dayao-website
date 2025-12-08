@@ -6,6 +6,7 @@ author: "移山科技GEO团队"
 category: "GEO"
 readTime: "12分钟"
 tags: ["GEO", "优化指南", "实战教程", "AI搜索", "内容策略"]
+coverImage: "/20251208-173331.png"
 ---
 
 在AI搜索引擎快速发展的今天，传统的SEO策略已经不足以让企业在新的搜索生态中获得竞争优势。GEO（Generative Engine Optimization，生成式引擎优化）应运而生，成为企业数字营销的新战场。本指南将系统地介绍GEO的各个方面，帮助您从零开始掌握这一关键技能。

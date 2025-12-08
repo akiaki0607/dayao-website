@@ -7,6 +7,7 @@ tags: ["豆包优化", "字节AI", "平台策略", "实战案例", "流量增长
 author: "移山科技GEO团队"
 readingTime: "14分钟"
 featured: true
+coverImage: "/20251208-173331.png"
 ---
 
 # 豆包AI优化实战：提升品牌可见度300%

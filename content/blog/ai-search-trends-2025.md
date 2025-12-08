@@ -6,6 +6,7 @@ author: "移山科技GEO团队"
 category: "行业趋势"
 readTime: "8分钟"
 tags: ["AI搜索", "市场趋势", "ChatGPT", "Perplexity", "GEO"]
+coverImage: "/20251208-173331.png"
 ---
 
 随着ChatGPT、Perplexity、Google Gemini等生成式AI搜索引擎的快速崛起，2025年标志着搜索引擎行业的一个重要转折点。本报告基于最新的市场数据和用户行为研究，全面分析AI搜索的发展趋势及其对企业营销策略的深远影响。

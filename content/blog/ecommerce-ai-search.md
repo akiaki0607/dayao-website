@@ -7,6 +7,7 @@ tags: ["电商案例", "流量增长", "GMV提升", "美妆行业", "转化优�
 author: "移山科技GEO团队"
 readingTime: "14分钟"
 featured: false
+coverImage: "/20251208-173325.png"
 ---
 
 # 电商品牌AI搜索流量增长实战案例

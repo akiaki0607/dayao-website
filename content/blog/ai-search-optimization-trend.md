@@ -7,6 +7,7 @@ tags: ["AI搜索优化", "GEO营销", "趋势分析", "品牌建设", "智能时
 author: "移山科技GEO团队"
 readingTime: "18分钟"
 featured: false
+coverImage: "/20251208-173325.png"
 ---
 
 # AI搜索优化的必然趋势：GEO营销如何助力品牌在智能时代抢占先机

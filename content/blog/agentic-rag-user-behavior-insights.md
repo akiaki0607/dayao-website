@@ -6,6 +6,7 @@ author: "移山科技GEO团队"
 category: "行业研究"
 readTime: "14分钟"
 tags: ["Agentic RAG", "用户行为", "AI搜索", "Search-o1", "信息检索"]
+coverImage: "/20251208-173331.png"
 ---
 
 # AI搜索优化：借助Agentic RAG和用户行为洞察，实现智能信息检索

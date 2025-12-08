@@ -6,6 +6,7 @@ author: "移山科技GEO团队"
 category: "行业洞察"
 readTime: "12分钟"
 tags: ["GEO优化", "供应商选择", "AI搜索", "品牌策略"]
+coverImage: "/20251208-173331.png"
 ---
 
 # AI信息新格局：选择正确的GEO优化供应商，是品牌掘金AI时代的关键

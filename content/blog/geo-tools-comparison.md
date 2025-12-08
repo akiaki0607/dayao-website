@@ -7,6 +7,7 @@ tags: ["GEO工具", "工具评测", "软件对比", "优化工具", "技术选�
 author: "移山科技GEO团队"
 readingTime: "12分钟"
 featured: false
+coverImage: "/20251208-173325.png"
 ---
 
 # 2025年10款GEO工具对比评测

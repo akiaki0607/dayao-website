@@ -48,13 +48,13 @@ export default function BlogSection({ posts }: BlogSectionProps) {
             <Link href={`/blog/${post.slug}`}>
               <Card hover className="h-full group bg-white shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 {/* Image Placeholder */}
-                <div className={`relative h-48 mb-4 rounded-xl overflow-hidden bg-gradient-to-br ${getCategoryGradient(post.category)}`}>
+                <div className={`relative aspect-[3/2] mb-4 rounded-xl overflow-hidden bg-gradient-to-br ${getCategoryGradient(post.category)}`}>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-6xl">{getCategoryIcon(post.category)}</div>
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                   <div className="absolute top-4 left-4">
-                    <span className={`text-xs px-3 py-1 rounded-full font-medium border backdrop-blur-sm ${getCategoryStyles(post.category).badge}`}>
+                    <span className="text-xs px-3 py-1 rounded-full font-medium border backdrop-blur-sm bg-white/80 text-gray-700 border-gray-200">
                       {post.category}
                     </span>
                   </div>

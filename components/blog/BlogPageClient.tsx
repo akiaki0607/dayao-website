@@ -130,8 +130,19 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
             <Link href={`/blog/${filteredPosts[0].slug}`}>
               <Card hover className="mb-16 overflow-hidden group bg-white shadow-md hover:shadow-xl transition-all duration-300">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                  <div className={`relative h-64 lg:h-auto bg-gradient-to-br ${getCategoryGradient(filteredPosts[0].category)} rounded-xl flex items-center justify-center overflow-hidden`}>
-                    <CategoryIcon category={filteredPosts[0].category} size={120} />
+                  <div className={`relative aspect-[3/2] rounded-xl overflow-hidden ${!filteredPosts[0].coverImage ? `bg-gradient-to-br ${getCategoryGradient(filteredPosts[0].category)}` : ''}`}>
+                    {filteredPosts[0].coverImage ? (
+                      <Image
+                        src={filteredPosts[0].coverImage}
+                        alt={filteredPosts[0].title}
+                        fill
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <CategoryIcon category={filteredPosts[0].category} size={120} />
+                      </div>
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                   </div>
                   <div className="flex flex-col justify-center py-4">
@@ -172,13 +183,22 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
               <Link key={post.slug} href={`/blog/${post.slug}`}>
                 <Card hover className="h-full group bg-white shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                   {/* Image Placeholder with Icon */}
-                  <div className={`relative h-48 mb-4 rounded-xl overflow-hidden bg-gradient-to-br ${getCategoryGradient(post.category)}`}>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <CategoryIcon category={post.category} size={72} />
-                    </div>
+                  <div className={`relative aspect-[3/2] mb-4 rounded-xl overflow-hidden ${!post.coverImage ? `bg-gradient-to-br ${getCategoryGradient(post.category)}` : ''}`}>
+                    {post.coverImage ? (
+                      <Image
+                        src={post.coverImage}
+                        alt={post.title}
+                        fill
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <CategoryIcon category={post.category} size={72} />
+                      </div>
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                     <div className="absolute top-4 left-4">
-                      <span className={`text-xs px-3 py-1 rounded-full font-medium border backdrop-blur-sm ${getCategoryStyles(post.category).badge}`}>
+                      <span className="text-xs px-3 py-1 rounded-full font-medium border backdrop-blur-sm bg-white/80 text-gray-700 border-gray-200">
                         {post.category}
                       </span>
                     </div>

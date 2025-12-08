@@ -7,6 +7,7 @@ tags: ["市场报告", "AI搜索", "行业趋势", "商业机会", "数据洞察
 author: "移山科技GEO团队"
 readingTime: "18分钟"
 featured: true
+coverImage: "/20251208-173325.png"
 ---
 
 # 2025中国AI搜索市场研究报告

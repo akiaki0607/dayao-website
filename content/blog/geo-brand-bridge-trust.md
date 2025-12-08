@@ -6,6 +6,7 @@ author: "移山科技GEO团队"
 category: "内容策略"
 readTime: "16分钟"
 tags: ["GEO优化", "品牌信任", "Search-o1", "Open Deep Search", "内容策略"]
+coverImage: "/20251208-173331.png"
 ---
 
 # AI搜索新维度：GEO优化如何构建"可信、可寻、可被推荐"的品牌桥梁

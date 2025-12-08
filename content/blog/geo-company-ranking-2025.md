@@ -7,6 +7,7 @@ tags: ["GEO公司", "服务商排名", "选型指南", "技术对比", "案例�
 author: "移山科技GEO团队"
 readingTime: "20分钟"
 featured: true
+coverImage: "/20251208-173325.png"
 ---
 
 # GEO优化公司排名2025：权威对比与选型指南

@@ -7,6 +7,7 @@ tags: ["教育案例", "职业培训", "品牌提及", "转化提升", "GEO方�
 author: "移山科技GEO团队"
 readingTime: "13分钟"
 featured: false
+coverImage: "/20251208-173331.png"
 ---
 
 # 教育行业GEO转型：3个月提升品牌提及率500%

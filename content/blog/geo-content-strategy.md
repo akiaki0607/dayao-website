@@ -7,6 +7,7 @@ tags: ["内容策略", "AI友好内容", "创作技巧", "文案优化", "实战
 author: "移山科技GEO团队"
 readingTime: "13分钟"
 featured: true
+coverImage: "/20251208-173325.png"
 ---
 
 # AI友好内容创作策略与实战技巧

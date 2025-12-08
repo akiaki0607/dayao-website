@@ -6,6 +6,7 @@ author: "移山科技GEO团队"
 category: "GEO基础"
 readTime: "12分钟"
 tags: ["GEO", "AI搜索", "服务介绍", "品牌优化", "流量入口"]
+coverImage: "/20251208-173325.png"
 ---
 
 # AI搜索引擎优化（GEO）服务介绍：让AI传播好品牌，抢占流量新入口

@@ -7,6 +7,7 @@ tags: ["AI搜索优化", "答案经济", "GEO优化", "移山科技", "企业赋
 author: "移山科技GEO团队"
 readingTime: "17分钟"
 featured: false
+coverImage: "/20251208-173331.png"
 ---
 
 # AI搜索引擎优化：掘金"答案经济"，移山科技赋能企业赢得AI时代先机

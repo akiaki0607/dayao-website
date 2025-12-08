@@ -7,6 +7,7 @@ tags: ["GEO优化", "AI搜索", "优化指南", "实战教程", "2025趋势"]
 author: "移山科技GEO团队"
 readingTime: "15分钟"
 featured: true
+coverImage: "/20251208-173331.png"
 ---
 
 # GEO优化完整指南（2025版）：从入门到精通

@@ -7,6 +7,7 @@ tags: ["腾讯元宝", "微信生态", "公众号优化", "视频号", "流量�
 author: "移山科技GEO团队"
 readingTime: "11分钟"
 featured: false
+coverImage: "/20251208-173331.png"
 ---
 
 # 腾讯元宝GEO优化全攻略

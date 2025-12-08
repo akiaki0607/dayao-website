@@ -7,6 +7,7 @@ tags: ["GEO指标", "KPI体系", "效果评估", "数据分析", "ROI计算"]
 author: "移山科技GEO团队"
 readingTime: "10分钟"
 featured: false
+coverImage: "/20251208-173325.png"
 ---
 
 # GEO效果评估：关键指标与KPI体系全解析

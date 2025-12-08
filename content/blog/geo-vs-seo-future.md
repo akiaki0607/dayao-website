@@ -7,6 +7,7 @@ tags: ["GEO vs SEO", "未来趋势", "搜索营销", "战略规划", "行业洞�
 author: "移山科技GEO团队"
 readingTime: "15分钟"
 featured: true
+coverImage: "/20251208-173325.png"
 ---
 
 # GEO与SEO的未来：谁将主导搜索营销？

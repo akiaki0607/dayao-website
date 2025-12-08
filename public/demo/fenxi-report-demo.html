@@ -7,8 +7,8 @@
 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>移山科技GEO引擎诊断报告</title>
-        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
-        <script src="https://unpkg.com/lucide@latest"></script>
+        <script src="./assets/chart.umd.js"></script>
+        <script src="./assets/lucide.min.js"></script>
         <style>
         body {
             background-color: #FFFFFF !important;
@@ -1649,11 +1649,9 @@
     </style>
 
         <script>
-        // Chart.js CDN配置
+        // Chart.js 本地配置
         const CHART_JS_CDNS = [
-            'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js',
-            'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.js',
-            'https://unpkg.com/chart.js@4.4.0/dist/chart.umd.js'
+            './assets/chart.umd.js'
         ];
 
         // 移动端优化的Chart.js强制加载函数
@@ -2800,133 +2798,160 @@
 
         // ==================== 统计代码 ====================
 
-        // 1. 百度统计
+        // 判断是否为开发环境（localhost、局域网IP）
+        function isDevEnvironment() {
+            const hostname = window.location.hostname;
+            return hostname === 'localhost' ||
+                   hostname === '127.0.0.1' ||
+                   hostname.startsWith('192.168.') ||
+                   hostname.startsWith('10.') ||
+                   hostname.startsWith('172.') ||
+                   hostname.endsWith('.local');
+        }
+
+        // 初始化空的统计变量（开发环境下作为占位符）
         var _hmt = _hmt || [];
-        (function() {
-            var hm = document.createElement("script");
-            hm.src = "https://hm.baidu.com/hm.js?71a2f74c8e1abbc3cca5bac1483d1cc0";
-            var s = document.getElementsByTagName("script")[0];
-            s.parentNode.insertBefore(hm, s);
-        })();
-
-        // 2. Google Analytics
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-KPC3YVECWS', {
-            'page_title': '移山科技GEO引擎诊断报告 - iframe预览',
-            'page_location': window.location.href
-        });
-
-        // 3. Matomo 统计
         var _paq = window._paq = window._paq || [];
-        _paq.push(['trackPageView']);
-        _paq.push(['enableLinkTracking']);
-        (function() {
-            var u = "//mtm.geokeji.com/";
-            _paq.push(['setTrackerUrl', u + 'matomo.php']);
-            _paq.push(['setSiteId', '1']);
-            var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
-            g.async = true;
-            g.src = u + 'matomo.js';
-            g.onerror = function() { console.warn('Failed to load Matomo'); };
-            s.parentNode.insertBefore(g, s);
-        })();
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){
+            if (!isDevEnvironment()) {
+                dataLayer.push(arguments);
+            }
+        }
 
-        // 4. Microsoft Clarity
-        (function(c, l, a, r, i, t, y) {
-            c[a] = c[a] || function() {
-                (c[a].q = c[a].q || []).push(arguments);
-            };
-            // 确保 q 数组已初始化
-            c[a].q = c[a].q || [];
-            t = l.createElement(r);
-            t.async = 1;
-            t.src = "https://www.clarity.ms/tag/" + i;
-            t.onerror = function() { console.warn('Failed to load Microsoft Clarity'); };
-            y = l.getElementsByTagName(r)[0];
-            y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "ueiu7qpaez");
+        // 仅在生产环境加载统计代码
+        if (!isDevEnvironment()) {
+            // 1. 百度统计
+            (function() {
+                var hm = document.createElement("script");
+                hm.src = "https://hm.baidu.com/hm.js?71a2f74c8e1abbc3cca5bac1483d1cc0";
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(hm, s);
+            })();
 
-        // 追踪 iframe 内的用户行为
-        (function() {
-            // 追踪页面加载
-            gtag('event', 'page_view', {
-                'page_title': '报告样例_iframe加载',
+            // 2. Google Analytics
+            gtag('js', new Date());
+            gtag('config', 'G-KPC3YVECWS', {
+                'page_title': '移山科技GEO引擎诊断报告 - iframe预览',
                 'page_location': window.location.href
             });
-            _hmt.push(['_trackEvent', 'Report Preview', 'iframe_loaded', 'fenxi-report-demo']);
-            _paq.push(['trackEvent', 'Report Preview', 'iframe_loaded', 'fenxi-report-demo']);
 
-            // 追踪滚动深度
-            let scrollDepthTracked = {
-                25: false,
-                50: false,
-                75: false,
-                100: false
-            };
+            // 动态加载 Google Analytics 脚本
+            (function() {
+                var ga = document.createElement("script");
+                ga.async = true;
+                ga.src = "https://www.googletagmanager.com/gtag/js?id=G-KPC3YVECWS";
+                var s = document.getElementsByTagName("script")[0];
+                s.parentNode.insertBefore(ga, s);
+            })();
 
-            window.addEventListener('scroll', function() {
-                const scrollPercent = Math.round((window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
+            // 3. Matomo 统计
+            _paq.push(['trackPageView']);
+            _paq.push(['enableLinkTracking']);
+            (function() {
+                var u = "//mtm.geokeji.com/";
+                _paq.push(['setTrackerUrl', u + 'matomo.php']);
+                _paq.push(['setSiteId', '1']);
+                var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+                g.async = true;
+                g.src = u + 'matomo.js';
+                g.onerror = function() { console.warn('Failed to load Matomo'); };
+                s.parentNode.insertBefore(g, s);
+            })();
 
-                Object.keys(scrollDepthTracked).forEach(depth => {
-                    if (scrollPercent >= parseInt(depth) && !scrollDepthTracked[depth]) {
-                        scrollDepthTracked[depth] = true;
+            // 4. Microsoft Clarity
+            (function(c, l, a, r, i, t, y) {
+                c[a] = c[a] || function() {
+                    (c[a].q = c[a].q || []).push(arguments);
+                };
+                c[a].q = c[a].q || [];
+                t = l.createElement(r);
+                t.async = 1;
+                t.src = "https://www.clarity.ms/tag/" + i;
+                t.onerror = function() { console.warn('Failed to load Microsoft Clarity'); };
+                y = l.getElementsByTagName(r)[0];
+                y.parentNode.insertBefore(t, y);
+            })(window, document, "clarity", "script", "ueiu7qpaez");
 
-                        // Google Analytics
-                        gtag('event', 'scroll_depth', {
-                            'event_category': 'Engagement',
-                            'event_label': depth + '%',
-                            'value': parseInt(depth)
-                        });
-
-                        // 百度统计
-                        _hmt.push(['_trackEvent', 'Scroll', 'depth', depth + '%', parseInt(depth)]);
-
-                        // Matomo
-                        _paq.push(['trackEvent', 'Scroll', 'depth', depth + '%', parseInt(depth)]);
-
-                    }
+            // 追踪 iframe 内的用户行为
+            (function() {
+                // 追踪页面加载
+                gtag('event', 'page_view', {
+                    'page_title': '报告样例_iframe加载',
+                    'page_location': window.location.href
                 });
-            });
+                _hmt.push(['_trackEvent', 'Report Preview', 'iframe_loaded', 'fenxi-report-demo']);
+                _paq.push(['trackEvent', 'Report Preview', 'iframe_loaded', 'fenxi-report-demo']);
 
-            // 追踪停留时长（每30秒上报一次）
-            let timeOnPage = 0;
-            setInterval(function() {
-                timeOnPage += 30;
+                // 追踪滚动深度
+                let scrollDepthTracked = {
+                    25: false,
+                    50: false,
+                    75: false,
+                    100: false
+                };
 
-                gtag('event', 'time_on_page', {
-                    'event_category': 'Engagement',
-                    'event_label': '报告样例停留时长',
-                    'value': timeOnPage
+                window.addEventListener('scroll', function() {
+                    const scrollPercent = Math.round((window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
+
+                    Object.keys(scrollDepthTracked).forEach(depth => {
+                        if (scrollPercent >= parseInt(depth) && !scrollDepthTracked[depth]) {
+                            scrollDepthTracked[depth] = true;
+
+                            // Google Analytics
+                            gtag('event', 'scroll_depth', {
+                                'event_category': 'Engagement',
+                                'event_label': depth + '%',
+                                'value': parseInt(depth)
+                            });
+
+                            // 百度统计
+                            _hmt.push(['_trackEvent', 'Scroll', 'depth', depth + '%', parseInt(depth)]);
+
+                            // Matomo
+                            _paq.push(['trackEvent', 'Scroll', 'depth', depth + '%', parseInt(depth)]);
+
+                        }
+                    });
                 });
 
-                _hmt.push(['_trackEvent', 'Time', 'on_page', '报告样例', timeOnPage]);
-                _paq.push(['trackEvent', 'Time', 'on_page', '报告样例', timeOnPage]);
+                // 追踪停留时长（每30秒上报一次）
+                let timeOnPage = 0;
+                setInterval(function() {
+                    timeOnPage += 30;
 
-            }, 30000);
-
-            // 追踪导航点击
-            document.querySelectorAll('a[href^="#"]').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    const section = this.getAttribute('href');
-
-                    gtag('event', 'navigation_click', {
-                        'event_category': 'Navigation',
-                        'event_label': section
+                    gtag('event', 'time_on_page', {
+                        'event_category': 'Engagement',
+                        'event_label': '报告样例停留时长',
+                        'value': timeOnPage
                     });
 
-                    _hmt.push(['_trackEvent', 'Navigation', 'click', section]);
-                    _paq.push(['trackEvent', 'Navigation', 'click', section]);
+                    _hmt.push(['_trackEvent', 'Time', 'on_page', '报告样例', timeOnPage]);
+                    _paq.push(['trackEvent', 'Time', 'on_page', '报告样例', timeOnPage]);
 
+                }, 30000);
+
+                // 追踪导航点击
+                document.querySelectorAll('a[href^="#"]').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        const section = this.getAttribute('href');
+
+                        gtag('event', 'navigation_click', {
+                            'event_category': 'Navigation',
+                            'event_label': section
+                        });
+
+                        _hmt.push(['_trackEvent', 'Navigation', 'click', section]);
+                        _paq.push(['trackEvent', 'Navigation', 'click', section]);
+
+                    });
                 });
-            });
 
-        })();
+            })();
+        } else {
+            console.log('[Analytics] 开发环境，统计代码已禁用');
+        }
     </script>
-
-    <!-- Google Analytics Script -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KPC3YVECWS"></script>
 
     </body>
 

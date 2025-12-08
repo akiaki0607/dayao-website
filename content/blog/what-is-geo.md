@@ -5,6 +5,7 @@ date: "2025-10-25"
 author: "移山科技GEO团队"
 category: "行业洞察"
 tags: ["GEO", "SEO", "AI搜索"]
+coverImage: "/20251208-173331.png"
 ---
 
 # 什么是GEO？为什么它比SEO更重要

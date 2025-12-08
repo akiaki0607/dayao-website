@@ -11,6 +11,7 @@ export interface BlogPost {
   category: string;
   readTime: string;
   tags: string[];
+  coverImage?: string;
   content?: string;
 }
 
@@ -47,7 +48,7 @@ export function getAllBlogPosts(): BlogPost[] {
         category: data.category || "GEO",
         readTime: data.readingTime || data.readTime || "5分钟",
         tags: data.tags || [],
-        // 不加载content - 用于性能优化
+        coverImage: data.coverImage || "",
       } as BlogPost;
     });
 
@@ -79,6 +80,7 @@ export function getBlogPostBySlug(slug: string): BlogPostFull | null {
       category: data.category || "GEO",
       readTime: data.readingTime || data.readTime || "5分钟",
       tags: data.tags || [],
+      coverImage: data.coverImage || "",
       content,
     } as BlogPostFull;
   } catch (error) {
@@ -161,4 +163,3 @@ export function getRelatedPosts(slug: string, count: number = 3): BlogPost[] {
     .slice(0, count)
     .map((item) => item.post);
 }
-

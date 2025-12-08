@@ -6,6 +6,7 @@ author: "移山科技GEO团队"
 category: "实战技巧"
 readTime: "15分钟"
 tags: ["GEO优化", "答案位", "AI搜索", "内容策略", "Search-o1"]
+coverImage: "/20251208-173331.png"
 ---
 
 # AI搜索新格局：专业的GEO优化公司如何帮助品牌"占领答案位"

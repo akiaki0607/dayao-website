@@ -7,6 +7,7 @@ tags: ["SaaS案例", "B2B营销", "获客优化", "成本降低", "实战拆解"
 author: "移山科技GEO团队"
 readingTime: "16分钟"
 featured: true
+coverImage: "/20251208-173325.png"
 ---
 
 # B2B SaaS如何通过GEO获客成本降低40%

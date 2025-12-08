@@ -7,6 +7,7 @@ tags: ["营销总监", "服务商选型", "GEO指南", "技术评估", "ROI优�
 author: "移山科技GEO团队"
 readingTime: "18分钟"
 featured: true
+coverImage: "/20251208-173325.png"
 ---
 
 # GEO优化公司选型指南：营销总监必看的6个关键维度（2025版）

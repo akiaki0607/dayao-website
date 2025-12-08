@@ -7,6 +7,7 @@ tags: ["常见误区", "避坑指南", "最佳实践", "经验总结", "实战�
 author: "移山科技GEO团队"
 readingTime: "11分钟"
 featured: false
+coverImage: "/20251208-173331.png"
 ---
 
 # GEO优化常见误区TOP10及避坑指南

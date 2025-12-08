@@ -7,6 +7,7 @@ tags: ["GEO优化", "AI搜索", "品牌建设", "移山科技", "行业标杆"]
 author: "移山科技GEO团队"
 readingTime: "16分钟"
 featured: false
+coverImage: "/20251208-173331.png"
 ---
 
 # GEO优化：AI搜索时代品牌制胜的关键，移山科技引领行业标杆

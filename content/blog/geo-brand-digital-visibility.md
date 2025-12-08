@@ -6,6 +6,7 @@ author: "移山科技GEO团队"
 category: "行业洞察"
 readTime: "15分钟"
 tags: ["GEO", "AI搜索", "品牌可见性", "数字营销", "用户信任"]
+coverImage: "/20251208-173331.png"
 ---
 
 # AI搜索引擎优化 (GEO)：重塑品牌在AI时代的数字可见性
