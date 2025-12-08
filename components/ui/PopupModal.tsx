@@ -469,9 +469,9 @@ export default function PopupModal() {
             className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl mx-4 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="grid md:grid-cols-12 h-auto md:h-[600px]">
+            <div className="grid md:grid-cols-12 min-h-[400px] md:h-[600px]">
               {/* 左侧：报告预览 */}
-              <div className="md:col-span-7 bg-gray-100 p-4 md:p-6 relative overflow-hidden flex items-center justify-center">
+              <div className="md:col-span-7 bg-gray-100 p-4 md:p-6 relative overflow-hidden flex items-center justify-center min-h-[300px]">
                 <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200 z-0" />
 
                 {/* Mac 风格窗口 */}
@@ -499,7 +499,7 @@ export default function PopupModal() {
               </div>
 
               {/* 右侧：CTA */}
-              <div className="md:col-span-5 p-6 md:p-8 lg:p-10 flex flex-col justify-center relative bg-white">
+              <div className="md:col-span-5 p-6 md:p-8 lg:p-10 flex flex-col justify-center relative bg-white min-h-[300px]">
                 {/* 关闭按钮 */}
                 <button
                   onClick={closePopup}
