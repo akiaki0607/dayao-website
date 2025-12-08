@@ -32,6 +32,7 @@ export default function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogCollectionSchema) }}
       />
+      <h1 className="sr-only">GEO知识库 - AI搜索优化指南与行业洞察</h1>
       <BlogPageClient allPosts={allPosts} categories={categories} />
     </div>
   );
