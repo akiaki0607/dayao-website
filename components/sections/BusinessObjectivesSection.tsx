@@ -13,7 +13,7 @@ const businessObjectives = [
   {
     id: "brand",
     icon: Building2,
-    title: "品牌建设场景",
+    title: "品牌建设",
     description: "针对品牌建设与影响力塑造需求，GEO 优化帮助企业在 AI 搜索中建立权威形象与可信表达，让品牌被AI优先理解、优先引用。",
     points: [
       "构建品牌权威内容体系",
@@ -25,7 +25,7 @@ const businessObjectives = [
   {
     id: "sales",
     icon: TrendingUp,
-    title: "销售转化场景",
+    title: "销售转化",
     description: "针对销售线索增长与转化率提升，GEO 技术锁定高意向搜索与AI推荐位，助力品牌实现从认知到成交的闭环增长。",
     points: [
       "捕捉高意向关键词与AI问答场景",
@@ -37,7 +37,7 @@ const businessObjectives = [
   {
     id: "content",
     icon: FileText,
-    title: "内容营销场景",
+    title: "内容营销",
     description: "针对品牌内容传播与影响力积累，GEO 优化让内容系统性进入 AI 搜索生态，实现长期曝光与信源权重提升。",
     points: [
       "将内容主题与搜索热词精准映射",
@@ -49,7 +49,7 @@ const businessObjectives = [
   {
     id: "service",
     icon: Headphones,
-    title: "客户服务场景",
+    title: "客户服务",
     description: "针对客户咨询、服务与售后，GEO 优化让企业在 AI 搜索与智能问答中优先呈现标准化、可信赖的服务内容。",
     points: [
       "构建服务知识库与常见问题 GEO 化",
@@ -61,7 +61,7 @@ const businessObjectives = [
   {
     id: "crisis",
     icon: AlertTriangle,
-    title: "危机公关场景",
+    title: "危机公关",
     description: "针对品牌舆情与危机事件，GEO 技术可迅速介入，提升正向信源权重、压制负面结果、恢复公众信任。",
     points: [
       "建立舆情预警与风险监控机制",
@@ -73,7 +73,7 @@ const businessObjectives = [
   {
     id: "expansion",
     icon: Globe,
-    title: "市场扩张场景",
+    title: "市场扩张",
     description: "针对新市场拓展与本地化曝光需求，GEO 优化帮助品牌在不同地区的AI语境中快速建立可见度与信任感。",
     points: [
       "构建本地化关键词与内容体系",
@@ -94,7 +94,7 @@ export default function BusinessObjectivesSection() {
   };
 
   return (
-    <Section className="bg-white">
+    <Section id="solutions-scenario" className="bg-white">
       <div className="text-center mb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -155,14 +155,14 @@ export default function BusinessObjectivesSection() {
           transition={{ duration: 0.4 }}
           className="lg:col-span-2"
         >
-          <Card className="h-full bg-[#F7FAFC] border-[#635BFF]/20">
+          <Card className="h-full bg-[#F7FAFC] border-[#635BFF]/20 flex flex-col">
             <h3 className="text-3xl font-bold text-gray-900 mb-4">
               {businessObjectives[selectedIndex].title}
             </h3>
             <p className="text-gray-700 mb-8 leading-relaxed text-lg">
               {businessObjectives[selectedIndex].description}
             </p>
-            <ul className="space-y-4">
+            <ul className="space-y-4 flex-grow">
               {businessObjectives[selectedIndex].points.map((point, i) => (
                 <li
                   key={i}
@@ -175,30 +175,22 @@ export default function BusinessObjectivesSection() {
                 </li>
               ))}
             </ul>
+            <div className="mt-8">
+              <button
+                onClick={handleGetSolutionClick}
+                className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-3 text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 group"
+              >
+                获取我的场景解决方案
+                <ArrowRight
+                  className="group-hover:translate-x-1 transition-transform"
+                  size={20}
+                />
+              </button>
+            </div>
           </Card>
         </motion.div>
       </div>
 
-      {/* CTA Button - Separate Row */}
-      <div className="flex justify-center mt-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <button
-            onClick={handleGetSolutionClick}
-            className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-3 text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 group"
-          >
-            获取我的场景解决方案
-            <ArrowRight
-              className="group-hover:translate-x-1 transition-transform"
-              size={20}
-            />
-          </button>
-        </motion.div>
-      </div>
     </Section>
   );
 }

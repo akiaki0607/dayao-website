@@ -5,7 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import StickyBar from "@/components/ui/StickyBar";
-import PopupModal from "@/components/ui/PopupModal";
+// import PopupModal from "@/components/ui/PopupModal";
 import Analytics from "@/components/Analytics";
 import BaiduAnalytics from "@/components/BaiduAnalytics";
 import BaiduPushScript from "@/components/BaiduPushScript";
@@ -119,7 +119,7 @@ export default function RootLayout({
         <main className="min-h-screen">{children}</main>
         <Footer />
         <StickyBar />
-        <PopupModal />
+        {/* <PopupModal /> */}
       </body>
     </html>
   );

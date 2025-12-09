@@ -42,7 +42,7 @@ export default function GEOServicePage() {
   });
 
   return (
-    <div className="pt-8">
+    <div className="pt-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

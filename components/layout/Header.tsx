@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import Container from "../ui/Container";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +18,8 @@ const navLinks = [
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,7 +54,52 @@ export default function Header() {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-8">
-              {navLinks.map((link) => (
+              {/* 首页 */}
+              <Link
+                href="/"
+                onClick={() => window.dispatchEvent(new CustomEvent('closeAllModals'))}
+                className="text-[#475569] hover:text-[#0EA5E9] transition-colors relative group"
+              >
+                首页
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0EA5E9] group-hover:w-full transition-all duration-300" />
+              </Link>
+
+              {/* 解决方案 - 下拉菜单 */}
+              <div
+                className="relative group"
+                onMouseEnter={() => setActiveDropdown('solutions')}
+                onMouseLeave={() => setActiveDropdown(null)}
+              >
+                <button className="flex items-center text-[#475569] group-hover:text-[#0EA5E9] font-medium transition-colors focus:outline-none">
+                  解决方案
+                  <ChevronDown size={16} className="ml-1 transition-transform group-hover:rotate-180" />
+                </button>
+
+                {/* Dropdown Menu */}
+                <div className={`absolute left-1/2 -translate-x-1/2 mt-0 w-64 bg-white rounded-xl shadow-xl border border-slate-100 p-2 transform transition-all duration-200 origin-top ${activeDropdown === 'solutions' ? 'opacity-100 scale-100 translate-y-2 visible' : 'opacity-0 scale-95 translate-y-4 invisible'}`}>
+                  <Link href="/#solutions-industry" className="block px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors">
+                    <div className="font-semibold text-slate-900">行业解决方案</div>
+                    <div className="text-xs text-slate-500 mt-1">覆盖全行业的 GEO 策略</div>
+                  </Link>
+                  <Link href="/#solutions-scenario" className="block px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors">
+                    <div className="font-semibold text-slate-900">典型业务场景</div>
+                    <div className="text-xs text-slate-500 mt-1">品牌建设、销售转化等场景</div>
+                  </Link>
+                </div>
+              </div>
+
+              {/* 成功案例 */}
+              <Link
+                href="/#cases"
+                onClick={() => window.dispatchEvent(new CustomEvent('closeAllModals'))}
+                className="text-[#475569] hover:text-[#0EA5E9] transition-colors relative group"
+              >
+                成功案例
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0EA5E9] group-hover:w-full transition-all duration-300" />
+              </Link>
+
+              {/* 其他导航项 */}
+              {navLinks.slice(1).map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -89,13 +136,68 @@ export default function Header() {
             className="lg:hidden bg-white/95 backdrop-blur-lg border-t border-gray-200"
           >
             <Container>
-              <nav className="flex flex-col py-5 space-y-5">
-                {navLinks.map((link) => (
+              <nav className="flex flex-col py-5 space-y-1">
+                {/* 首页 */}
+                <Link
+                  href="/"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-[#475569] hover:text-[#0EA5E9] transition-colors py-3"
+                >
+                  首页
+                </Link>
+
+                {/* 解决方案 - 移动端子菜单 */}
+                <div>
+                  <button
+                    onClick={() => setMobileSubmenuOpen(mobileSubmenuOpen === 'solutions' ? null : 'solutions')}
+                    className="flex items-center justify-between w-full text-[#475569] hover:text-[#0EA5E9] transition-colors py-3"
+                  >
+                    解决方案
+                    <ChevronDown size={16} className={`transition-transform ${mobileSubmenuOpen === 'solutions' ? 'rotate-180' : ''}`} />
+                  </button>
+                  <AnimatePresence>
+                    {mobileSubmenuOpen === 'solutions' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="pl-4 space-y-1 overflow-hidden"
+                      >
+                        <Link
+                          href="/#solutions-industry"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="block text-[#475569] hover:text-[#0EA5E9] transition-colors py-2 text-sm"
+                        >
+                          行业解决方案
+                        </Link>
+                        <Link
+                          href="/#solutions-scenario"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="block text-[#475569] hover:text-[#0EA5E9] transition-colors py-2 text-sm"
+                        >
+                          典型业务场景
+                        </Link>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* 成功案例 */}
+                <Link
+                  href="/#cases"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-[#475569] hover:text-[#0EA5E9] transition-colors py-3"
+                >
+                  成功案例
+                </Link>
+
+                {/* 其他导航项 */}
+                {navLinks.slice(1).map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-[#475569] hover:text-[#0EA5E9] transition-colors py-2"
+                    className="text-[#475569] hover:text-[#0EA5E9] transition-colors py-3"
                   >
                     {link.name}
                   </Link>
@@ -108,4 +210,3 @@ export default function Header() {
     </header>
   );
 }
-

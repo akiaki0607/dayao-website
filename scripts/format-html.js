@@ -40,7 +40,7 @@ function formatJsonLd(html) {
 
 // 递归格式化目录中的所有 HTML 文件
 // 注意：只格式化 /demo/ 目录下的静态文件，跳过 Next.js 生成的页面
-// 因为格式化会破坏 React 的 hydration 标记，导致 React Error #418
+// 因为格式化会破坏 React 的 hydration 标记和 RSC payload，导致客户端导航错误
 function formatHtmlInDirectory(dir, isInsideDemoDir = false) {
   const files = fs.readdirSync(dir);
 

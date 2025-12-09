@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 /**
@@ -10,39 +10,27 @@ import { usePathname } from 'next/navigation';
  */
 export function useScrollToHash() {
   const pathname = usePathname();
+  const timeoutIds = useRef<NodeJS.Timeout[]>([]);
 
   useEffect(() => {
     // 确保只在客户端运行
     if (typeof window === 'undefined') return;
 
-    // 处理初始加载时的 hash
-    const handleInitialHash = () => {
-      const hash = window.location.hash;
-      if (hash) {
-        const id = hash.replace('#', '');
-        scrollToElement(id);
-      }
-    };
-
-    // 处理 hash 变化
-    const handleHashChange = () => {
-      const hash = window.location.hash;
-      if (hash) {
-        const id = hash.replace('#', '');
-        scrollToElement(id);
-      }
-    };
+    // 清理之前的定时器
+    timeoutIds.current.forEach(id => clearTimeout(id));
+    timeoutIds.current = [];
 
     // 滚动到指定元素
     const scrollToElement = (id: string) => {
       // 多次尝试确保 DOM 已加载和动画完成
-      const attempts = [0, 100, 300, 600, 1000];
+      // 增加更长的延迟以应对复杂组件的渲染
+      const attempts = [0, 50, 150, 300, 500, 800, 1200, 1800];
 
       // 用于跟踪是否已成功滚动
       let scrolled = false;
 
       attempts.forEach((delay) => {
-        setTimeout(() => {
+        const timeoutId = setTimeout(() => {
           // 如果已经成功滚动过，跳过后续尝试
           if (scrolled) return;
 
@@ -57,24 +45,38 @@ export function useScrollToHash() {
               behavior: delay === 0 ? 'auto' : 'smooth'
             });
 
-            // 标记为已滚动
-            if (delay > 0) {
+            // 标记为已滚动（只在元素真正可见时）
+            if (delay > 0 && elementRect.height > 0) {
               scrolled = true;
             }
           }
         }, delay);
+        timeoutIds.current.push(timeoutId);
       });
     };
 
-    // 页面加载后延迟处理 hash（确保所有组件都已挂载）
-    const timeoutId = setTimeout(handleInitialHash, 100);
+    // 处理 hash
+    const handleHash = () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const id = hash.replace('#', '');
+        scrollToElement(id);
+      }
+    };
+
+    // 页面加载/路由变化后处理 hash
+    // 使用 requestAnimationFrame 确保在渲染后执行
+    requestAnimationFrame(() => {
+      handleHash();
+    });
 
     // 监听 hash 变化
-    window.addEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', handleHash);
 
     return () => {
-      clearTimeout(timeoutId);
-      window.removeEventListener('hashchange', handleHashChange);
+      timeoutIds.current.forEach(id => clearTimeout(id));
+      timeoutIds.current = [];
+      window.removeEventListener('hashchange', handleHash);
     };
   }, [pathname]);
 }

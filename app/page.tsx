@@ -48,8 +48,8 @@ export default function HomePage() {
       <HeroSection />
       {/* <CasesShowcaseSection /> */}
       <GeoUnderstandingSection />
-      <BusinessObjectivesSection />
       <IndustrySelectionsSection />
+      <BusinessObjectivesSection />
       <SuccessCasesGallerySection />
       <TestimonialsSection />
       <CTASection />

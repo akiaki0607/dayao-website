@@ -107,7 +107,7 @@ export default function IndustrySelectionsSection() {
   };
 
   return (
-    <Section className="bg-[#F7FAFC]">
+    <Section id="solutions-industry" className="bg-[#F7FAFC]">
       <div className="text-center mb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -180,31 +180,24 @@ export default function IndustrySelectionsSection() {
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-8">
+                <button
+                  onClick={handleGetReportClick}
+                  className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-3 text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 group"
+                >
+                  获取行业分析报告
+                  <ArrowRight
+                    className="group-hover:translate-x-1 transition-transform"
+                    size={20}
+                  />
+                </button>
+              </div>
             </div>
           </Card>
         </motion.div>
       )}
 
-      {/* 获取行业分析报告按钮 */}
-      <div className="flex justify-center mt-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <button
-            onClick={handleGetReportClick}
-            className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-3 text-base font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 group"
-          >
-            获取行业分析报告
-            <ArrowRight
-              className="group-hover:translate-x-1 transition-transform"
-              size={20}
-            />
-          </button>
-        </motion.div>
-      </div>
     </Section>
   );
 }
