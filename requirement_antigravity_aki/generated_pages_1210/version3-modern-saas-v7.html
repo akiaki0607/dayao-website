@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 极简问答版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, sans-serif;
+            background: white;
+            color: #111;
+            padding: 60px 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Minimal Logo */
+        .logo {
+            text-align: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: #635BFF;
+            margin-bottom: 80px;
+            letter-spacing: 2px;
+        }
+
+        /* Question-Answer Format */
+        .qa-section {
+            margin-bottom: 80px;
+        }
+
+        .question {
+            font-size: 48px;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 32px;
+            letter-spacing: -1px;
+        }
+
+        .answer {
+            font-size: 20px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .cta {
+            background: #635BFF;
+            color: white;
+            padding: 18px 0;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+            width: 100%;
+        }
+
+        .cta:hover {
+            background: #4B44CC;
+            transform: translateY(-2px);
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: #E5E7EB;
+            margin: 80px 0;
+        }
+
+        /* Stats Row */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .stat-num {
+            font-size: 40px;
+            font-weight: 800;
+            color: #635BFF;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #999;
+        }
+
+        @media (max-width: 600px) {
+            .question {
+                font-size: 32px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="logo">YISHAN</div>
+
+        <div class="qa-section">
+            <div class="question">
+                What if your brand was AI's first recommendation?
+            </div>
+            <div class="answer">
+                Every day, millions of users ask AI for product recommendations. We make sure they hear your name first.
+            </div>
+            <button class="cta">Show Me How</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="qa-section">
+            <div class="question" style="font-size: 36px;">
+                How it works
+            </div>
+            <div class="answer">
+                Our patented GEO engine optimizes your digital footprint across 20+ AI platforms. Within 72 hours,
+                you'll see measurable improvements in how AI describes your brand.
+            </div>
+        </div>
+
+        <div class="stats">
+            <div>
+                <div class="stat-num">3 Days</div>
+                <div class="stat-label">To First Results</div>
+            </div>
+            <div>
+                <div class="stat-num">+340%</div>
+                <div class="stat-label">Avg. Visibility Lift</div>
+            </div>
+            <div>
+                <div class="stat-num">500+</div>
+                <div class="stat-label">Brands Trust Us</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

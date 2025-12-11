@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 立即行动</title>
+    <style>
+        :root {
+            --primary: #0052D9;
+        }
+
+        body {
+            margin: 0;
+            font-family: "PingFang SC", sans-serif;
+            background: #F0F2F5;
+            color: #333;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 22px;
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(180deg, #fff 0%, #F0F2F5 100%);
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 60px;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        p.lead {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .lead-form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #0033A0;
+        }
+
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            padding: 16px 40px;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .sticky-text {
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .sticky-btn {
+            background: var(--primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 800px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sticky-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">YISHAN</div>
+        <a href="#" style="color: #666; text-decoration: none;">登录</a>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <h1>立即开启您的<br>智能营销增长引擎</h1>
+                    <p class="lead">填写右侧表单，获取为您定制的行业解决方案与 14 天免费试用资格。</p>
+                    <ul style="color: #555; line-height: 2; padding-left: 20px;">
+                        <li>免费获取行业洞察报告</li>
+                        <li>1对1 专家咨询服务</li>
+                        <li>全功能平台试用</li>
+                    </ul>
+                </div>
+
+                <div class="lead-form">
+                    <div class="form-title">免费预约咨询</div>
+                    <input type="text" placeholder="您的姓名">
+                    <input type="text" placeholder="公司名称">
+                    <input type="tel" placeholder="联系电话">
+                    <button class="btn-submit">立即提交</button>
+                    <p style="font-size: 12px; color: #999; text-align: center; margin-top: 12px;">我们承诺保护您的隐私安全</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sticky-bar">
+        <div class="sticky-text">限时优惠：现在注册即可享受首月 8 折优惠！</div>
+        <a href="#" class="sticky-btn">领取优惠</a>
+    </div>
+
+</body>
+
+</html>

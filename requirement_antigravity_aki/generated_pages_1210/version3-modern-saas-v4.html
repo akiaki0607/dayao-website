@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 分屏对比版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+        }
+
+        /* Split Screen Layout */
+        .split-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        /* Left Side - Dark */
+        .left-panel {
+            background: #0A2540;
+            color: white;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-bg {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #635BFF 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            filter: blur(80px);
+            opacity: 0.3;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+        }
+
+        .eyebrow {
+            color: #00D4FF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 52px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            font-weight: 800;
+        }
+
+        .desc {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background: #635BFF;
+            color: white;
+            padding: 16px 36px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #4B44CC;
+            transform: translateY(-2px);
+        }
+
+        /* Right Side - Light */
+        .right-panel {
+            background: #F6F9FC;
+            padding: 80px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 500px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-value {
+            font-size: 40px;
+            font-weight: 800;
+            color: #635BFF;
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #697386;
+            font-weight: 500;
+        }
+
+        .large-card {
+            grid-column: 1 / -1;
+            padding: 40px;
+        }
+
+        .large-card .metric-value {
+            font-size: 56px;
+            background: linear-gradient(90deg, #635BFF 0%, #00D4FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 900px) {
+            .split-container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel,
+            .right-panel {
+                padding: 60px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="split-container">
+        <div class="left-panel">
+            <div class="glow-bg"></div>
+            <div class="content">
+                <div class="eyebrow">GEO Platform</div>
+                <h1>Your Brand.<br>AI's First Choice.</h1>
+                <p class="desc">
+                    We engineer your digital presence so AI platforms recommend you first, every time.
+                </p>
+                <button class="btn-primary">See How It Works →</button>
+
+                <div style="margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div style="font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 16px;">TRUSTED BY</div>
+                    <div style="display: flex; gap: 24px; font-size: 16px; font-weight: 600; opacity: 0.6;">
+                        <span>Tencent</span>
+                        <span>Alibaba</span>
+                        <span>ByteDance</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">+340%</div>
+                    <div class="metric-label">Visibility Increase</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">12.5k</div>
+                    <div class="metric-label">New Leads/Month</div>
+                </div>
+                <div class="metric-card large-card">
+                    <div class="metric-value">Top 1</div>
+                    <div class="metric-label" style="font-size: 16px; margin-top: 8px;">Average Ranking Position Across
+                        AI Platforms</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -195,7 +195,7 @@ export default function PhoneMockupWithSideCards() {
               {/* 手机内容 - 点击整个区域打开报告 */}
               <div className="pt-12 px-4 pb-4 h-full overflow-y-auto cursor-pointer" onClick={openModal}>
                 <div className="text-center mb-4">
-                  <h2 className="text-lg font-bold text-gray-900">移山科技 GEO 诊断报告</h2>
+                  <h2 className="text-lg font-bold text-gray-900">大姚广告 GEO 诊断报告</h2>
                 </div>
 
                 {/* 在AI搜索中有曝光吗？卡片 */}
@@ -356,7 +356,7 @@ export default function PhoneMockupWithSideCards() {
               <iframe
                 src={REPORT_URL}
                 className="w-full h-full border-0"
-                title="移山科技 GEO 诊断报告完整版"
+                title="大姚广告 GEO 诊断报告完整版"
               />
 
               {/* 关闭按钮 - 在 iframe 导航栏右侧，与"策略建议"同行居中 */}

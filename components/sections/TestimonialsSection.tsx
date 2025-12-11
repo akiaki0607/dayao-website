@@ -10,21 +10,21 @@ const testimonials = [
     name: "张",
     title: "市场总监 @ 某跨境电商平台",
     industry: "电商",
-    quote: "移山科技的GEO服务非常专业，帮我们在DeepSeek、豆包等AI平台获得大量曝光，AI搜索带来的询盘占比从0%提升到35%，ROI超出预期！",
+    quote: "大姚广告的GEO服务非常专业，帮我们在DeepSeek、豆包等AI平台获得大量曝光，AI搜索带来的询盘占比从0%提升到35%，ROI超出预期！",
     rating: 5,
   },
   {
     name: "李",
     title: "CEO @ 某SaaS企业",
     industry: "企业服务",
-    quote: "移山科技的GEO服务非常专业，帮我们在豆包、Kimi等AI平台获得大量曝光。品牌影响力显著提升，现在AI助手推荐我们时总能看到专业的内容。",
+    quote: "大姚广告的GEO服务非常专业，帮我们在豆包、Kimi等AI平台获得大量曝光。品牌影响力显著提升，现在AI助手推荐我们时总能看到专业的内容。",
     rating: 5,
   },
   {
     name: "王",
     title: "运营负责人 @ 某在线教育平台",
     industry: "教育",
-    quote: "效果立竿见影！通过移山科技的GEO优化，我们在腾讯元宝、Kimi等主流AI平台的搜索结果中始终排名靠前，询盘转化率提升了40%。",
+    quote: "效果立竿见影！通过大姚广告的GEO优化，我们在腾讯元宝、Kimi等主流AI平台的搜索结果中始终排名靠前，询盘转化率提升了40%。",
     rating: 5,
   },
 ];
@@ -44,10 +44,10 @@ export default function TestimonialsSection() {
             <span className="text-sm text-[#635BFF]">用户心声</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            他们都在用移山科技GEO服务
+            他们都在用大姚广告GEO服务
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            来自不同行业的AI用户分享他们使用移山科技GEO服务后的真实体验。
+            来自不同行业的AI用户分享他们使用大姚广告GEO服务后的真实体验。
           </p>
         </motion.div>
       </div>

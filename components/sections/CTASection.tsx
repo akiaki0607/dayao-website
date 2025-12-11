@@ -99,7 +99,7 @@ export default function CTASection() {
             transition={{ duration: 0.6, delay: 0.8 }}
             className="text-sm text-[#64748B] mt-8"
           >
-            已有500+企业选择移山科技 | 平均响应时间 &lt; 2小时
+            已有500+企业选择大姚广告 | 平均响应时间 &lt; 2小时
           </motion.p>
         </motion.div>
       </div>

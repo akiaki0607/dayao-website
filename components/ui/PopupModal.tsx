@@ -556,7 +556,7 @@ export default function PopupModal() {
                       className="text-blue-600 font-bold text-lg hover:underline inline-flex items-center gap-1"
                     >
                       <Phone size={16} />
-                      400-990-9800
+                      18392102285
                     </a>
                   </div>
                 </div>

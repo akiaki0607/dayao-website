@@ -4,7 +4,7 @@ date: "2025-10-12"
 excerpt: "深度解析DeepSeek的推荐算法和排名机制，分享技术内容优化策略、开源社区布局、学术资源优化等实战方法，帮助技术型企业在DeepSeek中建立品牌优势。"
 category: "AI平台"
 tags: ["DeepSeek优化", "技术平台", "算法解析", "开源策略", "技术品牌"]
-author: "移山科技GEO团队"
+author: "大姚广告GEO团队"
 readingTime: "12分钟"
 featured: false
 coverImage: "/20251208-173331.png"
@@ -278,9 +278,9 @@ DeepSeek优化核心：
 
 ---
 
-📞 移山科技提供DeepSeek专项优化服务  
+📞 大姚广告提供DeepSeek专项优化服务  
 📧 邮箱：service@geokeji.com  
 🌐 官网：www.geokeji.com
 
-**关键词：** DeepSeek优化、技术平台、开源策略、GitHub、技术社区、API文档、移山科技、算法解析、技术品牌
+**关键词：** DeepSeek优化、技术平台、开源策略、GitHub、技术社区、API文档、大姚广告、算法解析、技术品牌
 

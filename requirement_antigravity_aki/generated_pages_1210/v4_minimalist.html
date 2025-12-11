@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 极简未来</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #111;
+            background: #fff;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        header {
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero {
+            padding: 120px 0;
+        }
+
+        h1 {
+            font-size: 80px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin: 0 0 40px 0;
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: #666;
+            max-width: 600px;
+            margin-bottom: 60px;
+            font-weight: 400;
+        }
+
+        .cta-link {
+            display: inline-flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #0052D9;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .cta-link:hover {
+            border-bottom-color: #0052D9;
+        }
+
+        .arrow {
+            margin-left: 8px;
+            transition: transform 0.2s;
+        }
+
+        .cta-link:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 120px;
+            border-top: 1px solid #eee;
+            padding-top: 80px;
+        }
+
+        .feature h3 {
+            font-size: 32px;
+            margin: 0 0 20px 0;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .feature p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 48px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">YISHAN.</div>
+            <nav>
+                <a href="#" style="color: #111; text-decoration: none; font-weight: 500;">Menu</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <h1>简化您的<br>数字营销体验。</h1>
+            <p>我们提供最纯粹的增长工具，剔除繁杂，直击核心。</p>
+            <a href="#" class="cta-link">开始使用 <span class="arrow">→</span></a>
+        </section>
+
+        <div class="grid">
+            <div class="feature">
+                <h3>精准。</h3>
+                <p>利用独家算法，我们将您的信息精准投递给最需要的用户，零浪费，高回报。</p>
+            </div>
+            <div class="feature">
+                <h3>智能。</h3>
+                <p>全自动化的投放管理系统，让 AI 为您处理繁琐的数据分析与决策。</p>
+            </div>
+            <div class="feature">
+                <h3>透明。</h3>
+                <p>每一分预算的去向都清晰可见，实时报表让您随时掌握营销动态。</p>
+            </div>
+            <div class="feature">
+                <h3>安全。</h3>
+                <p>银行级的数据加密标准，确保您的商业机密与用户数据绝对安全。</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

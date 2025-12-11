@@ -24,10 +24,10 @@ define('ARTICLES_INDEX_FILE', DATA_DIR . '/articles.json');
 define('SITE_CONFIG_FILE', DATA_DIR . '/site_config.json');
 // 网站配置
 $site_config = [
-    'site_name' => '移山科技内容中心',
-    'site_description' => '移山科技内容中心',
-    'site_keywords' => 'GEO,移山科技',
-    'site_author' => '移山科技内容中心',
+    'site_name' => '大姚广告内容中心',
+    'site_description' => '大姚广告内容中心',
+    'site_keywords' => 'GEO,大姚广告',
+    'site_author' => '大姚广告内容中心',
     'site_url' => 'http://localhost',
     'articles_per_page' => 10,
 
@@ -47,8 +47,8 @@ $site_config = [
     ],
 
     // 首页和版权设置
-    'site_logo_text' => '移山科技',
-    'copyright_text' => '移山科技',
+    'site_logo_text' => '大姚广告',
+    'copyright_text' => '大姚广告',
     'copyright_year' => date('Y')
 ];
 

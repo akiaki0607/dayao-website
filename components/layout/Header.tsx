@@ -45,7 +45,7 @@ export default function Header() {
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-2 group">
               <div className="text-xl sm:text-2xl font-bold text-violet-800 dark:text-violet-300 hover:opacity-90 transition-colors">
-                移山科技
+                大姚广告
               </div>
               <div className="text-xs text-[#64748B] hidden sm:block">
                 GEO专家

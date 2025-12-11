@@ -55,7 +55,7 @@ export default function CaseYishanPage() {
               成功案例
             </Link>
             <ChevronRight size={16} />
-            <span className="text-gray-900 font-medium">移山科技GEO服务案例</span>
+            <span className="text-gray-900 font-medium">大姚广告GEO服务案例</span>
           </motion.div>
 
           <motion.div
@@ -172,10 +172,10 @@ export default function CaseYishanPage() {
             >
               <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
                 <div className="w-1 h-6 bg-gradient-to-b from-sky-600 to-sky-400 rounded"></div>
-                关于移山科技
+                关于大姚广告
               </h3>
               <p className="text-gray-700 leading-relaxed mb-4">
-                移山科技是中国GEO（生成式引擎优化）领域的先行者，核心团队来自一线互联网大厂搜索/增长岗位，拥有15年+营销技术经验。
+                大姚广告是中国GEO（生成式引擎优化）领域的先行者，核心团队来自一线互联网大厂搜索/增长岗位，拥有15年+营销技术经验。
               </p>
               <p className="text-gray-700 leading-relaxed mb-6">
                 公司专注于"答案位运营+跨平台分发"，致力于让品牌在AI搜索中获得稳定、可复制的增长曲线，帮助企业在AI时代抢占先机。

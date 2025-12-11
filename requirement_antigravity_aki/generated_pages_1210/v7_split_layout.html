@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 均衡之道</title>
+    <style>
+        :root {
+            --primary-blue: #0052D9;
+        }
+
+        body {
+            margin: 0;
+            font-family: "PingFang SC", sans-serif;
+            color: #333;
+        }
+
+        .split-section {
+            display: flex;
+            min-height: 80vh;
+        }
+
+        .split-content {
+            flex: 1;
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .split-image {
+            flex: 1;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: #ccc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .split-image.blue {
+            background: linear-gradient(135deg, #0052D9 0%, #0094FF 100%);
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #000;
+        }
+
+        h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--primary-blue);
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            .split-section {
+                flex-direction: column;
+            }
+
+            .split-content {
+                padding: 40px;
+            }
+
+            .split-image {
+                min-height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="split-section">
+        <div class="split-content">
+            <h1>精准营销<br>重塑增长</h1>
+            <p>在这个数据驱动的时代，我们帮助企业精准连接每一位潜在客户，提升营销效率，实现可衡量的业务增长。</p>
+            <a href="#" class="btn">立即咨询</a>
+        </div>
+        <div class="split-image blue">
+            Marketing
+        </div>
+    </section>
+
+    <section class="split-section" style="flex-direction: row-reverse;">
+        <div class="split-content" style="background: #F8FAFF;">
+            <h2>全渠道覆盖</h2>
+            <p>打通微信、QQ、腾讯视频等全系流量场景，无论用户身在何处，都能实现有效触达。</p>
+            <ul class="feature-list">
+                <li>12亿+ 月活跃用户覆盖</li>
+                <li>多场景智能投放</li>
+                <li>跨屏互动体验</li>
+            </ul>
+        </div>
+        <div class="split-image" style="background: #eee;">
+            Channels
+        </div>
+    </section>
+
+</body>
+
+</html>

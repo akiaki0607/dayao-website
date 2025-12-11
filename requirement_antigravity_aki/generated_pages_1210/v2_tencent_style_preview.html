@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - AI搜索优化(GEO)领航者</title>
+    <style>
+        :root {
+            /* 腾讯广告设计风格色板 */
+            --primary-blue: #0052D9;
+            --primary-hover: #0041A8;
+            --primary-light: #E5F0FF;
+            --text-main: #0d0d0d;
+            --text-secondary: #666666;
+            --text-muted: #999999;
+            --bg-body: #FFFFFF;
+            --bg-section: #F8FAFF;
+            --border-color: #E7E7E7;
+            --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 8px 24px rgba(0, 82, 217, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--bg-body);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* 通用组件 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 32px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 82, 217, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--text-secondary);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            background-color: var(--primary-light);
+        }
+
+        /* 导航栏 */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 72px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #0052D9 0%, #0094FF 100%);
+            border-radius: 6px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-item {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .nav-item:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Hero 区域 */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            background: linear-gradient(180deg, var(--bg-section) 0%, #FFFFFF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 背景装饰 */
+        .hero-bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .circle-1 {
+            top: -10%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: #E5F0FF;
+        }
+
+        .circle-2 {
+            bottom: 0;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: #F0F7FF;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid #E7E7E7;
+            margin-bottom: 24px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .trust-badge i {
+            color: var(--primary-blue);
+        }
+
+        .hero-title {
+            font-size: 56px;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .hero-title span {
+            color: var(--primary-blue);
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 540px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* 电脑屏幕模拟 */
+        .computer-mockup {
+            position: relative;
+            width: 100%;
+            perspective: 1000px;
+        }
+
+        .screen-frame {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 82, 217, 0.15);
+            border: 1px solid rgba(0, 82, 217, 0.1);
+            overflow: hidden;
+            position: relative;
+            transform: rotateY(-5deg) rotateX(2deg);
+            transition: transform 0.5s ease;
+        }
+
+        .screen-frame:hover {
+            transform: rotateY(0) rotateX(0);
+        }
+
+        .screen-header {
+            height: 36px;
+            background: #F5F7FA;
+            border-bottom: 1px solid #E7E7E7;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-r {
+            background: #FF5F57;
+        }
+
+        .dot-y {
+            background: #FFBD2E;
+        }
+
+        .dot-g {
+            background: #28C840;
+        }
+
+        .address-bar {
+            flex: 1;
+            height: 24px;
+            background: #fff;
+            border-radius: 4px;
+            border: 1px solid #E7E7E7;
+            margin-left: 12px;
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            align-items: center;
+            padding-left: 8px;
+        }
+
+        .screen-content {
+            padding: 24px;
+            background: #fff;
+            min-height: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* 模拟图表 */
+        .chart-placeholder {
+            height: 180px;
+            background: linear-gradient(180deg, rgba(0, 82, 217, 0.05) 0%, rgba(0, 82, 217, 0) 100%);
+            border-radius: 8px;
+            border: 1px dashed #D0D0D0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .data-card {
+            flex: 1;
+            padding: 16px;
+            background: #F8FAFF;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .data-val {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .data-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* 悬浮卡片 */
+        .float-card {
+            position: absolute;
+            bottom: 40px;
+            left: -20px;
+            background: #fff;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary-blue);
+            z-index: 10;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 客户Logo栏 */
+        .client-strip {
+            padding: 40px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .client-grid {
+            display: flex;
+            justify-content: space-between;
+            opacity: 0.5;
+            filter: grayscale(100%);
+        }
+
+        /* 核心价值区 */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-bg {
+            background: var(--bg-section);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 40px 32px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+
+        .f-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--bg-section);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-bottom: 24px;
+        }
+
+        .f-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .f-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* 业务目标 Grid */
+        .grid-box {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .objective-card {
+            background: #fff;
+            padding: 32px 24px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .objective-card:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+
+        .obj-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .obj-title {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* CTA */
+        .cta-section {
+            background: var(--primary-blue);
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+        }
+
+        .cta-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .cta-btn {
+            background: #fff;
+            color: var(--primary-blue);
+            padding: 16px 48px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .feature-grid,
+            .grid-box {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .computer-mockup {
+                display: none;
+            }
+
+            /* 移动端隐藏复杂模型 */
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                <span>大姚广告</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item">产品服务</a>
+                <a href="#" class="nav-item">解决方案</a>
+                <a href="#" class="nav-item">客户案例</a>
+                <a href="#" class="nav-item">关于我们</a>
+            </nav>
+            <button class="btn btn-primary">免费诊断</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg-circle circle-1"></div>
+        <div class="hero-bg-circle circle-2"></div>
+
+        <div class="container hero-content">
+            <!-- 左侧文案 -->
+            <div>
+                <div class="trust-badge">
+                    <i>★</i> 数十项 GEO 行业专利技术认证
+                </div>
+                <h1 class="hero-title">
+                    AI 搜索时代的<br>
+                    <span>首选品牌答案</span>
+                </h1>
+                <p class="hero-desc">
+                    大姚广告 GEO 引擎，帮助企业在 DeepSeek、豆包、Kimi 等 AI 决策入口建立品牌权威，精准捕获高意向商机。
+                </p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary">获取诊断报告</button>
+                    <button class="btn btn-outline">了解运作原理</button>
+                </div>
+            </div>
+
+            <!-- 右侧视觉 -->
+            <div class="computer-mockup">
+                <div class="screen-frame">
+                    <div class="screen-header">
+                        <div class="dot dot-r"></div>
+                        <div class="dot dot-y"></div>
+                        <div class="dot dot-g"></div>
+                        <div class="address-bar">ai.geokeji.com/report/analysis</div>
+                    </div>
+                    <div class="screen-content">
+                        <div class="data-row">
+                            <div class="data-card">
+                                <div class="data-val" style="color: #00A870;">+350%</div>
+                                <div class="data-label">品牌曝光率</div>
+                            </div>
+                            <div class="data-card">
+                                <div class="data-val">98.5</div>
+                                <div class="data-label">AI 推荐指数</div>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder">
+                            GEO 流量增长趋势图
+                        </div>
+                        <div style="font-size: 12px; color: #999;">
+                            <p>• DeepSeek 关键词覆盖率：Top 1</p>
+                            <p style="margin-top: 4px;">• 豆包品牌关联度：极高</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 悬浮数据卡片 -->
+                <div class="float-card">
+                    <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">转化线索激增</div>
+                    <div style="font-size: 12px; color: #666;">上周新增 1,240 条高意向咨询</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="client-strip">
+        <div class="container">
+            <div class="client-grid">
+                <span>Tencent 腾讯</span>
+                <span>Alibaba 阿里巴巴</span>
+                <span>ByteDance 字节跳动</span>
+                <span>Meituan 美团</span>
+                <span>JD.com 京东</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="section section-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">为什么选择 GEO？</h2>
+                <p class="section-sub">传统 SEO 已成过去，AI 搜索决定未来流量分发</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="f-icon">🚀</div>
+                    <h3 class="f-title">抢占流量红利</h3>
+                    <p class="f-desc">AI 搜索用户量爆发式增长，提前布局 GEO，以极低成本获取高质量的早期流量红利。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="f-icon">🛡️</div>
+                    <h3 class="f-title">建立品牌护城河</h3>
+                    <p class="f-desc">在 AI 模型的训练数据中植入品牌正向信息，防止竞品干扰，构建长期的品牌认知壁垒。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="f-icon">🎯</div>
+                    <h3 class="f-title">精准决策影响</h3>
+                    <p class="f-desc">直接影响用户的购买决策建议，相比传统广告，AI 推荐的转化率提升 5-10 倍。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">全场景业务增长</h2>
+                <p class="section-sub">满足不同阶段企业的营销诉求</p>
+            </div>
+            <div class="grid-box">
+                <div class="objective-card">
+                    <span class="obj-icon">📢</span>
+                    <div class="obj-title">提升品牌知名度</div>
+                </div>
+                <div class="objective-card">
+                    <span class="obj-icon">🔍</span>
+                    <div class="obj-title">优化搜索排名</div>
+                </div>
+                <div class="objective-card">
+                    <span class="obj-icon">💰</span>
+                    <div class="obj-title">降低获客成本</div>
+                </div>
+                <div class="objective-card">
+                    <span class="obj-icon">📈</span>
+                    <div class="obj-title">提高线索转化</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">准备好迎接 AI 搜索时代了吗？</h2>
+            <button class="cta-btn">立即开始免费试用</button>
+        </div>
+    </section>
+
+</body>
+
+</html>

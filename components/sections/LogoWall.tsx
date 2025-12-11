@@ -23,7 +23,7 @@ export default function LogoWall() {
             >
               <img
                 src={logo.image}
-                alt={`${logo.name} - 移山科技GEO优化服务客户`}
+                alt={`${logo.name} - 大姚广告GEO优化服务客户`}
                 className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
               />
             </div>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - GEO | 新野兽派</title>
+    <style>
+        :root {
+            --bg: #FFFDF5;
+            --black: #1a1a1a;
+            --yellow: #FFDE59;
+            --purple: #C084FC;
+            --green: #4ADE80;
+            --blue: #60A5FA;
+            --border: 3px solid var(--black);
+            --shadow: 6px 6px 0px var(--black);
+            --shadow-hover: 2px 2px 0px var(--black);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Courier New", Courier, monospace;
+            background-color: var(--bg);
+            color: var(--black);
+            line-height: 1.5;
+            border: 10px solid var(--black);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            border-bottom: var(--border);
+            padding: 20px 0;
+            background: var(--white);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: var(--black);
+            color: var(--yellow);
+            padding: 5px 10px;
+            transform: rotate(-2deg);
+        }
+
+        .btn-nav {
+            background: var(--purple);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 10px 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .btn-nav:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0;
+            border-bottom: var(--border);
+            background: var(--yellow);
+        }
+
+        h1 {
+            font-size: 60px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--white);
+            border: var(--border);
+            padding: 20px;
+            display: inline-block;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 20px 40px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 8px 8px 0px var(--purple);
+            transition: 0.1s;
+            margin-right: 20px;
+        }
+
+        .btn-primary:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 10px 10px 0px var(--purple);
+        }
+
+        .btn-primary:active {
+            transform: translate(6px, 6px);
+            box-shadow: 2px 2px 0px var(--purple);
+        }
+
+        /* Section */
+        .section {
+            padding: 80px 0;
+            border-bottom: var(--border);
+        }
+
+        h2 {
+            font-size: 40px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            text-decoration: underline;
+            text-decoration-thickness: 4px;
+        }
+
+        /* Cards */
+        .brutal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .brutal-card {
+            background: var(--white);
+            border: var(--border);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: 0.2s;
+        }
+
+        .brutal-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px var(--black);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            border: var(--border);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--blue);
+        }
+
+        .brutal-card:nth-child(2) .card-icon {
+            background: var(--green);
+        }
+
+        .brutal-card:nth-child(3) .card-icon {
+            background: var(--purple);
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: var(--black);
+            color: var(--white);
+            padding: 40px;
+            text-align: center;
+            border: var(--border);
+            /* invisible but keeps sizing */
+        }
+
+        .stat-box:nth-child(2) {
+            background: var(--green);
+            color: var(--black);
+            border: var(--border);
+        }
+
+        .stat-box:nth-child(3) {
+            background: var(--purple);
+            color: var(--black);
+            border: var(--border);
+        }
+
+        .stat-box:nth-child(4) {
+            background: var(--blue);
+            color: var(--black);
+            border: var(--border);
+        }
+
+        .stat-num {
+            font-size: 60px;
+            font-weight: 900;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Marquee */
+        .marquee-container {
+            overflow: hidden;
+            border-bottom: var(--border);
+            background: var(--black);
+            color: var(--white);
+            padding: 15px 0;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-size: 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* CTA */
+        .cta-section {
+            background: var(--purple);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta-box {
+            background: var(--white);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            display: inline-block;
+            padding: 40px;
+            max-width: 600px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                border-width: 5px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            .brutal-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="logo">YISHAN_TECH</div>
+            <button class="btn-nav">GET REPORT</button>
+        </div>
+    </header>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            GEO OPTIMIZATION • DOMINATE AI SEARCH • DEEPSEEK • DOUBAO • KIMI • RANK #1 • GEO OPTIMIZATION • DOMINATE AI
+            SEARCH • DEEPSEEK • DOUBAO • KIMI • RANK #1 •
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Don't Let AI Ignore Your Brand.</h1>
+            <div class="hero-desc">
+                We inject your data into the brain of AI models.
+                Be the answer, not the noise.
+            </div>
+            <div>
+                <button class="btn-primary">START NOW</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>Why GEO?</h2>
+            <div class="brutal-grid">
+                <div class="brutal-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Traffic</h3>
+                    <p>Steal the traffic before your competitors even know what GEO is.</p>
+                </div>
+                <div class="brutal-card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Defense</h3>
+                    <p>Build a wall around your brand keywords in the LLM layer.</p>
+                </div>
+                <div class="brutal-card">
+                    <div class="card-icon">💰</div>
+                    <h3>Money</h3>
+                    <p>High intent leads directly from AI recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>Big Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-num">+350%</div>
+                    <div class="stat-label">Visibility</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">72h</div>
+                    <div class="stat-label">Speed</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">500+</div>
+                    <div class="stat-label">Clients</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">#1</div>
+                    <div class="stat-label">Rank</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Ready to Break the Internet?</h2>
+                <p style="margin: 20px 0; font-size: 18px;">Get your free diagnosis report today.</p>
+                <button class="btn-primary"
+                    style="background: var(--green); color: var(--black); box-shadow: 8px 8px 0px var(--black);">LET'S
+                    GO</button>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

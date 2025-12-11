@@ -9,24 +9,24 @@ import { Target, Users, Award, Heart, Phone, Mail, MapPin, Briefcase, Microscope
 import { generateAboutPageSchema } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "关于移山科技_移山科技公司简介_北京西安GEO服务商 | 移山科技",
+  title: "关于大姚广告_大姚广告公司简介_北京西安GEO服务商 | 大姚广告",
   description:
-    "移山科技官网公司介绍：移山科技是中国领先的GEO优化公司，总部位于北京朝阳区，在西安碑林区设有分支机构。移山科技（隶属移山文化）专注AI搜索引擎优化，为全国企业提供专业的GEO策略服务。了解移山科技团队、办公地点、发展历程。",
+    "大姚广告官网公司介绍：大姚广告是中国领先的GEO优化公司，总部位于北京朝阳区，在西安碑林区设有分支机构。大姚广告（隶属移山文化）专注AI搜索引擎优化，为全国企业提供专业的GEO策略服务。了解大姚广告团队、办公地点、发展历程。",
   keywords: [
-    "移山科技",
-    "移山科技官网",
-    "移山科技公司",
-    "移山科技简介",
-    "北京移山科技",
-    "西安移山科技",
-    "移山科技地址",
-    "移山科技联系方式",
+    "大姚广告",
+    "大姚广告官网",
+    "大姚广告公司",
+    "大姚广告简介",
+    "北京大姚广告",
+    "西安大姚广告",
+    "大姚广告地址",
+    "大姚广告联系方式",
     "移山文化",
     "GEO优化",
     "GEO优化公司",
     "AI搜索优化",
     "GEO优化服务商",
-    "关于移山科技",
+    "关于大姚广告",
     "GEO服务商",
     "AI优化团队",
     "公司简介",
@@ -177,7 +177,7 @@ export default function AboutPage() {
             <div className="bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-gray-100">
               <div className="prose prose-lg max-w-none text-gray-700 space-y-6">
                 <p className="text-lg leading-relaxed text-justify">
-                  移山科技是一家专注于生成引擎优化(GEO)领域的创新型科技企业。我们致力于帮助企业提升在AI搜索引擎中的可见度和排名，
+                  大姚广告是一家专注于生成引擎优化(GEO)领域的创新型科技企业。我们致力于帮助企业提升在AI搜索引擎中的可见度和排名，
                   让您的品牌在AI时代被更多人看见。公司秉承"技术创新、客户至上"的经营理念，
                   为企业客户提供专业、精准、高效的GEO优化解决方案。我们拥有一支经验丰富的专业团队，
                   运用先进的技术手段和科学的服务流程，帮助客户在AI搜索时代抢占先机，实现品牌价值的最大化。
@@ -322,13 +322,13 @@ export default function AboutPage() {
       {/* <Section className="bg-white">
         <Container>
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">移山科技办公地点</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">大姚广告办公地点</h2>
             
             <div className="grid md:grid-cols-2 gap-8">
               <div className="bg-gray-50 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-200">
                 <div className="flex items-center mb-4">
                   <MapPin className="w-6 h-6 text-blue-600 mr-3" />
-                  <h3 className="text-lg font-bold text-gray-900">北京移山科技（总部）</h3>
+                  <h3 className="text-lg font-bold text-gray-900">北京大姚广告（总部）</h3>
                 </div>
                 <div className="space-y-3 text-gray-700">
                   <p>
@@ -338,7 +338,7 @@ export default function AboutPage() {
                     <strong>邮编：</strong>100020
                   </p>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    北京移山科技是移山科技公司的总部所在地，负责公司战略规划、核心业务运营和全国客户服务。北京移山科技团队拥有丰富的GEO优化经验，为华北、华东等地区企业提供专业的AI搜索引擎优化服务。
+                    北京大姚广告是大姚广告公司的总部所在地，负责公司战略规划、核心业务运营和全国客户服务。北京大姚广告团队拥有丰富的GEO优化经验，为华北、华东等地区企业提供专业的AI搜索引擎优化服务。
                   </p>
                 </div>
               </div>
@@ -346,7 +346,7 @@ export default function AboutPage() {
               <div className="bg-gray-50 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-200">
                 <div className="flex items-center mb-4">
                   <MapPin className="w-6 h-6 text-purple-600 mr-3" />
-                  <h3 className="text-lg font-bold text-gray-900">西安移山科技（分支机构）</h3>
+                  <h3 className="text-lg font-bold text-gray-900">西安大姚广告（分支机构）</h3>
                 </div>
                 <div className="space-y-3 text-gray-700">
                   <p>
@@ -356,7 +356,7 @@ export default function AboutPage() {
                     <strong>邮编：</strong>710000
                   </p>
                   <p className="text-sm text-gray-600 leading-relaxed">
-                    西安移山科技是移山科技公司在西部地区的重要布局，负责西北、西南地区的客户服务和市场拓展。西安移山科技团队深入了解区域市场特点，为本地企业提供定制化的GEO优化方案。
+                    西安大姚广告是大姚广告公司在西部地区的重要布局，负责西北、西南地区的客户服务和市场拓展。西安大姚广告团队深入了解区域市场特点，为本地企业提供定制化的GEO优化方案。
                   </p>
                 </div>
               </div>
@@ -372,7 +372,7 @@ export default function AboutPage() {
             <div className="text-center mb-8">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">权威背书</h2>
               <p className="text-base text-gray-600">
-                移山科技发布的GEO技术白皮书，展现我们在AI搜索引擎优化领域的专业实力
+                大姚广告发布的GEO技术白皮书，展现我们在AI搜索引擎优化领域的专业实力
               </p>
             </div>
             <WhitepaperPreview />
@@ -450,7 +450,7 @@ export default function AboutPage() {
       {/* <Section className="bg-white">
         <Container>
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">联系移山科技</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">联系大姚广告</h2>
 
             <div className="bg-gray-50 rounded-2xl p-8 md:p-12 shadow-sm border border-gray-200">
               <div className="grid md:grid-cols-3 gap-6 mb-8">
@@ -458,15 +458,15 @@ export default function AboutPage() {
                   <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full mb-4 shadow-sm">
                     <Phone className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="font-bold text-gray-900 mb-2 text-base">移山科技电话</h3>
-                  <p className="text-gray-700 text-sm">400-990-9800</p>
+                  <h3 className="font-bold text-gray-900 mb-2 text-base">大姚广告电话</h3>
+                  <p className="text-gray-700 text-sm">18392102285</p>
                 </div>
 
                 <div className="text-center">
                   <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-purple-600 to-purple-500 rounded-full mb-4 shadow-sm">
                     <Mail className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="font-bold text-gray-900 mb-2 text-base">移山科技邮箱</h3>
+                  <h3 className="font-bold text-gray-900 mb-2 text-base">大姚广告邮箱</h3>
                   <p className="text-gray-700 text-sm">service@geokeji.com</p>
                 </div>
 
@@ -474,18 +474,18 @@ export default function AboutPage() {
                   <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full mb-4 shadow-sm">
                     <MapPin className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="font-bold text-gray-900 mb-2 text-base">移山科技官网</h3>
+                  <h3 className="font-bold text-gray-900 mb-2 text-base">大姚广告官网</h3>
                   <p className="text-gray-700 text-sm">www.geokeji.com</p>
                 </div>
               </div>
 
               <div className="text-center">
                 <p className="text-gray-700 mb-6 text-sm leading-relaxed">
-                  访问<strong>移山科技官网</strong>，了解更多GEO优化服务详情。北京移山科技和西安移山科技团队随时为您提供专业咨询。
+                  访问<strong>大姚广告官网</strong>，了解更多GEO优化服务详情。北京大姚广告和西安大姚广告团队随时为您提供专业咨询。
                 </p>
                 <Link href="/contact?from=about#contact-form">
                   <Button variant="primary" size="lg">
-                    立即咨询移山科技
+                    立即咨询大姚广告
                   </Button>
                 </Link>
               </div>
@@ -500,13 +500,13 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto">
             <div className="prose prose-gray max-w-none text-xs text-gray-500 leading-relaxed space-y-3">
               <p>
-                <strong>移山科技官网</strong>是移山科技公司的官方网站，提供全面的GEO优化服务信息。移山科技总部位于北京市朝阳区凤凰置地广场A座21层，西安移山科技分支机构位于陕西省西安市碑林区长安国际中心E座22层。
+                <strong>大姚广告官网</strong>是大姚广告公司的官方网站，提供全面的GEO优化服务信息。大姚广告总部位于北京市朝阳区凤凰置地广场A座21层，西安大姚广告分支机构位于陕西省西安市碑林区长安国际中心E座22层。
               </p>
               <p>
-                移山科技（隶属移山文化）是中国领先的AI搜索引擎优化服务商，专注于帮助企业在豆包、DeepSeek、腾讯元宝、Kimi等主流AI平台提升品牌可见度。我们的专业GEO优化团队为全国企业提供从策略制定到效果监控的全流程解决方案。
+                大姚广告（隶属移山文化）是中国领先的AI搜索引擎优化服务商，专注于帮助企业在豆包、DeepSeek、腾讯元宝、Kimi等主流AI平台提升品牌可见度。我们的专业GEO优化团队为全国企业提供从策略制定到效果监控的全流程解决方案。
               </p>
               <p>
-                选择移山科技，就是选择专业的GEO优化服务。联系我们：电话 400-990-9800，邮箱 service@geokeji.com，或访问 www.geokeji.com 了解更多信息。
+                选择大姚广告，就是选择专业的GEO优化服务。联系我们：电话 18392102285，邮箱 service@geokeji.com，或访问 www.geokeji.com 了解更多信息。
               </p>
             </div>
           </div>

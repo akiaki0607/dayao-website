@@ -275,7 +275,7 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
                 <div className="bg-sky-500 p-5 sm:p-6 rounded-2xl flex items-center gap-4 sm:gap-6 shadow-lg shadow-sky-500/20">
                   <Image
                     src="/images/geo-qrcode.png"
-                    alt="移山科技GEO白皮书微信二维码-扫码免费领取"
+                    alt="大姚广告GEO白皮书微信二维码-扫码免费领取"
                     width={110}
                     height={110}
                     className="rounded-lg bg-white p-1 flex-shrink-0"
@@ -299,7 +299,7 @@ export default function BlogPageClient({ allPosts, categories }: BlogPageClientP
                     <div className="mb-4">
                       <BarChart3 size={64} strokeWidth={2} />
                     </div>
-                    <h3 className="text-2xl font-bold text-center mb-2">移山科技</h3>
+                    <h3 className="text-2xl font-bold text-center mb-2">大姚广告</h3>
                     <p className="text-lg text-center">B2B企业数字营销</p>
                     <div className="mt-4 text-4xl font-black">GEO<br/>白皮书</div>
                     <p className="text-xs mt-4 opacity-80">Yishan Technology</p>

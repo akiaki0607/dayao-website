@@ -110,7 +110,7 @@ export default function DiagnosticReportPreview() {
               src="/demo/fenxi-report-demo.html"
               className="w-[250%] h-[250%] origin-top-left border-0"
               style={{ transform: 'scale(0.4)' }}
-              title="移山科技 GEO 诊断报告预览"
+              title="大姚广告 GEO 诊断报告预览"
             />
           </div>
           
@@ -169,7 +169,7 @@ export default function DiagnosticReportPreview() {
               <iframe
                 src="/demo/fenxi-report-demo.html"
                 className="w-full h-full border-0"
-                title="移山科技 GEO 诊断报告完整版"
+                title="大姚广告 GEO 诊断报告完整版"
               />
 
               {/* 覆盖层：关闭按钮和 ESC 提示 */}

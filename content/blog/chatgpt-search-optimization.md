@@ -2,7 +2,7 @@
 title: "ChatGPT搜索优化实战技巧：让AI主动推荐你的品牌"
 date: "2025-10-02"
 excerpt: "深入解析ChatGPT的搜索机制，分享经过验证的优化技巧，帮助企业在ChatGPT中获得更高的品牌曝光和推荐率。"
-author: "移山科技GEO团队"
+author: "大姚广告GEO团队"
 category: "实战技巧"
 readTime: "10分钟"
 tags: ["ChatGPT", "AI优化", "品牌推广", "实战案例", "GEO"]
@@ -136,7 +136,7 @@ ChatGPT需要清晰、一致的品牌信息：
 ## 核心定位（一句话）
 我们是[什么] + 帮助[谁] + 实现[什么结果]
 
-示例："移山科技是专业的GEO服务提供商，帮助企业在AI搜索引擎中获得更高的品牌曝光和推荐率。"
+示例："大姚广告是专业的GEO服务提供商，帮助企业在AI搜索引擎中获得更高的品牌曝光和推荐率。"
 
 ## 主要产品/服务
 1. [产品1]：简短描述 + 核心价值
@@ -267,7 +267,7 @@ ChatGPT重视可验证的事实和数据：
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "移山科技",
+  "name": "大姚广告",
   "alternateName": "Yishan Tech",
   "url": "https://www.geokeji.com",
   "logo": "https://www.geokeji.com/logo.png",
@@ -314,7 +314,7 @@ ChatGPT重视可验证的事实和数据：
   "description": "全面的AI搜索引擎优化解决方案",
   "brand": {
     "@type": "Brand",
-    "name": "移山科技"
+    "name": "大姚广告"
   },
   "offers": {
     "@type": "Offer",
@@ -547,11 +547,11 @@ ChatGPT会参考多个来源的信息：
 ✅ 建立多渠道的信任信号
 ✅ 持续监控和优化
 
-移山科技已经帮助数百家企业成功地在ChatGPT中建立了强大的品牌影响力。如果您需要专业的指导和实施支持，欢迎联系我们的团队。
+大姚广告已经帮助数百家企业成功地在ChatGPT中建立了强大的品牌影响力。如果您需要专业的指导和实施支持，欢迎联系我们的团队。
 
 开始您的ChatGPT优化之旅，让AI主动推荐您的品牌！
 
 ---
 
-*本文基于移山科技团队对ChatGPT进行的数千次测试和实战优化经验。内容会根据ChatGPT的更新持续完善。*
+*本文基于大姚广告团队对ChatGPT进行的数千次测试和实战优化经验。内容会根据ChatGPT的更新持续完善。*
 

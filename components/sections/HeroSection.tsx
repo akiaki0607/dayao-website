@@ -9,7 +9,7 @@ import Container from "../ui/Container";
 import { navigateToContactForm } from "@/lib/utils";
 import { trackCTAClick } from "@/lib/analytics";
 import PhoneMockupWithSideCards from "./hero-variants/PhoneMockupWithSideCards";
-import Hero from "./hero-variants/Hero";
+import HeroV1 from "./hero-variants/HeroV1";
 import TrustBar from "./hero-variants/TrustBar";
 import { clients } from "@/lib/clients";
 
@@ -23,9 +23,9 @@ export default function HeroSection() {
 
   return (
     <>
-      {/* 桌面端：新版 Hero + TrustBar */}
+      {/* 桌面端：新版 Hero V1 (Tencent Style) */}
       <section className="hidden lg:block">
-        <Hero />
+        <HeroV1 />
         <TrustBar />
       </section>
 

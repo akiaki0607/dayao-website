@@ -2,7 +2,7 @@
 
 ## 📋 实施概况
 
-本次实施为移山科技官网添加了完整的百度统计（Baidu Tongji）埋点系统，实现了全面的用户行为追踪。
+本次实施为大姚广告官网添加了完整的百度统计（Baidu Tongji）埋点系统，实现了全面的用户行为追踪。
 
 **实施日期**: 2025-11-06  
 **覆盖范围**: 页面浏览、按钮点击、表单提交、滚动深度  
@@ -108,7 +108,7 @@ trackContactFormSubmit(companyName: string);
 
 **百度统计上报格式**:
 ```javascript
-window._hmt.push(['_trackEvent', 'Contact Form', 'submit', '移山科技', 0]);
+window._hmt.push(['_trackEvent', 'Contact Form', 'submit', '大姚广告', 0]);
 ```
 
 ---
@@ -395,5 +395,5 @@ window.addEventListener('scroll', () => {
 
 **文档版本**: 1.0  
 **最后更新**: 2025-11-06  
-**维护人员**: 移山科技开发团队
+**维护人员**: 大姚广告开发团队
 

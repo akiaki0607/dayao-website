@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - GEO 生成式引擎优化专家 | 大卡片布局版</title>
+    <style>
+        :root {
+            --primary: #635BFF;
+            --accent: #00D4FF;
+            --bg: #FAFBFC;
+            --text-main: #1A1F36;
+            --text-light: #697386;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text-main); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        header { padding: 24px 0; border-bottom: 1px solid #E3E8EF; }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 900; font-size: 24px; color: var(--primary); }
+        .btn-nav { background: var(--primary); color: white; padding: 10px 24px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; }
+
+        .hero { padding: 120px 0 100px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: white; clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        .hero-content { max-width: 700px; }
+        h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 24px; }
+        .hero-desc { font-size: 20px; opacity: 0.95; margin-bottom: 40px; }
+        .btn-white { background: white; color: var(--primary); padding: 16px 40px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; margin-right: 16px; }
+
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        h2 { font-size: 40px; font-weight: 800; margin-bottom: 16px; }
+        
+        /* 大卡片布局 */
+        .big-card-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        .big-card {
+            background: white;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 32px;
+            align-items: center;
+            transition: 0.3s;
+        }
+        .big-card:hover { transform: translateX(10px); box-shadow: 0 15px 50px rgba(99, 91, 255, 0.15); }
+        .big-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        .big-content h3 { font-size: 28px; margin-bottom: 12px; }
+        .big-content p { font-size: 16px; color: var(--text-light); line-height: 1.7; }
+
+        .industry-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .industry-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+        .industry-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .industry-icon { font-size: 40px; margin-bottom: 16px; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+        .stat-num { font-size: 48px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+
+        .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .case-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .case-img { height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .case-content { padding: 24px; }
+
+        .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+        .testimonial-card { background: white; padding: 32px; border-radius: 16px; border-left: 4px solid var(--primary); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+
+        .cta-section { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); padding: 80px 60px; border-radius: 24px; text-align: center; color: white; margin: 60px 0; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            .big-card { grid-template-columns: 1fr; text-align: center; }
+            .industry-grid, .stats-grid, .cases-grid, .testimonials-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-inner">
+                <div class="logo">大姚广告</div>
+                <button class="btn-nav">免费诊断</button>
+            </div>
+        </header>
+        
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>让您的品牌成为 AI 搜索的首选答案</h1>
+                <p class="hero-desc">大姚广告 GEO 引擎，帮助企业在 DeepSeek、豆包、Kimi 等 AI 平台建立品牌权威，精准捕获高意向商机。</p>
+                <button class="btn-white">获取免费诊断报告</button>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2>生成式引擎优化</h2>
+                <p style="font-size: 18px; color: #697386;">AI 搜索时代的新型流量入口</p>
+            </div>
+            <div class="big-card-grid">
+                <div class="big-card">
+                    <div class="big-icon">🚀</div>
+                    <div class="big-content">
+                        <h3>抢占流量红利</h3>
+                        <p>AI 搜索用户量爆发式增长，提前布局获取早期流量红利。现在入局成本最低，未来收益最大。</p>
+                    </div>
+                </div>
+                <div class="big-card">
+                    <div class="big-icon">🛡️</div>
+                    <div class="big-content">
+                        <h3>建立品牌护城河</h3>
+                        <p>在 AI 模型中植入品牌信息，构建长期认知壁垒。让竞品无法轻易超越您的品牌地位。</p>
+                    </div>
+                </div>
+                <div class="big-card">
+                    <div class="big-icon">🎯</div>
+                    <div class="big-content">
+                        <h3>影响购买决策</h3>
+                        <p>AI 推荐的转化率比传统广告提升 5-10 倍。直接影响用户的最终购买决策。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: #F6F9FC;">
+            <div class="section-header">
+                <h2>服务全行业客户</h2>
+            </div>
+            <div class="industry-grid">
+                <div class="industry-card"><div class="industry-icon">🏢</div><div>企业服务</div></div>
+                <div class="industry-card"><div class="industry-icon">🛍️</div><div>电商零售</div></div>
+                <div class="industry-card"><div class="industry-icon">🏥</div><div>医疗健康</div></div>
+                <div class="industry-card"><div class="industry-icon">🎓</div><div>教育培训</div></div>
+                <div class="industry-card"><div class="industry-icon">🏠</div><div>房产家居</div></div>
+                <div class="industry-card"><div class="industry-icon">💰</div><div>金融科技</div></div>
+                <div class="industry-card"><div class="industry-icon">🚗</div><div>汽车出行</div></div>
+                <div class="industry-card"><div class="industry-icon">🎮</div><div>文娱游戏</div></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2>可量化的增长数据</h2>
+            </div>
+            <div class="stats-grid">
+                <div><div class="stat-num">+350%</div><div style="color: #697386;">品牌曝光率提升</div></div>
+                <div><div class="stat-num">3 天</div><div style="color: #697386;">快速见效周期</div></div>
+                <div><div class="stat-num">500+</div><div style="color: #697386;">服务企业客户</div></div>
+                <div><div class="stat-num">Top 1</div><div style="color: #697386;">平均排名位置</div></div>
+            </div>
+        </section>
+
+        <section class="section" style="background: #F6F9FC;">
+            <div class="section-header">
+                <h2>真实的成功故事</h2>
+            </div>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-img"></div>
+                    <div class="case-content">
+                        <h3 style="font-weight: 700; margin-bottom: 8px;">某知名 SaaS 企业</h3>
+                        <p style="color: #697386;">通过 GEO 优化，3 个月内品牌提及率提升 420%</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-img" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <div class="case-content">
+                        <h3 style="font-weight: 700; margin-bottom: 8px;">某电商平台</h3>
+                        <p style="color: #697386;">AI 搜索带来的新客占比达到 35%</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-img" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <div class="case-content">
+                        <h3 style="font-weight: 700; margin-bottom: 8px;">某教育机构</h3>
+                        <p style="color: #697386;">获客成本降低 60%，ROI 提升 8 倍</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2>他们这样说</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p style="margin-bottom: 20px; line-height: 1.7;">"大姚广告的 GEO 服务让我们在 AI 搜索中占据了绝对优势，现在用户问 AI 相关问题，我们的品牌总是第一个被推荐。"</p>
+                    <div style="color: #697386; font-weight: 600;">— 某 SaaS 公司 CMO</div>
+                </div>
+                <div class="testimonial-card">
+                    <p style="margin-bottom: 20px; line-height: 1.7;">"效果超出预期！不到一个月就看到了明显的流量增长，而且这些流量的转化率特别高，都是高意向客户。"</p>
+                    <div style="color: #697386; font-weight: 600;">— 某电商平台运营总监</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-section">
+            <h2 style="font-size: 40px; margin-bottom: 20px;">准备好抢占 AI 搜索先机了吗？</h2>
+            <p style="font-size: 18px; opacity: 0.9; margin-bottom: 32px;">立即获取免费 GEO 诊断报告，了解您的品牌在 AI 搜索中的表现</p>
+            <button class="btn-white">立即开始</button>
+        </div>
+    </div>
+</body>
+</html>

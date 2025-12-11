@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 视觉至上</title>
+    <style>
+        :root {
+            --primary: #0052D9;
+        }
+
+        body {
+            margin: 0;
+            font-family: "PingFang SC", sans-serif;
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            padding: 100px 0;
+            background: #F8FAFF;
+        }
+
+        .main-icon {
+            font-size: 120px;
+            margin-bottom: 40px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        p.lead {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .feature-item {
+            padding: 40px 20px;
+            transition: 0.3s;
+            border-radius: 16px;
+        }
+
+        .feature-item:hover {
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .f-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+            background: #fff;
+            width: 120px;
+            height: 120px;
+            line-height: 120px;
+            border-radius: 50%;
+            box-shadow: 0 8px 24px rgba(0, 82, 217, 0.1);
+            margin: 0 auto 24px;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #888;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 16px 60px;
+            border-radius: 50px;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 82, 217, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <div class="main-icon">🚀</div>
+            <h1>让营销起飞</h1>
+            <p class="lead">简单、智能、高效的投放平台</p>
+            <button class="btn">立即起飞</button>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="grid">
+            <div class="feature-item">
+                <div class="f-icon">🎯</div>
+                <h3>精准定位</h3>
+                <p>直达核心用户群</p>
+            </div>
+            <div class="feature-item">
+                <div class="f-icon">⚡️</div>
+                <h3>快速部署</h3>
+                <p>三分钟完成配置</p>
+            </div>
+            <div class="feature-item">
+                <div class="f-icon">💎</div>
+                <h3>超高回报</h3>
+                <p>ROI 提升 200%</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

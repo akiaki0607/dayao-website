@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 极简聚焦版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #FAFBFC;
+            color: #1A1F36;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Minimal Header */
+        header {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E3E8EF;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 20px;
+            color: #635BFF;
+        }
+
+        .btn-header {
+            background: #635BFF;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Centered Hero */
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #F0F4FF;
+            color: #635BFF;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            font-weight: 800;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #635BFF 0%, #00D4FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            color: #697386;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .cta-primary {
+            background: #635BFF;
+            color: white;
+            padding: 18px 48px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(99, 91, 255, 0.3);
+            transition: 0.2s;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 91, 255, 0.4);
+        }
+
+        /* Social Proof */
+        .social-proof {
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 1px solid #E3E8EF;
+        }
+
+        .proof-label {
+            font-size: 13px;
+            color: #8792A2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            opacity: 0.4;
+            filter: grayscale(100%);
+        }
+
+        /* Value Props - Minimal */
+        .values {
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 32px 24px;
+        }
+
+        .value-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 20px;
+            background: #F0F4FF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .value-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .value-desc {
+            font-size: 15px;
+            color: #697386;
+            line-height: 1.5;
+        }
+
+        /* CTA Footer */
+        .cta-footer {
+            background: linear-gradient(135deg, #635BFF 0%, #00D4FF 100%);
+            padding: 80px 40px;
+            border-radius: 24px;
+            text-align: center;
+            color: white;
+            margin: 60px 0;
+        }
+
+        .cta-footer h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .cta-footer p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .btn-white {
+            background: white;
+            color: #635BFF;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+
+            .values {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">YISHAN</div>
+            <button class="btn-header">Get Started</button>
+        </header>
+
+        <section class="hero">
+            <div class="badge">🚀 Trusted by 500+ brands</div>
+            <h1>
+                Dominate <span class="gradient-text">AI Search</span><br>
+                Before Your Competitors
+            </h1>
+            <p class="hero-desc">
+                The only platform that guarantees your brand appears first when customers ask AI for recommendations.
+            </p>
+            <button class="cta-primary">Claim Your Free Report →</button>
+
+            <div class="social-proof">
+                <div class="proof-label">Powering Growth For</div>
+                <div class="logos">
+                    <span style="font-size: 20px; font-weight: 700;">Tencent</span>
+                    <span style="font-size: 20px; font-weight: 700;">Alibaba</span>
+                    <span style="font-size: 20px; font-weight: 700;">ByteDance</span>
+                    <span style="font-size: 20px; font-weight: 700;">Meituan</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="values">
+            <div class="value-item">
+                <div class="value-icon">⚡️</div>
+                <div class="value-title">3-Day Results</div>
+                <div class="value-desc">See measurable impact in your AI search visibility within 72 hours.</div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🎯</div>
+                <div class="value-title">Precision Targeting</div>
+                <div class="value-desc">Control exactly how AI describes your brand to potential customers.</div>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">📊</div>
+                <div class="value-title">Full Transparency</div>
+                <div class="value-desc">Real-time dashboard tracking every mention across all AI platforms.</div>
+            </div>
+        </div>
+
+        <div class="cta-footer">
+            <h2>Ready to Lead Your Industry?</h2>
+            <p>Join the brands already winning in the AI search era.</p>
+            <button class="btn-white">Start Your Free Trial</button>
+        </div>
+    </div>
+
+</body>
+
+</html>

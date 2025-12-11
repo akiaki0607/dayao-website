@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - GEO 生成式引擎优化专家 | 渐变增强版</title>
+    <style>
+        :root {
+            --primary: #635BFF;
+            --accent: #00D4FF;
+            --text-main: #1A1F36;
+            --text-light: #697386;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(180deg, #F0F4FF 0%, #FFFFFF 50%, #F0F4FF 100%);
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 24px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-nav {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Hero with Full Gradient */
+        .hero {
+            padding: 120px 0 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mesh-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(99, 91, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.3) 0%, transparent 50%);
+            animation: mesh-move 20s ease-in-out infinite;
+        }
+
+        @keyframes mesh-move {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(50px, -50px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 40px;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 16px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 14px 40px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Sections with Alternating Gradients */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-gradient-1 {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F0F4FF 100%);
+        }
+
+        .section-gradient-2 {
+            background: linear-gradient(180deg, #F0F4FF 0%, #E5F0FF 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-light);
+        }
+
+        /* Gradient Cards */
+        .geo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .gradient-card {
+            background: linear-gradient(135deg, rgba(99, 91, 255, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            padding: 40px 32px;
+            border-radius: 16px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .gradient-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .gradient-card:hover::before {
+            opacity: 1;
+        }
+
+        .gradient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(99, 91, 255, 0.15);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Industry with Gradient Pills */
+        .industry-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .industry-pill {
+            background: linear-gradient(135deg, rgba(99, 91, 255, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border: 1px solid rgba(99, 91, 255, 0.2);
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .industry-pill:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-num {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+        }
+
+        /* Cases */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .case-img {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .case-content {
+            padding: 24px;
+        }
+
+        .case-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .case-result {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            border-left: 4px solid transparent;
+            border-image: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%) 1;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .quote {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 80px 60px;
+            border-radius: 24px;
+            text-align: center;
+            color: white;
+            margin: 60px 0;
+        }
+
+        .cta-title {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .geo-grid,
+            .stats-grid,
+            .cases-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="logo">大姚广告</div>
+            <button class="btn-nav">免费诊断</button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="mesh-bg"></div>
+        <div class="container hero-content">
+            <h1>让您的品牌成为 AI 搜索的首选答案</h1>
+            <p class="hero-desc">
+                大姚广告 GEO 引擎，帮助企业在 DeepSeek、豆包、Kimi 等 AI 平台建立品牌权威，精准捕获高意向商机。
+            </p>
+            <button class="btn-white">获取免费诊断报告</button>
+            <button class="btn-outline">了解 GEO 技术</button>
+        </div>
+    </section>
+
+    <!-- GEO Understanding -->
+    <section class="section section-gradient-1">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">什么是 GEO</div>
+                <h2>生成式引擎优化</h2>
+                <p class="section-desc">AI 搜索时代的新型流量入口</p>
+            </div>
+            <div class="geo-grid">
+                <div class="gradient-card">
+                    <div class="card-icon">🚀</div>
+                    <h3 class="card-title">抢占流量红利</h3>
+                    <p class="card-desc">AI 搜索用户量爆发式增长，提前布局获取早期流量红利。</p>
+                </div>
+                <div class="gradient-card">
+                    <div class="card-icon">🛡️</div>
+                    <h3 class="card-title">建立品牌护城河</h3>
+                    <p class="card-desc">在 AI 模型中植入品牌信息，构建长期认知壁垒。</p>
+                </div>
+                <div class="gradient-card">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title">影响购买决策</h3>
+                    <p class="card-desc">AI 推荐的转化率比传统广告提升 5-10 倍。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry -->
+    <section class="section section-gradient-2">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">行业覆盖</div>
+                <h2>服务全行业客户</h2>
+            </div>
+            <div class="industry-flex">
+                <div class="industry-pill">🏢 企业服务</div>
+                <div class="industry-pill">🛍️ 电商零售</div>
+                <div class="industry-pill">🏥 医疗健康</div>
+                <div class="industry-pill">🎓 教育培训</div>
+                <div class="industry-pill">🏠 房产家居</div>
+                <div class="industry-pill">💰 金融科技</div>
+                <div class="industry-pill">🚗 汽车出行</div>
+                <div class="industry-pill">🎮 文娱游戏</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section section-gradient-1">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">业务成果</div>
+                <h2>可量化的增长数据</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-num">+350%</div>
+                    <div class="stat-label">品牌曝光率提升</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">3 天</div>
+                    <div class="stat-label">快速见效周期</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">500+</div>
+                    <div class="stat-label">服务企业客户</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">Top 1</div>
+                    <div class="stat-label">平均排名位置</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases -->
+    <section class="section section-gradient-2">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">客户案例</div>
+                <h2>真实的成功故事</h2>
+            </div>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-img"></div>
+                    <div class="case-content">
+                        <h3 class="case-title">某知名 SaaS 企业</h3>
+                        <p style="color: #697386; margin-bottom: 12px;">通过 GEO 优化，3 个月内品牌提及率提升 420%</p>
+                        <div class="case-result">查看详情 →</div>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-img" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <div class="case-content">
+                        <h3 class="case-title">某电商平台</h3>
+                        <p style="color: #697386; margin-bottom: 12px;">AI 搜索带来的新客占比达到 35%</p>
+                        <div class="case-result">查看详情 →</div>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-img" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <div class="case-content">
+                        <h3 class="case-title">某教育机构</h3>
+                        <p style="color: #697386; margin-bottom: 12px;">获客成本降低 60%，ROI 提升 8 倍</p>
+                        <div class="case-result">查看详情 →</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-gradient-1">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow">客户评价</div>
+                <h2>他们这样说</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="quote">"大姚广告的 GEO 服务让我们在 AI 搜索中占据了绝对优势，现在用户问 AI 相关问题，我们的品牌总是第一个被推荐。"</p>
+                    <div class="author">— 某 SaaS 公司 CMO</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"效果超出预期！不到一个月就看到了明显的流量增长，而且这些流量的转化率特别高，都是高意向客户。"</p>
+                    <div class="author">— 某电商平台运营总监</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-section">
+                <h2 class="cta-title">准备好抢占 AI 搜索先机了吗？</h2>
+                <p style="font-size: 18px; opacity: 0.9; margin-bottom: 32px;">立即获取免费 GEO 诊断报告，了解您的品牌在 AI 搜索中的表现</p>
+                <button class="btn-white">立即开始</button>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

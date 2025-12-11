@@ -150,7 +150,7 @@ export default function CasesListContent() {
               他们的成功,您也可以复制
             </h1>
             <p className="text-xl text-gray-600 mb-8">
-              来自不同行业的企业,都在移山科技的帮助下
+              来自不同行业的企业,都在大姚广告的帮助下
               <br />
               在AI搜索时代实现了显著增长
             </p>

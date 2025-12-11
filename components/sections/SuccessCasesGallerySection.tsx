@@ -10,7 +10,7 @@ import Link from "next/link";
 const cases = [
   {
     industry: "科技行业",
-    company: "移山科技",
+    company: "大姚广告",
     description: "一家具备技术背景的创新公司，通过关键词矩阵 + 专属AI知识库 + 结构化内容优化，在不到两周时间内实现显著提升。",
     metrics: [
       { value: "+62%", label: "品牌可见率提升" },

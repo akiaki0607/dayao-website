@@ -157,7 +157,7 @@ class ArticleManager {
             h($seoData['description']),
             h($seoData['keywords']),
             $navMenuHTML,
-            h($siteConfig['site_logo_text'] ?? '移山科技'),
+            h($siteConfig['site_logo_text'] ?? '大姚广告'),
             self::generateCopyrightText($siteConfig)
         ], $template);
 
@@ -236,7 +236,7 @@ class ArticleManager {
             h($seoData['title']),
             h($seoData['description']),
             h($seoData['keywords']),
-            h($siteConfig['site_logo_text'] ?? '移山科技'),
+            h($siteConfig['site_logo_text'] ?? '大姚广告'),
             self::generateCopyrightText($siteConfig)
         ], $template);
 
@@ -328,7 +328,7 @@ class ArticleManager {
      * 生成版权信息文本
      */
     private static function generateCopyrightText($siteConfig) {
-        $copyrightText = $siteConfig['copyright_text'] ?? '移山科技';
+        $copyrightText = $siteConfig['copyright_text'] ?? '大姚广告';
         $copyrightYear = $siteConfig['copyright_year'] ?? date('Y');
 
         return "&copy; {$copyrightYear} {$copyrightText}. All rights reserved.";

@@ -121,7 +121,7 @@ export default function ContactPageClient() {
         companyName: data.company,
         phone: data.phone,
         demand: data.message || "",
-        source: "移山科技官网",  // 固定来源
+        source: "大姚广告官网",  // 固定来源
 
         // 新增:SEM 追踪字段
         keyword: semParams?.keyword,
@@ -236,7 +236,7 @@ export default function ContactPageClient() {
                           <div className="bg-white p-2 sm:p-3 rounded-lg sm:rounded-xl shadow-xl">
                             <img
                               src="/sales-wechat-qrcode.11-26.png"
-                              alt="移山科技企业微信二维码-咨询GEO优化方案"
+                              alt="大姚广告企业微信二维码-咨询GEO优化方案"
                               className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28"
                             />
                           </div>
@@ -421,7 +421,7 @@ export default function ContactPageClient() {
                         <h3 className="text-gray-900 font-semibold mb-1">
                           咨询热线
                         </h3>
-                        <p className="text-gray-600">400-990-9800</p>
+                        <p className="text-gray-600">18392102285</p>
                         <p className="text-gray-500 text-sm">
                           工作日 9:00-18:00
                         </p>

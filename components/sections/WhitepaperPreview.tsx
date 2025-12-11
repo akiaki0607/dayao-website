@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import React from "react";
 import { navigateToContactForm } from "@/lib/utils";
 
-// 移山科技 Logo 组件
+// 大姚广告 Logo 组件
 const YishanLogo: React.FC = () => (
   <div className="w-8 h-8 flex items-center justify-center">
     <svg
@@ -53,7 +53,7 @@ const BookCover: React.FC<BookCoverProps> = ({ size = "default" }) => {
           {/* 顶部 Logo 和品牌名 */}
           <div className="flex items-center gap-1.5">
             <YishanLogo />
-            <span className="font-bold text-sm sm:text-base tracking-wider">移山科技</span>
+            <span className="font-bold text-sm sm:text-base tracking-wider">大姚广告</span>
           </div>
 
           {/* 中间主标题区域 */}
@@ -128,11 +128,11 @@ export default function WhitepaperPreview() {
           
           {/* 右侧：紧凑信息 */}
           <div className="flex-1 space-y-1.5 text-left">
-            {/* 第1行：移山科技出品 + 标题 */}
+            {/* 第1行：大姚广告出品 + 标题 */}
             <div className="flex items-center gap-2 flex-wrap">
               <div className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 rounded-full px-2.5 py-0.5">
                 <YishanLogo />
-                <span className="text-xs text-blue-700 font-semibold">移山科技出品</span>
+                <span className="text-xs text-blue-700 font-semibold">大姚广告出品</span>
               </div>
               <h3 className="text-sm font-bold text-gray-900 leading-tight">
                 2025 GEO 生成引擎优化技术白皮书
@@ -142,7 +142,7 @@ export default function WhitepaperPreview() {
             {/* 第2行：发布单位 + 发行主体 */}
             <div className="text-xs text-gray-700 flex flex-wrap items-center gap-1">
               <span className="text-gray-600">发行主体：</span>
-              <span className="font-semibold text-blue-600">移山科技 | GEO 策略研究中心</span>
+              <span className="font-semibold text-blue-600">大姚广告 | GEO 策略研究中心</span>
             </div>
             
             {/* 第3行：客户获取提示 */}
@@ -189,7 +189,7 @@ export function WhitepaperSimplified() {
         <div className="flex flex-col sm:flex-row items-center sm:items-center justify-between gap-2 sm:gap-3">
           {/* 左侧：主标题 */}
           <h3 className="text-sm sm:text-base font-semibold text-gray-900 text-center sm:text-left">
-            移山科技发布 <span className="text-blue-600">2025 GEO 生成引擎优化技术白皮书</span>
+            大姚广告发布 <span className="text-blue-600">2025 GEO 生成引擎优化技术白皮书</span>
           </h3>
           
           {/* 右侧：发布单位 */}

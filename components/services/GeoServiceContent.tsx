@@ -394,7 +394,7 @@ export default function GeoServiceContent() {
             <div className="bg-gradient-to-br from-[#F0F9FF] to-[#E0F2FE] rounded-2xl shadow-lg border border-[#E0F2FE]">
               <img
                 src="/service_process.png"
-                alt="移山科技GEO服务流程"
+                alt="大姚广告GEO服务流程"
                 className="w-full h-auto rounded-xl shadow-md"
               />
             </div>
@@ -410,7 +410,7 @@ export default function GeoServiceContent() {
               我们的核心优势
             </h2>
             <p className="text-xl text-gray-600">
-              为什么选择移山科技
+              为什么选择大姚广告
             </p>
           </div>
 

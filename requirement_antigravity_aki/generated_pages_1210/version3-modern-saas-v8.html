@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 视频背景版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+        }
+
+        /* Full-Screen Hero with Overlay */
+        .hero-fullscreen {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            overflow: hidden;
+        }
+
+        /* Animated Gradient Mesh */
+        .mesh-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(99, 91, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.3) 0%, transparent 50%);
+            animation: mesh-move 20s ease-in-out infinite;
+        }
+
+        @keyframes mesh-move {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(50px, -50px);
+            }
+        }
+
+        /* Content Overlay */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            padding: 40px;
+        }
+
+        .super-title {
+            font-size: 80px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .sub-title {
+            font-size: 24px;
+            opacity: 0.9;
+            margin-bottom: 48px;
+            font-weight: 300;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-white {
+            background: white;
+            color: #1E3A8A;
+            padding: 18px 48px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-white:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 16px 48px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Floating Stats */
+        .floating-stats {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 24px 48px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .super-title {
+                font-size: 48px;
+            }
+
+            .cta-row {
+                flex-direction: column;
+            }
+
+            .floating-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero-fullscreen">
+        <div class="mesh-bg"></div>
+
+        <div class="hero-content">
+            <h1 class="super-title">
+                Own AI Search
+            </h1>
+            <p class="sub-title">
+                The definitive platform for brands that refuse to be invisible in the AI era.
+            </p>
+            <div class="cta-row">
+                <button class="btn-white">Start Free Trial</button>
+                <button class="btn-outline">Watch Demo</button>
+            </div>
+        </div>
+
+        <div class="floating-stats">
+            <div class="stat">
+                <div class="stat-value">500+</div>
+                <div class="stat-label">Enterprise Clients</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">+340%</div>
+                <div class="stat-label">Avg. Growth</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">20+</div>
+                <div class="stat-label">AI Platforms</div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

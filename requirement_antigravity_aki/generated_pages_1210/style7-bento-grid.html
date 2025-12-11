@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - GEO | Bento Grid</title>
+    <style>
+        :root {
+            --bg-body: #161618;
+            --bg-card: #1C1C1E;
+            --bg-card-hover: #2C2C2E;
+            --text-main: #FFFFFF;
+            --text-secondary: #86868B;
+            --accent: #2997FF;
+            --border: #38383A;
+            --radius: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0 40px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Bento Grid Layout */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(180px, auto);
+            gap: 20px;
+        }
+
+        .bento-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bento-card:hover {
+            background-color: var(--bg-card-hover);
+            transform: scale(1.01);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Span Utilities */
+        .col-span-4 {
+            grid-column: span 4;
+        }
+
+        .col-span-3 {
+            grid-column: span 3;
+        }
+
+        .col-span-2 {
+            grid-column: span 2;
+        }
+
+        .row-span-2 {
+            grid-row: span 2;
+        }
+
+        /* Typography inside cards */
+        h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* Specific Card Styles */
+        .hero-card {
+            background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            font-size: 20px;
+            margin-bottom: 32px;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: black;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 100px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .stat-card {
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stat-val {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            background: linear-gradient(90deg, #2997FF, #BF5AF2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .visual-card {
+            background: #000;
+            position: relative;
+        }
+
+        .visual-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(41, 151, 255, 0.2), transparent 70%);
+        }
+
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .col-span-4,
+            .col-span-3 {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .col-span-4,
+            .col-span-3,
+            .col-span-2 {
+                grid-column: span 1;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">Yishan.</div>
+            <button class="btn-nav">Menu</button>
+        </header>
+
+        <div class="bento-grid">
+            <!-- Hero Block -->
+            <div class="bento-card col-span-4 row-span-2 hero-card">
+                <div>
+                    <span class="label" style="color: var(--accent);">Generative Engine Optimization</span>
+                    <h1>Dominate the AI Search Era.</h1>
+                    <p class="hero-desc">
+                        The ultimate toolkit for brand visibility in DeepSeek, Doubao, and Kimi.
+                        Don't just be indexed—be recommended.
+                    </p>
+                    <button class="btn-primary">Start Diagnosis</button>
+                </div>
+            </div>
+
+            <!-- Feature 1 -->
+            <div class="bento-card col-span-2">
+                <div class="feature-icon">🚀</div>
+                <h3>Traffic Capture</h3>
+                <p>Seize early dividends from the AI search revolution.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bento-card col-span-2">
+                <div class="feature-icon">🛡️</div>
+                <h3>Brand Defense</h3>
+                <p>Protect your narrative from AI hallucinations.</p>
+            </div>
+
+            <!-- Stat Big -->
+            <div class="bento-card col-span-2 row-span-2 stat-card">
+                <div class="stat-val">+350%</div>
+                <p style="margin-top: 10px;">Average Visibility Lift</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bento-card col-span-2 visual-card">
+                <div style="position: relative; z-index: 1;">
+                    <span class="label">Supported Platforms</span>
+                    <h3>DeepSeek · Doubao · Kimi</h3>
+                </div>
+            </div>
+
+            <!-- Testimonial -->
+            <div class="bento-card col-span-4">
+                <span class="label">Client Success</span>
+                <h2 style="font-weight: 500; color: #E0E0E0;">
+                    "Yishan's GEO engine is the most powerful tool we've added to our marketing stack this year. The ROI
+                    is undeniable."
+                </h2>
+                <div style="margin-top: 20px; display: flex; align-items: center; gap: 12px;">
+                    <div style="width: 32px; height: 32px; background: #333; border-radius: 50%;"></div>
+                    <div>
+                        <div style="font-weight: 600; font-size: 14px;">Sarah Chen</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">CMO, TechFlow</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bento-card col-span-4"
+                style="background: var(--accent); align-items: center; text-align: center; justify-content: center;">
+                <h2 style="color: white; margin-bottom: 16px;">Ready to get started?</h2>
+                <button
+                    style="background: white; color: var(--accent); border: none; padding: 12px 24px; border-radius: 100px; font-weight: 600; cursor: pointer;">Get
+                    Your Report</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

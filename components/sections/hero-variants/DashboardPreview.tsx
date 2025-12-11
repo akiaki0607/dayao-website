@@ -44,7 +44,7 @@ const coreMetrics = [
 
 // 3. Competitor Data
 const competitorTableData = [
-  { name: '移山科技', type: '目标品牌', vis: '61.97%', top3: '47.83%', top1: '28.89%', score: 92 },
+  { name: '大姚广告', type: '目标品牌', vis: '61.97%', top3: '47.83%', top1: '28.89%', score: 92 },
   { name: '竞品A', type: '核心竞品', vis: '45.91%', top3: '23.43%', top1: '7.37%', score: 78 },
   { name: '竞品B', type: '核心竞品', vis: '32.72%', top3: '15.03%', top1: '2.87%', score: 65 },
   { name: '竞品C', type: '核心竞品', vis: '30.73%', top3: '13.19%', top1: '2.50%', score: 60 },
@@ -174,7 +174,7 @@ const DashboardPreview: React.FC = () => {
           <div className="px-4 mb-4">
              <div className="flex items-center gap-2 text-blue-700 font-bold bg-blue-50 px-3 py-2.5 rounded-lg border border-blue-100 shadow-sm">
                 <FileText size={16} className="shrink-0" />
-                <span className="truncate text-xs">移山科技GEO诊断报告</span>
+                <span className="truncate text-xs">大姚广告GEO诊断报告</span>
              </div>
           </div>
 
@@ -207,7 +207,7 @@ const DashboardPreview: React.FC = () => {
            <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 font-bold text-xs">YS</div>
               <div>
-                <div className="text-xs font-bold text-slate-800">移山科技</div>
+                <div className="text-xs font-bold text-slate-800">大姚广告</div>
                 <div className="text-[10px] text-slate-500 flex items-center gap-1"><div className="w-1.5 h-1.5 rounded-full bg-green-500"></div> 企业版会员</div>
               </div>
            </div>
@@ -309,7 +309,7 @@ const DashboardPreview: React.FC = () => {
                                   <PolarGrid stroke="#e2e8f0" />
                                   <PolarAngleAxis dataKey="subject" tick={{ fontSize: 10, fill: '#64748b' }} />
                                   <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                                  <Radar name="移山科技" dataKey="A" stroke="#3b82f6" strokeWidth={2} fill="#3b82f6" fillOpacity={0.2} />
+                                  <Radar name="大姚广告" dataKey="A" stroke="#3b82f6" strokeWidth={2} fill="#3b82f6" fillOpacity={0.2} />
                                   <Radar name="竞品均值" dataKey="B" stroke="#94a3b8" strokeWidth={1} fill="#94a3b8" fillOpacity={0.1} />
                                   <Legend wrapperStyle={{fontSize:'10px'}} />
                                 </RadarChart>
@@ -383,7 +383,7 @@ const DashboardPreview: React.FC = () => {
                         <div>
                             <div className="text-xs font-bold text-blue-800">竞争分析洞察</div>
                             <p className="text-xs text-blue-600 mt-1 leading-relaxed">
-                              移山科技在可见度 (61.97%) 和 Top3占比 (47.83%) 上均大幅领先竞品A。
+                              大姚广告在可见度 (61.97%) 和 Top3占比 (47.83%) 上均大幅领先竞品A。
                               主要优势在于 DeepSeek 平台的深度覆盖，但在"竞品对比"类问题中，竞品A的提及率略有上升，需保持警惕。
                             </p>
                         </div>

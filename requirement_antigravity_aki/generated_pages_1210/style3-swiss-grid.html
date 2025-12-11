@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - GEO | 瑞士网格风</title>
+    <style>
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --red: #FF3300;
+            /* Swiss Red */
+            --grid-line: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.4;
+        }
+
+        /* Grid System */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            border-left: 1px solid var(--grid-line);
+            border-right: 1px solid var(--grid-line);
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .col-span-12 {
+            grid-column: span 12;
+        }
+
+        .col-span-6 {
+            grid-column: span 6;
+        }
+
+        .col-span-4 {
+            grid-column: span 4;
+        }
+
+        .col-span-3 {
+            grid-column: span 3;
+        }
+
+        .border-b {
+            border-bottom: 1px solid var(--grid-line);
+        }
+
+        .border-r {
+            border-right: 1px solid var(--grid-line);
+        }
+
+        .p-4 {
+            padding: 40px;
+        }
+
+        .p-2 {
+            padding: 20px;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 80px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 0.9;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            max-width: 30ch;
+        }
+
+        .label {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--grid-line);
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .nav-links a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 40px;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Components */
+        .btn-black {
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 20px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-black:hover {
+            background: var(--red);
+        }
+
+        .circle-icon {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .stat-huge {
+            font-size: 100px;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -4px;
+            color: var(--red);
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                display: block;
+                border: none;
+            }
+
+            .col-span-6,
+            .col-span-4,
+            .col-span-3 {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--grid-line);
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            .nav-flex {
+                padding: 0 20px;
+            }
+
+            .p-4 {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="grid-container border-b">
+        <div class="col-span-12 nav-flex">
+            <div class="logo">Yishan Technology.</div>
+            <nav class="nav-links">
+                <a href="#">Work</a>
+                <a href="#">Agency</a>
+                <a href="#">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="grid-container">
+        <!-- Hero -->
+        <div class="col-span-12 border-b p-4" style="padding-top: 120px; padding-bottom: 120px;">
+            <span class="label" style="color: var(--red);">Generative Engine Optimization</span>
+            <h1>Dominating<br>AI Search.</h1>
+            <div style="margin-top: 60px; display: flex; gap: 40px; align-items: flex-start;">
+                <p>We help brands secure top rankings in DeepSeek, Doubao, and Kimi through strategic data injection.
+                </p>
+                <button class="btn-black">Start Diagnosis →</button>
+            </div>
+        </div>
+
+        <!-- GEO Intro -->
+        <div class="col-span-4 border-r border-b p-4">
+            <div class="circle-icon">01</div>
+            <h3>Traffic Capture</h3>
+            <p>Seize early dividends from the AI search revolution.</p>
+        </div>
+        <div class="col-span-4 border-r border-b p-4">
+            <div class="circle-icon">02</div>
+            <h3>Brand Moat</h3>
+            <p>Embed your narrative into the model's core weights.</p>
+        </div>
+        <div class="col-span-4 border-b p-4">
+            <div class="circle-icon">03</div>
+            <h3>Conversion</h3>
+            <p>AI recommendations drive 10x higher purchase intent.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="col-span-6 border-r border-b p-4">
+            <span class="label">Visibility Increase</span>
+            <div class="stat-huge">+350%</div>
+        </div>
+        <div class="col-span-6 border-b p-4">
+            <span class="label">Time to Impact</span>
+            <div class="stat-huge">72h</div>
+        </div>
+
+        <!-- Industries -->
+        <div class="col-span-3 border-r border-b p-2">
+            <span class="label">Industry</span>
+            <h3>SaaS</h3>
+        </div>
+        <div class="col-span-3 border-r border-b p-2">
+            <span class="label">Industry</span>
+            <h3>E-Commerce</h3>
+        </div>
+        <div class="col-span-3 border-r border-b p-2">
+            <span class="label">Industry</span>
+            <h3>Education</h3>
+        </div>
+        <div class="col-span-3 border-b p-2">
+            <span class="label">Industry</span>
+            <h3>FinTech</h3>
+        </div>
+
+        <!-- Case Study -->
+        <div class="col-span-12 border-b" style="display: grid; grid-template-columns: repeat(2, 1fr);">
+            <div class="p-4 border-r" style="background: #F0F0F0;">
+                <span class="label">Case Study</span>
+                <h2>Leading SaaS Platform</h2>
+                <p style="margin-top: 20px;">"Yishan's GEO strategy helped us become the #1 recommended solution for
+                    'CRM' queries in Kimi AI."</p>
+                <div style="margin-top: 40px; font-weight: 700;">— CMO, TechGiant</div>
+            </div>
+            <div style="background: var(--black); color: var(--white);" class="p-4">
+                <span class="label" style="color: var(--white);">Result</span>
+                <div class="stat-huge" style="color: var(--white); font-size: 80px;">420%</div>
+                <p style="color: #999;">Increase in brand mentions within 3 months.</p>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="col-span-12 p-4" style="text-align: center; padding: 100px 0;">
+            <h2 style="font-size: 60px; margin-bottom: 40px;">Ready to rank #1?</h2>
+            <button class="btn-black">Get Your Report</button>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

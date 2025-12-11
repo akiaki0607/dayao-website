@@ -96,7 +96,7 @@ export default function StickyBar() {
                 href="tel:4009909800"
                 className="text-[28px] font-bold text-blue-600 hover:text-blue-700 transition-colors"
               >
-                400-990-9800
+                18392102285
               </a>
             </div>
           </div>

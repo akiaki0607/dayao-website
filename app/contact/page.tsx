@@ -2,21 +2,21 @@ import { Metadata } from "next";
 import ContactPageClient from "@/components/contact/ContactPageClient";
 
 export const metadata: Metadata = {
-  title: "联系我们 - 免费GEO诊断咨询 | 移山科技",
-  description: "联系移山科技,获取免费的GEO现状诊断和优化建议。我们的GEO专家将在2小时内与您联系,为您定制专属的AI搜索优化方案。",
+  title: "联系我们 - 免费GEO诊断咨询 | 大姚广告",
+  description: "联系大姚广告,获取免费的GEO现状诊断和优化建议。我们的GEO专家将在2小时内与您联系,为您定制专属的AI搜索优化方案。",
 };
 
 // JSON-LD 结构化数据
 const contactSchema = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  "name": "联系我们 - 移山科技",
-  "description": "联系移山科技,获取免费的GEO现状诊断和优化建议。我们的GEO专家将在2小时内与您联系,为您定制专属的AI搜索优化方案。",
+  "name": "联系我们 - 大姚广告",
+  "description": "联系大姚广告,获取免费的GEO现状诊断和优化建议。我们的GEO专家将在2小时内与您联系,为您定制专属的AI搜索优化方案。",
   "url": "https://www.geokeji.com/contact",
   "mainEntity": {
     "@type": "Organization",
-    "name": "移山科技",
-    "telephone": "+86-400-990-9800",
+    "name": "大姚广告",
+    "telephone": "+86-18392102285",
     "email": "service@geokeji.com",
     "address": [
       {

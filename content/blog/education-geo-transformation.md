@@ -4,7 +4,7 @@ date: "2025-10-18"
 excerpt: "某职业教育平台通过GEO优化，实现AI平台品牌提及率从8%提升至48%，咨询量增长320%，报名转化率提升至15.8%，总结教育行业GEO完整方法论。"
 category: "案例分析"
 tags: ["教育案例", "职业培训", "品牌提及", "转化提升", "GEO方法论"]
-author: "移山科技GEO团队"
+author: "大姚广告GEO团队"
 readingTime: "13分钟"
 featured: false
 coverImage: "/20251208-173331.png"
@@ -120,9 +120,9 @@ coverImage: "/20251208-173331.png"
 
 ---
 
-📞 移山科技教育行业GEO服务  
+📞 大姚广告教育行业GEO服务  
 📧 邮箱：service@geokeji.com  
 🌐 官网：www.geokeji.com
 
-**关键词：** 教育GEO、职业培训、Python课程、品牌提及率、转化提升、移山科技、案例分析、在线教育
+**关键词：** 教育GEO、职业培训、Python课程、品牌提及率、转化提升、大姚广告、案例分析、在线教育
 

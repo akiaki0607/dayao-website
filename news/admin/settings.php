@@ -473,8 +473,8 @@ $csrfToken = generateCSRFToken();
                 <div class="form-group">
                     <label for="site_logo_text">首页标题文字</label>
                     <input type="text" id="site_logo_text" name="site_logo_text"
-                           value="<?php echo h($currentSettings['site_logo_text'] ?? '移山科技'); ?>"
-                           placeholder="移山科技">
+                           value="<?php echo h($currentSettings['site_logo_text'] ?? '大姚广告'); ?>"
+                           placeholder="大姚广告">
                     <div class="form-help">显示在首页和文章详情页左上角的标题文字</div>
                 </div>
 
@@ -482,8 +482,8 @@ $csrfToken = generateCSRFToken();
                     <div class="form-group">
                         <label for="copyright_text">版权所有者</label>
                         <input type="text" id="copyright_text" name="copyright_text"
-                               value="<?php echo h($currentSettings['copyright_text'] ?? '移山科技'); ?>"
-                               placeholder="移山科技">
+                               value="<?php echo h($currentSettings['copyright_text'] ?? '大姚广告'); ?>"
+                               placeholder="大姚广告">
                         <div class="form-help">版权信息中的所有者名称</div>
                     </div>
                     <div class="form-group">
@@ -498,7 +498,7 @@ $csrfToken = generateCSRFToken();
                 <div class="copyright-preview">
                     <h4>版权信息预览</h4>
                     <div class="preview-copyright" id="copyrightPreview">
-                        &copy; <?php echo date('Y'); ?> <?php echo h($currentSettings['copyright_text'] ?? '移山科技'); ?>. All rights reserved.
+                        &copy; <?php echo date('Y'); ?> <?php echo h($currentSettings['copyright_text'] ?? '大姚广告'); ?>. All rights reserved.
                     </div>
                 </div>
             </div>
@@ -524,7 +524,7 @@ $csrfToken = generateCSRFToken();
                     <div class="preview-item">
                         <h4>导航菜单预览</h4>
                         <div class="nav-preview" id="navMenuPreview">
-                            <span class="nav-logo">移山科技</span>
+                            <span class="nav-logo">大姚广告</span>
                             <div class="nav-links" id="navLinksPreview">
                                 <!-- 导航链接将通过JavaScript动态生成 -->
                             </div>
@@ -585,7 +585,7 @@ $csrfToken = generateCSRFToken();
 
         // 更新版权信息预览
         function updateCopyrightPreview() {
-            const copyrightText = document.getElementById('copyright_text').value || '移山科技';
+            const copyrightText = document.getElementById('copyright_text').value || '大姚广告';
             const copyrightYear = document.getElementById('copyright_year').value || new Date().getFullYear();
 
             const copyrightPreview = `&copy; ${copyrightYear} ${copyrightText}. All rights reserved.`;

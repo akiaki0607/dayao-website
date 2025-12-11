@@ -60,7 +60,7 @@ const Hero: React.FC = () => {
               让品牌被 <span className="relative inline-block px-2 after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-full after:h-3 after:bg-yellow-300/50 after:-z-10">优先推荐</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-              移山科技 GEO 引擎，基于行业专利技术，帮助企业在 <span className="font-bold text-slate-900">DeepSeek、豆包、元宝、Kimi</span> 等 AI 决策入口建立品牌权威，获取精准商机流量。
+              大姚广告 GEO 引擎，基于行业专利技术，帮助企业在 <span className="font-bold text-slate-900">DeepSeek、豆包、元宝、Kimi</span> 等 AI 决策入口建立品牌权威，获取精准商机流量。
             </p>
           </div>
 

@@ -45,7 +45,7 @@ export default function Footer() {
           <div className="mb-10 sm:mb-12">
             <Link href="/" className="inline-block mb-4">
               <div className="text-xl sm:text-2xl font-bold text-violet-800 dark:text-violet-300">
-                移山科技
+                大姚广告
               </div>
             </Link>
             <p className="text-[#475569] text-sm sm:text-base mb-6 max-w-md">
@@ -56,7 +56,7 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center space-x-3 text-[#475569] text-sm sm:text-base">
                 <Phone size={18} />
-                <span>400-990-9800</span>
+                <span>18392102285</span>
               </div>
               <div className="flex items-center space-x-3 text-[#475569] text-sm sm:text-base">
                 <Mail size={18} />
@@ -98,7 +98,7 @@ export default function Footer() {
         <div className="border-t border-gray-200 py-6 sm:py-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-3 md:space-y-0">
             <div className="text-[#64748B] text-xs sm:text-sm text-center md:text-left">
-              © {currentYear} 移山科技. All Rights Reserved. 京ICP备2020035710号-7
+              © {currentYear} 大姚广告. All Rights Reserved. 京ICP备2020035710号-7
             </div>
             <div className="flex space-x-4 sm:space-x-6 text-xs sm:text-sm text-[#64748B]">
               <Link href="/privacy" className="hover:text-[#0EA5E9] transition-colors">

@@ -11,11 +11,11 @@ import { join } from "path";
 import { renderMarkdownToHTML } from "@/lib/markdown-renderer";
 
 export const metadata: Metadata = {
-  title: "移山科技GEO技术白皮书_算法沉默时代品牌生存法则 | 移山科技",
+  title: "大姚广告GEO技术白皮书_算法沉默时代品牌生存法则 | 大姚广告",
   description:
-    "移山科技GEO技术白皮书完整版：深度解读AI搜索时代的品牌优化策略。了解GEO八步法、AI隐形危机、代理商务时代的应对方案。帮助企业在算法沉默时代保持品牌可见性，实现AI搜索引擎优化的战略突破。",
+    "大姚广告GEO技术白皮书完整版：深度解读AI搜索时代的品牌优化策略。了解GEO八步法、AI隐形危机、代理商务时代的应对方案。帮助企业在算法沉默时代保持品牌可见性，实现AI搜索引擎优化的战略突破。",
   keywords: [
-    "移山科技",
+    "大姚广告",
     "GEO技术白皮书",
     "AI搜索引擎优化",
     "GEO优化",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "AI品牌优化",
     "模型占有率",
     "GEO策略",
-    "移山科技白皮书",
+    "大姚广告白皮书",
   ],
 };
 
@@ -48,11 +48,11 @@ export default async function WhitepaperPage() {
 
   // 生成结构化数据
   const articleSchema = generateArticleSchema({
-    title: "算法沉默时代,你的品牌还能被AI\"看见\"吗？——移山科技GEO技术白皮书",
-    description: "移山科技GEO技术白皮书完整版，深度解读AI搜索时代的品牌优化策略",
+    title: "算法沉默时代,你的品牌还能被AI\"看见\"吗？——大姚广告GEO技术白皮书",
+    description: "大姚广告GEO技术白皮书完整版，深度解读AI搜索时代的品牌优化策略",
     image: "/og-image.jpg",
     datePublished: "2024-01-15",
-    author: "移山科技研究院",
+    author: "大姚广告研究院",
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -86,7 +86,7 @@ export default async function WhitepaperPage() {
                 </span>
               </h1>
               <p className="text-xl text-gray-600 mb-8">
-                移山科技GEO技术白皮书核心解读
+                大姚广告GEO技术白皮书核心解读
               </p>
             </div>
           </Container>
@@ -119,7 +119,7 @@ export default async function WhitepaperPage() {
                   准备开始您的GEO优化之旅？
                 </h3>
                 <p className="text-white/90 mb-8 text-lg max-w-2xl mx-auto">
-                  移山科技提供专业的GEO策略咨询服务，帮助您的品牌在AI时代保持竞争力
+                  大姚广告提供专业的GEO策略咨询服务，帮助您的品牌在AI时代保持竞争力
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link
@@ -158,7 +158,7 @@ export default async function WhitepaperPage() {
                       GEO优化服务
                     </h3>
                     <p className="text-sm text-gray-600 mb-4 leading-relaxed">
-                      了解移山科技完整的GEO优化服务方案
+                      了解大姚广告完整的GEO优化服务方案
                     </p>
                     <div className="flex items-center text-blue-600 text-sm font-medium group-hover:translate-x-1 transition-transform">
                       查看详情 <ArrowRight className="ml-1" size={16} />

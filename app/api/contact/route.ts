@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     if (resend && process.env.CONTACT_EMAIL) {
       try {
         await resend.emails.send({
-          from: "移山科技 <contact@geokeji.com>",
+          from: "大姚广告 <contact@geokeji.com>",
           to: process.env.CONTACT_EMAIL,
           replyTo: validatedData.email,
           subject: `新的咨询 - ${validatedData.company}`,
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
                     </div>
                   </div>
                   <div class="footer">
-                    <p>此邮件由移山科技官网自动发送</p>
+                    <p>此邮件由大姚广告官网自动发送</p>
                     <p>请及时跟进客户需求</p>
                   </div>
                 </div>

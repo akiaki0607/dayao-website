@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - GEO | Product-Led</title>
+    <style>
+        :root {
+            --bg-app: #0D1117;
+            --bg-panel: #161B22;
+            --border: #30363D;
+            --text-main: #C9D1D9;
+            --text-muted: #8B949E;
+            --accent: #58A6FF;
+            --green: #2EA043;
+            --sidebar-width: 240px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .nav-item {
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: var(--text-muted);
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent);
+        }
+
+        .nav-group {
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding-left: 12px;
+            text-transform: uppercase;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            height: 56px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            background: var(--bg-app);
+        }
+
+        .breadcrumb {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb span {
+            color: var(--text-main);
+        }
+
+        .btn-action {
+            background: var(--green);
+            color: white;
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Dashboard View */
+        .content-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+        }
+
+        .dash-header {
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .dash-sub {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .kpi-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .kpi-val {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .kpi-trend {
+            font-size: 12px;
+            color: var(--green);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Chart Area (Simulated) */
+        .chart-panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 24px;
+            height: 300px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            position: relative;
+        }
+
+        .chart-line {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            right: 40px;
+            top: 60px;
+            border-left: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chart-path {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(88, 166, 255, 0.1));
+            clip-path: polygon(0 100%, 10% 80%, 20% 85%, 30% 60%, 40% 65%, 50% 40%, 60% 45%, 70% 20%, 80% 25%, 90% 10%, 100% 0, 100% 100%);
+        }
+
+        /* Table */
+        .table-panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            background: var(--bg-app);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .table-row {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            background: rgba(46, 160, 67, 0.15);
+            color: #3FB950;
+            padding: 2px 8px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Overlay for Marketing */
+        .marketing-overlay {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: var(--accent);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            max-width: 300px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .overlay-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .overlay-text {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .btn-overlay {
+            background: white;
+            color: var(--accent);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"></div> Yishan GEO
+        </div>
+
+        <div class="nav-item active">📊 Dashboard</div>
+        <div class="nav-item">📈 Analytics</div>
+        <div class="nav-item">🌍 Keywords</div>
+
+        <div class="nav-group">Configuration</div>
+        <div class="nav-item">🔌 Integrations</div>
+        <div class="nav-item">⚙️ Settings</div>
+    </div>
+
+    <div class="main">
+        <div class="top-bar">
+            <div class="breadcrumb">Yishan / <span>Overview</span></div>
+            <button class="btn-action">Run Diagnosis</button>
+        </div>
+
+        <div class="content-scroll">
+            <div class="dash-header">
+                <h1>Brand Visibility Overview</h1>
+                <div class="dash-sub">Real-time performance across AI Search Engines</div>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Visibility Score</div>
+                    <div class="kpi-val">84.5</div>
+                    <div class="kpi-trend">▲ 12% vs last week</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Brand Mentions</div>
+                    <div class="kpi-val">1,240</div>
+                    <div class="kpi-trend">▲ 350% YTD</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Sentiment Analysis</div>
+                    <div class="kpi-val">Positive</div>
+                    <div class="kpi-trend">98% Accuracy</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Ranking Position</div>
+                    <div class="kpi-val">#1</div>
+                    <div class="kpi-trend">Top Tier</div>
+                </div>
+            </div>
+
+            <div class="chart-panel">
+                <div class="chart-line">
+                    <div class="chart-path"></div>
+                </div>
+                <div style="z-index: 1;">Visibility Trend (Last 30 Days)</div>
+            </div>
+
+            <div class="table-panel">
+                <div class="table-header">
+                    <span>Platform Performance</span>
+                    <span>Status</span>
+                </div>
+                <div class="table-row">
+                    <span>DeepSeek AI</span>
+                    <span class="status-badge">Optimized</span>
+                </div>
+                <div class="table-row">
+                    <span>Doubao (ByteDance)</span>
+                    <span class="status-badge">Optimized</span>
+                </div>
+                <div class="table-row">
+                    <span>Kimi (Moonshot)</span>
+                    <span class="status-badge">Optimized</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="marketing-overlay">
+        <div class="overlay-title">Experience the Power of GEO</div>
+        <div class="overlay-text">
+            This dashboard demonstrates how Yishan Technology monitors and optimizes your brand in real-time.
+        </div>
+        <button class="btn-overlay">Get Your Free Account</button>
+    </div>
+
+</body>
+
+</html>

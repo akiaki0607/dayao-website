@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - GEO 生成式引擎优化专家 | 深色主题版</title>
+    <style>
+        :root {
+            --primary: #635BFF;
+            --primary-dark: #4B44CC;
+            --accent: #00D4FF;
+            --bg-dark: #0F172A;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-white: #FFFFFF;
+            --text-gray: #94A3B8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 24px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-white);
+        }
+
+        .btn-nav {
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 10px 24px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Hero with Glow */
+        .hero {
+            padding: 120px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            top: -300px;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: blur(120px);
+            opacity: 0.4;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+                transform: translateX(-50%) scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: translateX(-50%) scale(1.1);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 16px;
+            box-shadow: 0 0 30px rgba(99, 91, 255, 0.5);
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(99, 91, 255, 0.7);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-white);
+            border: 1px solid var(--border);
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+        }
+
+        /* Section */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-gray);
+        }
+
+        /* Glass Cards */
+        .geo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 40px 32px;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(99, 91, 255, 0.2);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            color: var(--text-gray);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Industry Pills */
+        .industry-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .industry-pill {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .industry-pill:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 32px 24px;
+            border-radius: 16px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+        }
+
+        .stat-num {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        /* Cases */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .case-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+
+        .case-img {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .case-content {
+            padding: 24px;
+        }
+
+        .case-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .case-result {
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            padding: 32px;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+        }
+
+        .quote {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #CBD5E1;
+        }
+
+        .author {
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            padding: 80px 60px;
+            border-radius: 24px;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .cta-title {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            padding: 16px 48px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .geo-grid,
+            .stats-grid,
+            .cases-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="nav-inner">
+                <div class="logo">大姚广告</div>
+                <nav class="nav-links">
+                    <a href="#">产品服务</a>
+                    <a href="#">解决方案</a>
+                    <a href="#">客户案例</a>
+                    <a href="#">关于我们</a>
+                </nav>
+                <button class="btn-nav">免费诊断</button>
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="glow-orb"></div>
+            <div class="hero-content">
+                <h1>让您的品牌成为 AI 搜索的首选答案</h1>
+                <p class="hero-desc">
+                    大姚广告 GEO 引擎，帮助企业在 DeepSeek、豆包、Kimi 等 AI 平台建立品牌权威，精准捕获高意向商机。
+                </p>
+                <button class="btn-primary">获取免费诊断报告</button>
+                <button class="btn-outline">了解 GEO 技术</button>
+            </div>
+        </section>
+
+        <!-- GEO Understanding -->
+        <section class="section">
+            <div class="section-header">
+                <div class="eyebrow">什么是 GEO</div>
+                <h2>生成式引擎优化</h2>
+                <p class="section-desc">AI 搜索时代的新型流量入口</p>
+            </div>
+            <div class="geo-grid">
+                <div class="glass-card">
+                    <div class="card-icon">🚀</div>
+                    <h3 class="card-title">抢占流量红利</h3>
+                    <p class="card-desc">AI 搜索用户量爆发式增长，提前布局获取早期流量红利。</p>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon">🛡️</div>
+                    <h3 class="card-title">建立品牌护城河</h3>
+                    <p class="card-desc">在 AI 模型中植入品牌信息，构建长期认知壁垒。</p>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title">影响购买决策</h3>
+                    <p class="card-desc">AI 推荐的转化率比传统广告提升 5-10 倍。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industry -->
+        <section class="section">
+            <div class="section-header">
+                <div class="eyebrow">行业覆盖</div>
+                <h2>服务全行业客户</h2>
+            </div>
+            <div class="industry-flex">
+                <div class="industry-pill">🏢 企业服务</div>
+                <div class="industry-pill">🛍️ 电商零售</div>
+                <div class="industry-pill">🏥 医疗健康</div>
+                <div class="industry-pill">🎓 教育培训</div>
+                <div class="industry-pill">🏠 房产家居</div>
+                <div class="industry-pill">💰 金融科技</div>
+                <div class="industry-pill">🚗 汽车出行</div>
+                <div class="industry-pill">🎮 文娱游戏</div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="section">
+            <div class="section-header">
+                <div class="eyebrow">业务成果</div>
+                <h2>可量化的增长数据</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-num">+350%</div>
+                    <div class="stat-label">品牌曝光率提升</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">3 天</div>
+                    <div class="stat-label">快速见效周期</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">500+</div>
+                    <div class="stat-label">服务企业客户</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num">Top 1</div>
+                    <div class="stat-label">平均排名位置</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cases -->
+        <section class="section">
+            <div class="section-header">
+                <div class="eyebrow">客户案例</div>
+                <h2>真实的成功故事</h2>
+            </div>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-img"></div>
+                    <div class="case-content">
+                        <h3 class="case-title">某知名 SaaS 企业</h3>
+                        <p style="color: #94A3B8; margin-bottom: 12px;">通过 GEO 优化，3 个月内品牌提及率提升 420%</p>
+                        <div class="case-result">查看详情 →</div>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-img" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <div class="case-content">
+                        <h3 class="case-title">某电商平台</h3>
+                        <p style="color: #94A3B8; margin-bottom: 12px;">AI 搜索带来的新客占比达到 35%</p>
+                        <div class="case-result">查看详情 →</div>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-img" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <div class="case-content">
+                        <h3 class="case-title">某教育机构</h3>
+                        <p style="color: #94A3B8; margin-bottom: 12px;">获客成本降低 60%，ROI 提升 8 倍</p>
+                        <div class="case-result">查看详情 →</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section">
+            <div class="section-header">
+                <div class="eyebrow">客户评价</div>
+                <h2>他们这样说</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="quote">"大姚广告的 GEO 服务让我们在 AI 搜索中占据了绝对优势，现在用户问 AI 相关问题，我们的品牌总是第一个被推荐。"</p>
+                    <div class="author">— 某 SaaS 公司 CMO</div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="quote">"效果超出预期！不到一个月就看到了明显的流量增长，而且这些流量的转化率特别高，都是高意向客户。"</p>
+                    <div class="author">— 某电商平台运营总监</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div class="cta-section">
+            <h2 class="cta-title">准备好抢占 AI 搜索先机了吗？</h2>
+            <p style="font-size: 18px; opacity: 0.9; margin-bottom: 32px;">立即获取免费 GEO 诊断报告，了解您的品牌在 AI 搜索中的表现</p>
+            <button class="btn-white">立即开始</button>
+        </div>
+    </div>
+
+</body>
+
+</html>

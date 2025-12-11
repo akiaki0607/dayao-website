@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 智能解决方案</title>
+    <style>
+        :root {
+            --primary-blue: #0052D9;
+            --text-dark: #0d0d0d;
+            --text-light: #ffffff;
+            --bg-light: #F8FAFF;
+        }
+
+        body {
+            margin: 0;
+            font-family: "PingFang SC", sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            text-decoration: none;
+        }
+
+        .nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            color: white;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0052D9 0%, #0033A0 100%);
+            color: white;
+            padding: 160px 20px 240px;
+            /* Extra padding bottom for overlap */
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 4px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .features-wrapper {
+            margin-top: -120px;
+            /* Overlap */
+            position: relative;
+            z-index: 2;
+            margin-bottom: 100px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 48px 32px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .stats {
+            padding: 80px 0;
+            text-align: center;
+            background: white;
+        }
+
+        .stat-num {
+            font-size: 64px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            letter-spacing: -2px;
+        }
+
+        .stat-desc {
+            color: #666;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">YISHAN</a>
+        <nav class="nav">
+            <a href="#">首页</a>
+            <a href="#">产品</a>
+            <a href="#">关于</a>
+            <a href="#">联系</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>连接商业与未来</h1>
+            <p>通过前沿技术与创新方案，为企业构建可持续的数字化竞争优势。</p>
+            <button class="btn btn-white">探索解决方案</button>
+        </div>
+    </section>
+
+    <div class="container features-wrapper">
+        <div class="grid">
+            <div class="feature-card">
+                <div class="icon">🚀</div>
+                <h3>高效增长</h3>
+                <p>全渠道获客方案，帮助企业快速拓展市场份额，实现指数级增长。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">💎</div>
+                <h3>品质服务</h3>
+                <p>7x24小时专家团队支持，确保您的业务平稳运行，无后顾之忧。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🛡️</div>
+                <h3>安全可靠</h3>
+                <p>企业级数据安全保障，通过多项国际安全认证，守护您的核心资产。</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="stats">
+        <div class="container">
+            <div class="grid">
+                <div>
+                    <div class="stat-num">10W+</div>
+                    <div class="stat-desc">服务企业</div>
+                </div>
+                <div>
+                    <div class="stat-num">98%</div>
+                    <div class="stat-desc">客户满意度</div>
+                </div>
+                <div>
+                    <div class="stat-num">24h</div>
+                    <div class="stat-desc">全天候响应</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

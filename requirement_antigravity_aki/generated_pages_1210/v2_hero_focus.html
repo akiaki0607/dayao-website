@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 增长引擎</title>
+    <style>
+        :root {
+            --primary-blue: #0052D9;
+            --primary-blue-light: #0094FF;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFF;
+            --text-primary: #0d0d0d;
+            --text-secondary: #666666;
+            --radius-md: 6px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", system-ui, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav a {
+            margin-left: 32px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Hero Focus Layout */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #F0F5FF 0%, #FFFFFF 100%);
+            padding-top: 72px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, #0052D9, #0094FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 22px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #E8F0FE 0%, #FFFFFF 100%);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 82, 217, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: #0052D9;
+            position: relative;
+        }
+
+        .hero-image::after {
+            content: 'UI Preview';
+            font-size: 24px;
+            position: absolute;
+            bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .feature-strip {
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: space-between;
+            opacity: 0.5;
+            filter: grayscale(100%);
+        }
+
+        .content-section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .minimal-card {
+            padding: 32px;
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #f0f0f0;
+            transition: 0.3s;
+        }
+
+        .minimal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-color: var(--primary-blue);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: #E8F0FE;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <a href="#" class="logo">YISHAN</a>
+        <nav class="nav">
+            <a href="#">产品</a>
+            <a href="#">解决方案</a>
+            <a href="#">资源</a>
+            <button class="btn" style="margin-left: 32px;">免费开始</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>让增长<br>触手可及</h1>
+                    <p>新一代智能营销平台，以数据驱动决策，为您带来可预见的业务增长。</p>
+                    <div style="display: flex; gap: 16px;">
+                        <button class="btn" style="padding: 16px 40px; font-size: 18px;">立即试用</button>
+                        <button class="btn"
+                            style="background: white; color: var(--primary-blue); border: 1px solid var(--primary-blue); padding: 16px 40px; font-size: 18px;">观看演示</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    🚀
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="feature-strip">
+        <div class="container">
+            <div class="logos">
+                <span>TRUSTED BY</span>
+                <span>Tencent</span>
+                <span>Alibaba</span>
+                <span>ByteDance</span>
+                <span>Meituan</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>为什么选择移山？</h2>
+                <p style="color: #666; font-size: 18px;">三大核心能力，构建营销闭环</p>
+            </div>
+            <div class="card-grid">
+                <div class="minimal-card">
+                    <div class="icon-box">🎯</div>
+                    <h3>精准触达</h3>
+                    <p style="color: #666; margin-top: 12px;">基于 AI 算法的人群定向，让每一次曝光都更有价值。</p>
+                </div>
+                <div class="minimal-card">
+                    <div class="icon-box">💡</div>
+                    <h3>创意优化</h3>
+                    <p style="color: #666; margin-top: 12px;">智能生成高转化素材，实时优选最佳创意组合。</p>
+                </div>
+                <div class="minimal-card">
+                    <div class="icon-box">📈</div>
+                    <h3>效果归因</h3>
+                    <p style="color: #666; margin-top: 12px;">全链路数据追踪，科学评估每一个渠道的真实贡献。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

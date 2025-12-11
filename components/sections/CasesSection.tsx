@@ -71,7 +71,7 @@ export default function CasesSection() {
             <span className="text-sm text-[#635BFF]">成功案例</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            他们选择了移山科技
+            他们选择了大姚广告
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
             来自不同行业的企业，都在AI搜索时代获得了增长

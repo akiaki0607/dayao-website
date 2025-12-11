@@ -9,8 +9,8 @@ import SuccessCasesGallerySection from "@/components/sections/SuccessCasesGaller
 import { generateWebSiteSchema, generateBreadcrumbSchema, generateEntitySchema } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "GEO优化服务 - AI搜索引擎优化 | 移山科技",
-  description: "移山科技是中国领先的GEO(生成式引擎优化)服务商，专业提供AI搜索优化方案。帮助企业在豆包、DeepSeek、Kimi等AI平台提升品牌曝光率，3个月内平均增长350%。立即咨询获取免费GEO诊断报告。",
+  title: "GEO优化服务 - AI搜索引擎优化 | 大姚广告",
+  description: "大姚广告是中国领先的GEO(生成式引擎优化)服务商，专业提供AI搜索优化方案。帮助企业在豆包、DeepSeek、Kimi等AI平台提升品牌曝光率，3个月内平均增长350%。立即咨询获取免费GEO诊断报告。",
 };
 
 export default function HomePage() {
@@ -26,8 +26,8 @@ export default function HomePage() {
 
   // 生成组织/品牌Schema
   const organizationSchema = generateEntitySchema('Organization', {
-    name: "移山科技",
-    alternateName: "北京移山科技|西安移山科技|移山文化",
+    name: "大姚广告",
+    alternateName: "北京大姚广告|西安大姚广告|移山文化",
     description: "中国领先的GEO(生成式引擎优化)服务商，专注于帮助企业在AI搜索时代实现品牌增长"
   });
 

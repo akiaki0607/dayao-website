@@ -3,8 +3,8 @@ import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 
 export const metadata: Metadata = {
-  title: "隐私政策 - 移山科技",
-  description: "移山科技隐私政策声明：详细说明我们如何收集、使用、保护和管理您的个人信息。我们承诺保护您的数据安全，遵守中国个人信息保护法（PIPL）和其他相关法律法规，确保您的隐私权得到充分尊重和保护。",
+  title: "隐私政策 - 大姚广告",
+  description: "大姚广告隐私政策声明：详细说明我们如何收集、使用、保护和管理您的个人信息。我们承诺保护您的数据安全，遵守中国个人信息保护法（PIPL）和其他相关法律法规，确保您的隐私权得到充分尊重和保护。",
   robots: "index, follow",
 };
 
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
                   1. 引言
                 </h2>
                 <p className="leading-relaxed">
-                  移山科技（以下简称"我们"）深知个人信息对您的重要性，我们将按照法律法规要求，采取相应的安全保护措施，尽力保护您的个人信息安全可控。本隐私政策将帮助您了解以下内容：
+                  大姚广告（以下简称"我们"）深知个人信息对您的重要性，我们将按照法律法规要求，采取相应的安全保护措施，尽力保护您的个人信息安全可控。本隐私政策将帮助您了解以下内容：
                 </p>
                 <ul className="list-disc list-inside space-y-2 mt-4">
                   <li>我们如何收集和使用您的个人信息</li>
@@ -280,7 +280,7 @@ export default function PrivacyPage() {
                 </p>
                 <ul className="list-none space-y-2">
                   <li>
-                    <strong>公司名称：</strong>移山科技
+                    <strong>公司名称：</strong>大姚广告
                   </li>
                   <li>
                     <strong>联系邮箱：</strong>
@@ -302,7 +302,7 @@ export default function PrivacyPage() {
 
               <section className="bg-gray-900/50 p-6 rounded-lg mt-8">
                 <p className="text-sm text-gray-400">
-                  本隐私政策的解释权及对本隐私政策未尽事宜的解释权归移山科技所有。如本隐私政策的中文版本与其他语言版本存在不一致，以中文版本为准。
+                  本隐私政策的解释权及对本隐私政策未尽事宜的解释权归大姚广告所有。如本隐私政策的中文版本与其他语言版本存在不一致，以中文版本为准。
                 </p>
               </section>
             </div>

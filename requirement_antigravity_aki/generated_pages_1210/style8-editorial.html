@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - GEO | 杂志排版风</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&family=Inter:wght@400;500&display=swap');
+
+        :root {
+            --bg-paper: #F9F7F1;
+            --text-ink: #1A1A1A;
+            --text-meta: #666666;
+            --accent: #A03030;
+            /* Dark Red */
+            --border: #DCD6CC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Merriweather", serif;
+            background-color: var(--bg-paper);
+            color: var(--text-ink);
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 4px double var(--text-ink);
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .brand-name {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .brand-tagline {
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-meta);
+            border-top: 1px solid var(--text-ink);
+            border-bottom: 1px solid var(--text-ink);
+            display: inline-block;
+            padding: 8px 20px;
+        }
+
+        /* Hero */
+        .hero {
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .hero-headline {
+            font-size: 64px;
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 30px;
+        }
+
+        .hero-lead {
+            font-size: 24px;
+            font-style: italic;
+            color: var(--text-meta);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+
+        .btn-text {
+            font-family: "Inter", sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text-ink);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 2px;
+            transition: 0.2s;
+        }
+
+        .btn-text:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Columns Layout */
+        .cols-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .cols-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .drop-cap::first-letter {
+            font-size: 4em;
+            float: left;
+            line-height: 0.8;
+            margin-right: 10px;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Stats Box */
+        .stats-box {
+            border: 1px solid var(--text-ink);
+            padding: 40px;
+            background: white;
+            margin-bottom: 80px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            divide-x: 1px solid var(--border);
+        }
+
+        .stat-num {
+            font-family: "Inter", sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-family: "Inter", sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-meta);
+        }
+
+        /* Pull Quote */
+        .pull-quote {
+            font-size: 32px;
+            font-weight: 700;
+            font-style: italic;
+            text-align: center;
+            border-top: 1px solid var(--text-ink);
+            border-bottom: 1px solid var(--text-ink);
+            padding: 40px 0;
+            margin: 60px 0;
+            color: var(--text-ink);
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 4px double var(--text-ink);
+        }
+
+        .btn-black {
+            background: var(--text-ink);
+            color: white;
+            padding: 16px 32px;
+            text-decoration: none;
+            font-family: "Inter", sans-serif;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+
+            .cols-2,
+            .cols-3,
+            .stat-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .stat-grid {
+                divide-x: none;
+                divide-y: 1px solid var(--border);
+            }
+
+            .hero-headline {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="brand-name">The Yishan Report</div>
+            <div class="brand-tagline">Intelligence for the AI Age · Est. 2024</div>
+        </header>
+
+        <article>
+            <div class="hero">
+                <h1 class="hero-headline">The New SEO is GEO:<br>Generative Engine Optimization</h1>
+                <p class="hero-lead">
+                    How forward-thinking brands are securing their place in the answers of DeepSeek, Doubao, and Kimi.
+                </p>
+                <a href="#" class="btn-text">Read the Full Analysis →</a>
+            </div>
+
+            <div class="cols-2">
+                <div class="drop-cap">
+                    <p>
+                        The landscape of search is shifting beneath our feet. As users migrate from traditional blue
+                        links to direct AI answers, the rules of visibility are being rewritten. Yishan Technology
+                        stands at the forefront of this revolution, offering the first enterprise-grade GEO engine.
+                    </p>
+                    <p>
+                        We don't just optimize for keywords; we optimize for <em>concepts</em>. By embedding your
+                        brand's narrative directly into the semantic web that feeds Large Language Models, we ensure
+                        your company isn't just found—it's recommended.
+                    </p>
+                </div>
+                <div>
+                    <h3>Market Analysis</h3>
+                    <h2>The Cost of Invisibility</h2>
+                    <p>
+                        In an AI-first world, if the model doesn't know you, you don't exist. Traditional SEO
+                        tactics—backlinks, keyword stuffing—are becoming obsolete. The new currency is
+                        <strong>Authority</strong> and <strong>Trust</strong> within the model's training data.
+                    </p>
+                    <p>
+                        Our proprietary injection protocols ensure your data is structured, verified, and prioritized by
+                        the algorithms that matter most.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pull-quote">
+                "We are witnessing the greatest shift in information retrieval since the invention of the search
+                engine."
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-grid">
+                    <div>
+                        <div class="stat-num">+350%</div>
+                        <div class="stat-label">Visibility</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">72h</div>
+                        <div class="stat-label">Index Time</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">500+</div>
+                        <div class="stat-label">Clients</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">#1</div>
+                        <div class="stat-label">Ranking</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cols-3">
+                <div>
+                    <h3>Strategy 01</h3>
+                    <h2>Traffic Capture</h2>
+                    <p>Seize early dividends. As user behavior shifts, be the first brand they encounter in the AI
+                        interface.</p>
+                </div>
+                <div>
+                    <h3>Strategy 02</h3>
+                    <h2>Brand Defense</h2>
+                    <p>Prevent hallucinations. Ensure the AI speaks about your brand with accuracy and authority.</p>
+                </div>
+                <div>
+                    <h3>Strategy 03</h3>
+                    <h2>Conversion</h2>
+                    <p>Drive intent. AI recommendations carry a trust signal that converts 5x higher than ads.</p>
+                </div>
+            </div>
+
+            <div class="footer-cta">
+                <h2 style="border: none; margin-bottom: 20px;">Secure Your Brand's Future</h2>
+                <p style="text-align: center; max-width: 600px; margin: 0 auto 40px;">
+                    Request a comprehensive diagnosis of your brand's current standing in major AI models.
+                </p>
+                <a href="#" class="btn-black">Get the Report</a>
+            </div>
+        </article>
+    </div>
+
+</body>
+
+</html>

@@ -3,8 +3,8 @@ import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 
 export const metadata: Metadata = {
-  title: "服务条款 - 移山科技",
-  description: "移山科技服务条款与协议：详细规定您使用我们网站、GEO优化服务的条件和权利义务。了解服务范围、付费政策、知识产权、责任限制和争议解决机制，确保双方权益明确。",
+  title: "服务条款 - 大姚广告",
+  description: "大姚广告服务条款与协议：详细规定您使用我们网站、GEO优化服务的条件和权利义务。了解服务范围、付费政策、知识产权、责任限制和争议解决机制，确保双方权益明确。",
   robots: "index, follow",
 };
 
@@ -28,7 +28,7 @@ export default function TermsPage() {
                   1. 接受条款
                 </h2>
                 <p className="leading-relaxed">
-                  欢迎使用移山科技（以下简称"我们"或"移山科技"）提供的网站和服务。通过访问或使用我们的网站
+                  欢迎使用大姚广告（以下简称"我们"或"大姚广告"）提供的网站和服务。通过访问或使用我们的网站
                   (www.geokeji.com) 和相关服务（统称为"服务"），您同意接受并遵守本服务条款。
                 </p>
                 <p className="leading-relaxed mt-4">
@@ -41,7 +41,7 @@ export default function TermsPage() {
                   2. 服务说明
                 </h2>
                 <p className="leading-relaxed mb-4">
-                  移山科技提供以下服务：
+                  大姚广告提供以下服务：
                 </p>
                 <ul className="list-disc list-inside space-y-2">
                   <li>
@@ -126,7 +126,7 @@ export default function TermsPage() {
                   4.1 我们的知识产权
                 </h3>
                 <p className="leading-relaxed">
-                  除用户内容外，服务中的所有内容（包括但不限于文本、图形、图像、代码、软件、商标、服务标记）均为移山科技或其许可方的财产，受著作权法、商标法和其他知识产权法律的保护。
+                  除用户内容外，服务中的所有内容（包括但不限于文本、图形、图像、代码、软件、商标、服务标记）均为大姚广告或其许可方的财产，受著作权法、商标法和其他知识产权法律的保护。
                 </p>
                 <p className="leading-relaxed mt-4">
                   未经我们事先书面许可，您不得复制、修改、分发、出售或以其他方式利用我们的知识产权。
@@ -338,7 +338,7 @@ export default function TermsPage() {
                 </p>
                 <ul className="list-none space-y-2">
                   <li>
-                    <strong>公司名称：</strong>移山科技
+                    <strong>公司名称：</strong>大姚广告
                   </li>
                   <li>
                     <strong>电子邮箱：</strong>
@@ -357,7 +357,7 @@ export default function TermsPage() {
 
               <section className="bg-gray-900/50 p-6 rounded-lg mt-8">
                 <p className="text-sm text-gray-400">
-                  本服务条款的最终解释权归移山科技所有。通过使用我们的服务，您确认已阅读、理解并同意接受本服务条款的约束。
+                  本服务条款的最终解释权归大姚广告所有。通过使用我们的服务，您确认已阅读、理解并同意接受本服务条款的约束。
                 </p>
               </section>
             </div>

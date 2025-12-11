@@ -1,6 +1,6 @@
-# 移山科技官网 UI/UX Specification
+# 大姚广告官网 UI/UX Specification
 
-This document defines the user experience goals, information architecture, user flows, and visual design specifications for 移山科技官网's user interface. It serves as the foundation for visual design and frontend development, ensuring a cohesive and user-centered experience.
+This document defines the user experience goals, information architecture, user flows, and visual design specifications for 大姚广告官网's user interface. It serves as the foundation for visual design and frontend development, ensuring a cohesive and user-centered experience.
 
 ## Overall UX Goals & Principles
 
@@ -582,7 +582,7 @@ graph TD
 
 ## Branding & Style Guide
 
-**Brand Guidelines:** 移山科技品牌规范(清新专业风格)
+**Brand Guidelines:** 大姚广告品牌规范(清新专业风格)
 
 ### Color Palette
 

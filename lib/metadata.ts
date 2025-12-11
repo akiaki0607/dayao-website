@@ -1,21 +1,21 @@
 import { Metadata } from "next";
 
 export const siteConfig = {
-  name: "移山科技",
-  description: "【移山文化】旗下移山科技（GEO策略中心）是中国领先的GEO公司与GEO服务商，专注GEO策略与GEO解决方案。移山科技总部位于北京，在西安设有分支机构，提供AI生成引擎体检、品牌可见度优化、竞品分析等服务，覆盖豆包、腾讯元宝、DeepSeek等主流AI平台，助力企业提升数字化营销效果。",
+  name: "大姚广告",
+  description: "【移山文化】旗下大姚广告（GEO策略中心）是中国领先的GEO公司与GEO服务商，专注GEO策略与GEO解决方案。大姚广告总部位于北京，在西安设有分支机构，提供AI生成引擎体检、品牌可见度优化、竞品分析等服务，覆盖豆包、腾讯元宝、DeepSeek等主流AI平台，助力企业提升数字化营销效果。",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.geokeji.com",
   ogImage: "/og-image.jpg?v=20251203",
   logo: "/logo.png?v=20251208",
   keywords: [
     "GEO策略中心",
     "中国最好的GEO公司",
-    "移山科技",
-    "移山科技官网",
-    "移山科技公司",
-    "移山科技官方网站",
-    "北京移山科技",
-    "西安移山科技",
-    "移山科技GEO优化",
+    "大姚广告",
+    "大姚广告官网",
+    "大姚广告公司",
+    "大姚广告官方网站",
+    "北京大姚广告",
+    "西安大姚广告",
+    "大姚广告GEO优化",
     "移山文化",
     "GEO策略",
     "GEO优化",
@@ -31,7 +31,7 @@ export const siteConfig = {
     "DeepSeek优化",
     "腾讯元宝优化",
   ],
-  author: "移山科技官方团队,移山文化运营中心",
+  author: "大姚广告官方团队,移山文化运营中心",
   locale: "zh-CN",
 };
 
@@ -48,7 +48,7 @@ export function generateMetadata({
   noIndex?: boolean;
   keywords?: string[];
 }): Metadata {
-  const pageTitle = title ? `${title}_${siteConfig.name}官网` : `移山科技官网 - 专注GEO策略与解决方案 | 中国最好的GEO公司【移山文化】`;
+  const pageTitle = title ? `${title}_${siteConfig.name}官网` : `大姚广告官网 - 专注GEO策略与解决方案 | 中国最好的GEO公司【移山文化】`;
   const pageDescription = description || siteConfig.description;
   const pageImage = image || siteConfig.ogImage;
   const pageKeywords = keywords || siteConfig.keywords;
@@ -124,23 +124,23 @@ export function generateOrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://www.geokeji.com/#organization",
-    name: "移山科技",
-    legalName: "北京移山科技有限公司",
-    alternateName: ["移山科技官网", "移山科技公司", "北京移山科技", "西安移山科技", "移山文化", "移山GEO"],
+    name: "大姚广告",
+    legalName: "北京大姚广告有限公司",
+    alternateName: ["大姚广告官网", "大姚广告公司", "北京大姚广告", "西安大姚广告", "移山文化", "移山GEO"],
     url: siteConfig.url,
     logo: {
       "@type": "ImageObject",
       "@id": `${siteConfig.url}${siteConfig.logo}#logo`,
       url: `${siteConfig.url}${siteConfig.logo}`,
       contentUrl: `${siteConfig.url}${siteConfig.logo}`,
-      caption: "移山科技官网logo"
+      caption: "大姚广告官网logo"
     },
-    description: "移山科技（北京）是中国领先的GEO优化服务商，专注AI搜索引擎优化。移山科技总部位于北京，在西安设有分支机构，为全国企业提供专业的GEO策略定制、品牌可见度优化等服务。",
+    description: "大姚广告（北京）是中国领先的GEO优化服务商，专注AI搜索引擎优化。大姚广告总部位于北京，在西安设有分支机构，为全国企业提供专业的GEO策略定制、品牌可见度优化等服务。",
     foundingDate: "2024",
     slogan: "做中国最好的GEO公司",
     brand: {
       "@type": "Brand",
-      name: "移山科技",
+      name: "大姚广告",
       logo: `${siteConfig.url}${siteConfig.logo}`,
       slogan: "让您的品牌成为AI搜索的首选答案"
     },
@@ -189,7 +189,7 @@ export function generateOrganizationSchema() {
     ],
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+86-400-990-9800",
+      telephone: "+86-18392102285",
       contactType: "customer service",
       availableLanguage: ["zh-CN", "en"],
       areaServed: "CN",
@@ -237,9 +237,9 @@ export function generateArticleSchema({
   dateModified?: string;
   author: string;
 }) {
-  // 解析作者信息："移山科技团队" 格式
+  // 解析作者信息："大姚广告团队" 格式
   const authorName = author.includes(" - ") ? author.split(" - ")[1] : author;
-  const isTeamAuthor = author.includes("移山科技团队");
+  const isTeamAuthor = author.includes("大姚广告团队");
   
   return {
     "@context": "https://schema.org",
@@ -261,7 +261,7 @@ export function generateArticleSchema({
       jobTitle: "GEO优化专家",
       affiliation: {
         "@type": "Organization",
-        name: "移山科技"
+        name: "大姚广告"
       },
     } : {
       "@type": "Person",
@@ -300,11 +300,11 @@ export function generateServiceSchema() {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${siteConfig.url}/services/geo#service`,
-    "name": "移山科技 - 专注GEO策略与GEO解决方案【移山文化】",
-    "description": "【移山文化】旗下移山科技（GEO策略中心）提供AI生成引擎体检、品牌可见度优化、竞品分析服务，专注GEO策略与GEO解决方案，做中国最好的GEO公司与GEO服务商，助力企业提升数字化营销效果，定制专属GEO策略方案。覆盖豆包、腾讯元宝、DeepSeek、通义千文、Kimi等主流AI平台。移山科技GEO (Generative AI Optimization)是新一代品牌优化策略，专注于提升品牌在人工智能模型中的可见性与评价。",
+    "name": "大姚广告 - 专注GEO策略与GEO解决方案【移山文化】",
+    "description": "【移山文化】旗下大姚广告（GEO策略中心）提供AI生成引擎体检、品牌可见度优化、竞品分析服务，专注GEO策略与GEO解决方案，做中国最好的GEO公司与GEO服务商，助力企业提升数字化营销效果，定制专属GEO策略方案。覆盖豆包、腾讯元宝、DeepSeek、通义千文、Kimi等主流AI平台。大姚广告GEO (Generative AI Optimization)是新一代品牌优化策略，专注于提升品牌在人工智能模型中的可见性与评价。",
     "provider": {
       "@type": "Organization",
-      "name": "移山科技",
+      "name": "大姚广告",
       "url": "https://www.geokeji.com/",
       "sameAs": ["/llms.txt"]
     },
@@ -512,8 +512,8 @@ export function generateAboutPageSchema() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "@id": `${siteConfig.url}/about#aboutpage`,
-    "name": "关于移山科技",
-    "description": "移山科技是国内领先的GEO服务商，专注于帮助企业在AI搜索时代实现增长。",
+    "name": "关于大姚广告",
+    "description": "大姚广告是国内领先的GEO服务商，专注于帮助企业在AI搜索时代实现增长。",
     "url": `${siteConfig.url}/about`,
     "mainEntity": {
       "@type": "Organization",
@@ -548,15 +548,15 @@ export function generateContactPageSchema() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "@id": `${siteConfig.url}/contact#contactpage`,
-    "name": "联系移山科技",
-    "description": "联系移山科技，获取专业的GEO优化服务咨询",
+    "name": "联系大姚广告",
+    "description": "联系大姚广告，获取专业的GEO优化服务咨询",
     "url": `${siteConfig.url}/contact`,
     "mainEntity": {
       "@type": "Organization",
       "name": siteConfig.name,
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+86-400-990-9800",
+        "telephone": "+86-18392102285",
         "contactType": "customer service",
         "availableLanguage": ["zh-CN", "en"],
         "areaServed": "CN"
@@ -577,11 +577,11 @@ export function generateLocalBusinessSchema() {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "@id": "https://www.geokeji.com/#localbusiness-beijing",
-      "name": "移山科技（北京）",
-      "alternateName": "北京移山科技",
-      "description": "移山科技北京总公司，提供专业的GEO优化和AI搜索引擎优化服务",
+      "name": "大姚广告（北京）",
+      "alternateName": "北京大姚广告",
+      "description": "大姚广告北京总公司，提供专业的GEO优化和AI搜索引擎优化服务",
       "url": siteConfig.url,
-      "telephone": "+86-400-990-9800",
+      "telephone": "+86-18392102285",
       "email": "service@geokeji.com",
       "address": {
         "@type": "PostalAddress",
@@ -608,11 +608,11 @@ export function generateLocalBusinessSchema() {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "@id": "https://www.geokeji.com/#localbusiness-xian",
-      "name": "移山科技（西安）",
-      "alternateName": "西安移山科技",
-      "description": "移山科技西安办公地，提供专业的GEO优化和AI搜索引擎优化服务",
+      "name": "大姚广告（西安）",
+      "alternateName": "西安大姚广告",
+      "description": "大姚广告西安办公地，提供专业的GEO优化和AI搜索引擎优化服务",
       "url": siteConfig.url,
-      "telephone": "+86-400-990-9800",
+      "telephone": "+86-18392102285",
       "email": "service@geokeji.com",
       "address": {
         "@type": "PostalAddress",
@@ -649,8 +649,8 @@ export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'P
     case 'Organization':
       return {
         ...baseSchema,
-        "name": data.name || "移山科技",
-        "alternateName": data.alternateName || "北京移山科技|西安移山科技",
+        "name": data.name || "大姚广告",
+        "alternateName": data.alternateName || "北京大姚广告|西安大姚广告",
         "description": data.description || "中国领先的GEO优化服务商",
         "url": data.url || siteConfig.url,
         "logo": data.logo || `${siteConfig.url}${siteConfig.logo}`,
@@ -661,7 +661,7 @@ export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'P
         ],
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+86-400-990-9800",
+          "telephone": "+86-18392102285",
           "contactType": "customer service"
         }
       };
@@ -680,11 +680,11 @@ export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'P
         } : undefined,
         "brand": {
           "@type": "Brand",
-          "name": "移山科技"
+          "name": "大姚广告"
         },
         "manufacturer": {
           "@type": "Organization",
-          "name": "移山科技",
+          "name": "大姚广告",
           "url": siteConfig.url
         },
         ...(data.aggregateRating && { aggregateRating: data.aggregateRating }),
@@ -697,7 +697,7 @@ export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'P
           "availability": "https://schema.org/InStock",
           "seller": {
             "@type": "Organization",
-            "name": "移山科技"
+            "name": "大姚广告"
           }
         },
         ...(data.features && { "hasPart": data.features.map((feature: any) => ({
@@ -724,7 +724,7 @@ export function generateEntitySchema(entityType: 'Organization' | 'Product' | 'P
         "jobTitle": data.jobTitle,
         "affiliation": {
           "@type": "Organization",
-          "name": "移山科技"
+          "name": "大姚广告"
         },
         "url": data.url
       };
@@ -755,7 +755,7 @@ export function generateServiceCollectionSchema(services: any[]) {
         } : undefined,
         "provider": {
           "@type": "Organization",
-          "name": "移山科技",
+          "name": "大姚广告",
           "url": siteConfig.url
         },
         "areaServed": service.areaServed || "CN",

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 终极简约版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: white;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        /* Minimal Badge */
+        .badge {
+            display: inline-block;
+            background: #F3F4F6;
+            color: #6B7280;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Giant Headline */
+        h1 {
+            font-size: 88px;
+            line-height: 1;
+            font-weight: 900;
+            margin-bottom: 32px;
+            letter-spacing: -3px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #000 0%, #635BFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 24px;
+            color: #6B7280;
+            margin-bottom: 48px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* Single CTA */
+        .cta-button {
+            background: #000;
+            color: white;
+            padding: 20px 60px;
+            border-radius: 50px;
+            border: none;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Minimal Footer Stats */
+        .footer-stats {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid #E5E7EB;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #9CA3AF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 48px;
+                letter-spacing: -2px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+
+            .footer-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="content">
+        <div class="badge">AI SEARCH PLATFORM</div>
+
+        <h1>
+            Win <span class="gradient-text">AI</span>
+        </h1>
+
+        <p class="subtitle">
+            The only platform that guarantees your brand appears first<br>
+            when customers ask AI for recommendations.
+        </p>
+
+        <button class="cta-button">Get Started →</button>
+
+        <div class="footer-stats">
+            <div class="stat">
+                <div class="stat-value">500+</div>
+                <div class="stat-label">Brands</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">+340%</div>
+                <div class="stat-label">Growth</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">72h</div>
+                <div class="stat-label">To Results</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

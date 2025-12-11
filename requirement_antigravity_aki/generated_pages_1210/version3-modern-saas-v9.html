@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 卡片堆叠版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            background: #F8FAFC;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Stacked Cards Layout */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Header Card */
+        .header-card {
+            background: linear-gradient(135deg, #635BFF 0%, #00D4FF 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-size: 52px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .tagline {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .btn-white {
+            background: white;
+            color: #635BFF;
+            padding: 16px 40px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-white:hover {
+            transform: scale(1.05);
+        }
+
+        /* Value Props Card */
+        .value-card h2 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: #1E293B;
+        }
+
+        .value-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .value-item {
+            display: flex;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: #10B981;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .value-text {
+            flex: 1;
+        }
+
+        .value-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 4px;
+            color: #1E293B;
+        }
+
+        .value-desc {
+            color: #64748B;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Stats Card */
+        .stats-card {
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 40px;
+            font-weight: 800;
+            color: #635BFF;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #64748B;
+        }
+
+        /* CTA Card */
+        .cta-card {
+            background: #1E293B;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-card h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .cta-card p {
+            font-size: 18px;
+            opacity: 0.8;
+            margin-bottom: 32px;
+        }
+
+        .btn-cyan {
+            background: #00D4FF;
+            color: #1E293B;
+            padding: 16px 48px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Hero Card -->
+        <div class="card header-card">
+            <div class="logo">YISHAN</div>
+            <h1>AI Search Dominance</h1>
+            <p class="tagline">Be the answer AI recommends, every single time.</p>
+            <button class="btn-white">Get Started Free</button>
+        </div>
+
+        <!-- Value Props Card -->
+        <div class="card value-card">
+            <h2>Why Leading Brands Choose Us</h2>
+            <div class="value-list">
+                <div class="value-item">
+                    <div class="check-icon">✓</div>
+                    <div class="value-text">
+                        <div class="value-title">Instant Visibility</div>
+                        <div class="value-desc">Appear in AI responses within 72 hours of activation</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="check-icon">✓</div>
+                    <div class="value-text">
+                        <div class="value-title">Full Control</div>
+                        <div class="value-desc">Shape how AI describes your brand to millions of users</div>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <div class="check-icon">✓</div>
+                    <div class="value-text">
+                        <div class="value-title">Proven Results</div>
+                        <div class="value-desc">Average 340% increase in AI-driven traffic</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Card -->
+        <div class="card stats-card">
+            <div class="stats-grid">
+                <div>
+                    <div class="stat-num">500+</div>
+                    <div class="stat-label">Brands</div>
+                </div>
+                <div>
+                    <div class="stat-num">20+</div>
+                    <div class="stat-label">AI Platforms</div>
+                </div>
+                <div>
+                    <div class="stat-num">3 Days</div>
+                    <div class="stat-label">To Results</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Card -->
+        <div class="card cta-card">
+            <h2>Ready to Lead?</h2>
+            <p>Join the brands winning in the AI search era.</p>
+            <button class="btn-cyan">Claim Your Free Report</button>
+        </div>
+    </div>
+
+</body>
+
+</html>

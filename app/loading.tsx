@@ -14,7 +14,7 @@ export default function Loading() {
           transition={{ duration: 0.5 }}
         >
           <div className="text-4xl font-bold text-white">
-            移山科技
+            大姚广告
           </div>
         </motion.div>
 

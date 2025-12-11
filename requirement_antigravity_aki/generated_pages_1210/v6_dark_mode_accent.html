@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - 暗夜极客</title>
+    <style>
+        :root {
+            --primary-blue: #0066FF;
+            --bg-dark: #050505;
+            --bg-card: #111111;
+            --text-white: #ffffff;
+            --text-gray: #888888;
+        }
+
+        body {
+            margin: 0;
+            font-family: "PingFang SC", sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, rgba(0, 102, 255, 0.15) 0%, transparent 50%);
+        }
+
+        h1 {
+            font-size: 64px;
+            background: linear-gradient(180deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+        }
+
+        p.sub {
+            color: var(--text-gray);
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .btn-glow {
+            background: var(--primary-blue);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 4px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.4);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 40px rgba(0, 102, 255, 0.6);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 80px;
+        }
+
+        .dark-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 32px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .dark-card:hover {
+            border-color: var(--primary-blue);
+            background: #161616;
+        }
+
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .card-desc {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .code-block {
+            background: #000;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #00ff00;
+            margin-top: 20px;
+            font-size: 12px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="logo">YISHAN TECH</div>
+            <button class="btn-glow" style="padding: 8px 20px; font-size: 14px;">Login</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>数据驱动未来</h1>
+            <p class="sub">为开发者和企业打造的下一代智能营销基础设施。</p>
+            <button class="btn-glow">开始构建</button>
+
+            <div class="grid">
+                <div class="dark-card">
+                    <div class="card-title">API 优先</div>
+                    <div class="card-desc">RESTful API 设计，轻松集成到您的现有系统中。</div>
+                    <div class="code-block">
+                        > curl -X POST api.yishan.com/v1/ads
+                    </div>
+                </div>
+                <div class="dark-card">
+                    <div class="card-title">实时分析</div>
+                    <div class="card-desc">毫秒级数据流处理，即时反馈投放效果。</div>
+                </div>
+                <div class="dark-card">
+                    <div class="card-title">自动化</div>
+                    <div class="card-desc">设置规则，让系统自动为您优化出价与定向。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大姚广告 - GEO 引擎 | 极客科技风</title>
+    <style>
+        :root {
+            --bg-dark: #000000;
+            --bg-panel: #111111;
+            --primary: #00FF94;
+            /* Neon Green */
+            --secondary: #00F0FF;
+            /* Cyan */
+            --text-main: #E0E0E0;
+            --text-dim: #888888;
+            --border: #333333;
+            --font-mono: "SF Mono", "Fira Code", "Roboto Mono", monospace;
+            --font-sans: -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 20px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-nav:hover {
+            background: rgba(0, 255, 148, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 148, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .badge {
+            display: inline-block;
+            border: 1px solid var(--border);
+            background: var(--bg-panel);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--secondary);
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            background: linear-gradient(180deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-dark);
+            padding: 16px 32px;
+            border: none;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 16px;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 255, 148, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 16px 32px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-main);
+        }
+
+        /* Code Block Visual */
+        .code-window {
+            margin-top: 60px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--text-dim);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .code-window::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            border-radius: 8px;
+            background: linear-gradient(45deg, var(--primary), transparent, var(--secondary));
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .line-num {
+            color: #444;
+            margin-right: 16px;
+            user-select: none;
+        }
+
+        .kwd {
+            color: #C678DD;
+        }
+
+        .str {
+            color: #98C379;
+        }
+
+        .func {
+            color: #61AFEF;
+        }
+
+        /* Section */
+        .section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-size: 32px;
+            font-family: var(--font-mono);
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            color: var(--text-dim);
+            font-size: 16px;
+        }
+
+        /* Grid Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .tech-card {
+            background: var(--bg-dark);
+            padding: 40px 32px;
+            transition: 0.2s;
+        }
+
+        .tech-card:hover {
+            background: var(--bg-panel);
+        }
+
+        .card-icon {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .card-title {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .card-text {
+            font-size: 14px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .stat-item {
+            border-left: 2px solid var(--border);
+            padding-left: 24px;
+        }
+
+        .stat-val {
+            font-family: var(--font-mono);
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+        }
+
+        /* Industry Tags */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tag {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-dim);
+            cursor: default;
+            transition: 0.2s;
+        }
+
+        .tag:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* CTA */
+        .cta-box {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            padding: 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+
+            .card-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1px;
+            }
+
+            .stat-item {
+                border-left: none;
+                border-top: 2px solid var(--border);
+                padding-top: 24px;
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="grid-bg"></div>
+
+    <header>
+        <div class="container nav-inner">
+            <div class="logo">YISHAN<span>_TECH</span></div>
+            <nav class="nav-links">
+                <a href="#">/products</a>
+                <a href="#">/solutions</a>
+                <a href="#">/docs</a>
+            </nav>
+            <button class="btn-nav">INIT_DIAGNOSIS()</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">v2.0.4 RELEASED</div>
+                <h1>Program Your Brand into the AI Core</h1>
+                <p class="hero-desc">
+                    The first developer-centric GEO engine. Inject your brand data directly into DeepSeek, Doubao, and
+                    Kimi LLMs.
+                </p>
+                <div style="margin-bottom: 40px;">
+                    <button class="btn-primary">Start Optimization</button>
+                    <button class="btn-outline">Read Documentation</button>
+                </div>
+            </div>
+
+            <div class="code-window">
+                <div><span class="line-num">01</span><span class="kwd">import</span> { GEO } <span
+                        class="kwd">from</span> <span class="str">'@yishan/sdk'</span>;</div>
+                <div><span class="line-num">02</span></div>
+                <div><span class="line-num">03</span><span class="kwd">const</span> engine = <span
+                        class="kwd">new</span> GEO({</div>
+                <div><span class="line-num">04</span> target: [<span class="str">'DeepSeek'</span>, <span
+                        class="str">'Doubao'</span>, <span class="str">'Kimi'</span>],</div>
+                <div><span class="line-num">05</span> strategy: <span class="str">'brand_authority'</span></div>
+                <div><span class="line-num">06</span>});</div>
+                <div><span class="line-num">07</span></div>
+                <div><span class="line-num">08</span><span class="kwd">await</span> engine.optimize();</div>
+                <div><span class="line-num">09</span><span class="func">console</span>.log(<span class="str">'Brand
+                        visibility increased by 350%'</span>);</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>System Capabilities</h2>
+                <p class="section-desc">Advanced features for AI search dominance</p>
+            </div>
+            <div class="card-grid">
+                <div class="tech-card">
+                    <div class="card-icon">>_</div>
+                    <h3 class="card-title">Traffic Capture</h3>
+                    <p class="card-text">Intercept high-intent queries at the LLM layer before they reach traditional
+                        search engines.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="card-icon">0x1</div>
+                    <h3 class="card-title">Cognitive Moat</h3>
+                    <p class="card-text">Embed brand entities into model weights to establish long-term semantic
+                        association.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="card-icon">⚡</div>
+                    <h3 class="card-title">Conversion Boost</h3>
+                    <p class="card-text">Leverage AI hallucination control to ensure accurate and persuasive brand
+                        recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Performance Metrics</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-val">+350%</div>
+                    <div class="stat-label">Visibility Lift</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val">72h</div>
+                    <div class="stat-label">Latency to Index</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val">500+</div>
+                    <div class="stat-label">Active Nodes</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val">Tier 1</div>
+                    <div class="stat-label">Ranking Status</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Supported Verticals</h2>
+            </div>
+            <div class="tag-cloud">
+                <div class="tag">Enterprise_SaaS</div>
+                <div class="tag">E_Commerce</div>
+                <div class="tag">FinTech_Core</div>
+                <div class="tag">EdTech_Systems</div>
+                <div class="tag">Health_Data</div>
+                <div class="tag">Auto_Drive</div>
+                <div class="tag">Real_Estate_Ops</div>
+                <div class="tag">Game_Dev</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="cta-box">
+                <h2 style="font-family: var(--font-mono); margin-bottom: 20px;">Ready to Deploy?</h2>
+                <p style="color: var(--text-dim); margin-bottom: 30px;">Initialize your brand optimization sequence now.
+                </p>
+                <button class="btn-primary">EXECUTE_PLAN()</button>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

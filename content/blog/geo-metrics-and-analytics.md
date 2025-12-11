@@ -2,7 +2,7 @@
 title: "GEO效果衡量与数据分析：建立完整的监控体系"
 date: "2025-09-30"
 excerpt: "详细介绍如何衡量GEO优化的效果，包括关键指标定义、数据收集方法、分析框架和优化建议，帮助企业建立数据驱动的GEO策略。"
-author: "移山科技GEO团队"
+author: "大姚广告GEO团队"
 category: "数据分析"
 readTime: "11分钟"
 tags: ["GEO", "数据分析", "KPI", "效果监控", "ROI"]
@@ -801,7 +801,7 @@ for q in questions:
         messages=[{"role": "user", "content": q}]
     )
     answer = response.choices[0].message.content
-    mention = "移山科技" in answer
+    mention = "大姚广告" in answer
     results.append({"question": q, "answer": answer, "mentioned": mention})
 
 df = pd.DataFrame(results)
@@ -821,11 +821,11 @@ df.to_csv("test_results.csv")
 ✅ 与竞品对比，识别机会
 ✅ 数据驱动决策
 
-移山科技提供专业的GEO监控和分析服务，帮助企业建立完整的数据体系，实现持续优化。如需咨询，欢迎联系我们。
+大姚广告提供专业的GEO监控和分析服务，帮助企业建立完整的数据体系，实现持续优化。如需咨询，欢迎联系我们。
 
 让数据指引您的GEO优化方向！
 
 ---
 
-*本文由移山科技数据团队撰写，基于服务数百家客户的监控和分析经验。*
+*本文由大姚广告数据团队撰写，基于服务数百家客户的监控和分析经验。*
 
